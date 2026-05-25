@@ -1,0 +1,409 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global}
+    \entry{miranda_escalada_2022_distemist_misc}{misc}{}
+      \name{author}{5}{}{%
+        {{hash=7b7c89388bf804c959a47a6f1d0cfb46}{%
+           family={Miranda-Escalada},
+           familyi={M\bibinithyphendelim E\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=6202d0872bd6db7911c5238a380e59a0}{%
+           family={Farré},
+           familyi={F\bibinitperiod},
+           given={Eulàlia},
+           giveni={E\bibinitperiod}}}%
+        {{hash=bdae1c63d39434446bc391cedb31b07e}{%
+           family={Gasco},
+           familyi={G\bibinitperiod},
+           given={Luis},
+           giveni={L\bibinitperiod}}}%
+        {{hash=f88d326e898da6dd42ee61d894179603}{%
+           family={Lima},
+           familyi={L\bibinitperiod},
+           given={Salvador},
+           giveni={S\bibinitperiod}}}%
+        {{hash=1a6a7904575aae010df9559455cf9169}{%
+           family={Krallinger},
+           familyi={K\bibinitperiod},
+           given={Martin},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Zenodo}%
+      }
+      \strng{namehash}{273c18ce1b2c6d435961cb0399aaa304}
+      \strng{fullhash}{beea8feff96f0a65f0f8924ec98054d8}
+      \strng{bibnamehash}{beea8feff96f0a65f0f8924ec98054d8}
+      \strng{authorbibnamehash}{beea8feff96f0a65f0f8924ec98054d8}
+      \strng{authornamehash}{273c18ce1b2c6d435961cb0399aaa304}
+      \strng{authorfullhash}{beea8feff96f0a65f0f8924ec98054d8}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{DisTEMIST corpus: detection and normalization of disease mentions in spanish clinical cases (Version 5.1) [Data set]}
+      \field{year}{2022}
+      \verb{doi}
+      \verb 10.5281/zenodo.7614764
+      \endverb
+      \verb{urlraw}
+      \verb https://doi.org/10.5281/zenodo.7614764
+      \endverb
+      \verb{url}
+      \verb https://doi.org/10.5281/zenodo.7614764
+      \endverb
+    \endentry
+    \entry{equipo_marketing_2025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=d69fbb3ad3d3980ba9ed2a09ce0df506}{%
+           family={{Equipo de Marketing}},
+           familyi={E\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {spanish}%
+      }
+      \list{publisher}{1}{%
+        {Ninsaúde Clinic}%
+      }
+      \strng{namehash}{d69fbb3ad3d3980ba9ed2a09ce0df506}
+      \strng{fullhash}{d69fbb3ad3d3980ba9ed2a09ce0df506}
+      \strng{bibnamehash}{d69fbb3ad3d3980ba9ed2a09ce0df506}
+      \strng{authorbibnamehash}{d69fbb3ad3d3980ba9ed2a09ce0df506}
+      \strng{authornamehash}{d69fbb3ad3d3980ba9ed2a09ce0df506}
+      \strng{authorfullhash}{d69fbb3ad3d3980ba9ed2a09ce0df506}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{5}
+      \field{note}{Accedido el 15 de marzo de 2026}
+      \field{title}{Guía Completa - Método SOAP para Profesionales de la Salud}
+      \field{year}{2025}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://espanol.apolo.app/guia-completa-metodo-soap-para-profesionales-de-la-salud/
+      \endverb
+      \verb{url}
+      \verb https://espanol.apolo.app/guia-completa-metodo-soap-para-profesionales-de-la-salud/
+      \endverb
+    \endentry
+    \entry{ai_guia_2026}{online}{}
+      \name{author}{1}{}{%
+        {{hash=cfee4d7157eed5f97669c4e4c5fc101e}{%
+           family={Ai},
+           familyi={A\bibinitperiod},
+           given={N.\bibnamedelimi F.\bibnamedelimi P.},
+           giveni={N\bibinitperiod\bibinitdelim F\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {spanish}%
+      }
+      \list{publisher}{1}{%
+        {Plaud.ai US}%
+      }
+      \strng{namehash}{cfee4d7157eed5f97669c4e4c5fc101e}
+      \strng{fullhash}{cfee4d7157eed5f97669c4e4c5fc101e}
+      \strng{bibnamehash}{cfee4d7157eed5f97669c4e4c5fc101e}
+      \strng{authorbibnamehash}{cfee4d7157eed5f97669c4e4c5fc101e}
+      \strng{authornamehash}{cfee4d7157eed5f97669c4e4c5fc101e}
+      \strng{authorfullhash}{cfee4d7157eed5f97669c4e4c5fc101e}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{3}
+      \field{note}{Accedido el 15 de marzo de 2026}
+      \field{title}{Guía completa de notas DAP: Mejores prácticas}
+      \field{year}{2026}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://www.plaud.ai/es/blogs/news/dap-notes
+      \endverb
+      \verb{url}
+      \verb https://www.plaud.ai/es/blogs/news/dap-notes
+      \endverb
+    \endentry
+    \entry{chozas_pes_2025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=5cc3ad0b3847179d22f9d615ad91f473}{%
+           family={Chozas},
+           familyi={C\bibinitperiod},
+           given={J.\bibnamedelimi M.\bibnamedelimi V.},
+           giveni={J\bibinitperiod\bibinitdelim M\bibinitperiod\bibinitdelim V\bibinitperiod}}}%
+      }
+      \list{language}{1}{%
+        {spanish}%
+      }
+      \list{publisher}{1}{%
+        {Enfermería Actual}%
+      }
+      \strng{namehash}{5cc3ad0b3847179d22f9d615ad91f473}
+      \strng{fullhash}{5cc3ad0b3847179d22f9d615ad91f473}
+      \strng{bibnamehash}{5cc3ad0b3847179d22f9d615ad91f473}
+      \strng{authorbibnamehash}{5cc3ad0b3847179d22f9d615ad91f473}
+      \strng{authornamehash}{5cc3ad0b3847179d22f9d615ad91f473}
+      \strng{authorfullhash}{5cc3ad0b3847179d22f9d615ad91f473}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{11}
+      \field{note}{Accedido el 15 de marzo de 2026}
+      \field{title}{Formato PES en Enfermería}
+      \field{year}{2025}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://enfermeriaactual.com/formato-pes-en-enfermeria/
+      \endverb
+      \verb{url}
+      \verb https://enfermeriaactual.com/formato-pes-en-enfermeria/
+      \endverb
+    \endentry
+    \entry{mc2018instructivo}{article}{}
+      \name{author}{4}{}{%
+        {{hash=81f74ccffadbb32c19045dcfd70c1b8a}{%
+           family={MC\bibnamedelima OLGA},
+           familyi={M\bibinitperiod\bibinitdelim O\bibinitperiod},
+           given={BARRAGÁN\bibnamedelima HERNÁNDEZ},
+           giveni={B\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+        {{hash=be02ed291dc3f748c8dfea8d87072198}{%
+           family={OCAÑO},
+           familyi={O\bibinitperiod},
+           given={MCE\bibnamedelimb ALEJANDRA\bibnamedelima FAVELA},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+        {{hash=e7f67924c0c8f027dc82c91b8310759c}{%
+           family={PEÑA},
+           familyi={P\bibinitperiod},
+           given={DRA\bibnamedelimb SANDRA\bibnamedelimb LIDIA\bibnamedelima PERALTA},
+           giveni={D\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim L\bibinitperiod\bibinitdelim P\bibinitperiod}}}%
+        {{hash=dd6ac7443d20913a6cd040aefe672a48}{%
+           family={MC\bibnamedelima REYNA\bibnamedelimb ISABEL\bibnamedelima HERNÁNDEZ},
+           familyi={M\bibinitperiod\bibinitdelim R\bibinitperiod\bibinitdelim I\bibinitperiod\bibinitdelim H\bibinitperiod},
+           given={PEDROZA},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{2f524bc2f62c63d337f911998b22053c}
+      \strng{fullhash}{4528d952850c11d0d7b7300b70cac0ca}
+      \strng{bibnamehash}{4528d952850c11d0d7b7300b70cac0ca}
+      \strng{authorbibnamehash}{4528d952850c11d0d7b7300b70cac0ca}
+      \strng{authornamehash}{2f524bc2f62c63d337f911998b22053c}
+      \strng{authorfullhash}{4528d952850c11d0d7b7300b70cac0ca}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{INSTRUCTIVO PARA EL EMPLEO DEL FORMATO DE RAZONAMIENTO DIAGNÓSTICO}
+      \field{year}{2018}
+      \true{nocite}
+    \endentry
+    \entry{nhs_sbar_2017}{online}{}
+      \name{author}{1}{}{%
+        {{hash=12d4c0bfd676b7cce805527a0ca115c7}{%
+           family={{NHS England}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {NHS Improvement}%
+      }
+      \strng{namehash}{12d4c0bfd676b7cce805527a0ca115c7}
+      \strng{fullhash}{12d4c0bfd676b7cce805527a0ca115c7}
+      \strng{bibnamehash}{12d4c0bfd676b7cce805527a0ca115c7}
+      \strng{authorbibnamehash}{12d4c0bfd676b7cce805527a0ca115c7}
+      \strng{authornamehash}{12d4c0bfd676b7cce805527a0ca115c7}
+      \strng{authorfullhash}{12d4c0bfd676b7cce805527a0ca115c7}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Accedido el 17 de marzo de 2026}
+      \field{title}{SBAR: Situation, Background, Assessment, Recommendation}
+      \field{year}{2017}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://www.england.nhs.uk/improvement-hub/wp-content/uploads/sites/44/2017/11/SBAR-Implementation-and-Training-Guide.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.england.nhs.uk/improvement-hub/wp-content/uploads/sites/44/2017/11/SBAR-Implementation-and-Training-Guide.pdf
+      \endverb
+    \endentry
+    \entry{ahrq_sbar_2025}{online}{}
+      \name{author}{1}{}{%
+        {{hash=34c6e857eedda5e5bc0ac9fcc367f6db}{%
+           family={{Agency for Healthcare Research and Quality}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \list{publisher}{2}{%
+        {U.S. Department of Health}%
+        {Human Services}%
+      }
+      \strng{namehash}{34c6e857eedda5e5bc0ac9fcc367f6db}
+      \strng{fullhash}{34c6e857eedda5e5bc0ac9fcc367f6db}
+      \strng{bibnamehash}{34c6e857eedda5e5bc0ac9fcc367f6db}
+      \strng{authorbibnamehash}{34c6e857eedda5e5bc0ac9fcc367f6db}
+      \strng{authornamehash}{34c6e857eedda5e5bc0ac9fcc367f6db}
+      \strng{authorfullhash}{34c6e857eedda5e5bc0ac9fcc367f6db}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Accedido el 17 de marzo de 2026}
+      \field{title}{SBAR Communication Tool}
+      \field{year}{2025}
+      \true{nocite}
+      \verb{urlraw}
+      \verb https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/sbar.html
+      \endverb
+      \verb{url}
+      \verb https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/sbar.html
+      \endverb
+    \endentry
+    \entry{nom004ssa32012}{report}{}
+      \name{author}{1}{}{%
+        {{hash=3c444f8be64b711d49e62737b32fdc63}{%
+           family={{Secretaría de Salud}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Diario Oficial de la Federación}%
+      }
+      \list{location}{1}{%
+        {México}%
+      }
+      \strng{namehash}{3c444f8be64b711d49e62737b32fdc63}
+      \strng{fullhash}{3c444f8be64b711d49e62737b32fdc63}
+      \strng{bibnamehash}{3c444f8be64b711d49e62737b32fdc63}
+      \strng{authorbibnamehash}{3c444f8be64b711d49e62737b32fdc63}
+      \strng{authornamehash}{3c444f8be64b711d49e62737b32fdc63}
+      \strng{authorfullhash}{3c444f8be64b711d49e62737b32fdc63}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Norma Oficial Mexicana NOM-004-SSA3-2012, Del expediente clínico}
+      \field{type}{Norma Oficial}
+      \field{year}{2012}
+      \true{nocite}
+    \endentry
+    \entry{who2007sbar}{manual}{}
+      \name{author}{1}{}{%
+        {{hash=531217507bec092b6ec36c0f78f46736}{%
+           family={{World Health Organization}},
+           familyi={W\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Ginebra, Suiza}%
+      }
+      \list{organization}{1}{%
+        {WHO Press}%
+      }
+      \strng{namehash}{531217507bec092b6ec36c0f78f46736}
+      \strng{fullhash}{531217507bec092b6ec36c0f78f46736}
+      \strng{bibnamehash}{531217507bec092b6ec36c0f78f46736}
+      \strng{authorbibnamehash}{531217507bec092b6ec36c0f78f46736}
+      \strng{authornamehash}{531217507bec092b6ec36c0f78f46736}
+      \strng{authorfullhash}{531217507bec092b6ec36c0f78f46736}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{SBAR Communication Tool: Patient Safety Solutions}
+      \field{year}{2007}
+      \true{nocite}
+    \endentry
+    \entry{jointcommission2025soap}{book}{}
+      \name{author}{1}{}{%
+        {{hash=ca31c533f73eaeafd31922360131fc62}{%
+           family={{Joint Commission Resources}},
+           familyi={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Joint Commission Resources}%
+      }
+      \strng{namehash}{ca31c533f73eaeafd31922360131fc62}
+      \strng{fullhash}{ca31c533f73eaeafd31922360131fc62}
+      \strng{bibnamehash}{ca31c533f73eaeafd31922360131fc62}
+      \strng{authorbibnamehash}{ca31c533f73eaeafd31922360131fc62}
+      \strng{authornamehash}{ca31c533f73eaeafd31922360131fc62}
+      \strng{authorfullhash}{ca31c533f73eaeafd31922360131fc62}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{The SOAP Method for Clinical Progress Notes: Standards and Compliance}
+      \field{year}{2025}
+      \true{nocite}
+    \endentry
+    \entry{nanda2024diagnoses}{book}{}
+      \name{author}{1}{}{%
+        {{hash=275f3e9b3b201a1a54e1313a1d5a7792}{%
+           family={{NANDA International}},
+           familyi={N\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Thieme}%
+      }
+      \strng{namehash}{275f3e9b3b201a1a54e1313a1d5a7792}
+      \strng{fullhash}{275f3e9b3b201a1a54e1313a1d5a7792}
+      \strng{bibnamehash}{275f3e9b3b201a1a54e1313a1d5a7792}
+      \strng{authorbibnamehash}{275f3e9b3b201a1a54e1313a1d5a7792}
+      \strng{authornamehash}{275f3e9b3b201a1a54e1313a1d5a7792}
+      \strng{authorfullhash}{275f3e9b3b201a1a54e1313a1d5a7792}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{13th}
+      \field{title}{Nursing Diagnoses: Definitions and Classification 2024-2026}
+      \field{year}{2024}
+      \true{nocite}
+    \endentry
+    \entry{csg2026acciones}{report}{}
+      \name{author}{1}{}{%
+        {{hash=dc318b37bc3e5d92d48dd7f6cd3f98af}{%
+           family={{Consejo de Salubridad General}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Gobierno de México}%
+      }
+      \list{location}{1}{%
+        {México}%
+      }
+      \strng{namehash}{dc318b37bc3e5d92d48dd7f6cd3f98af}
+      \strng{fullhash}{dc318b37bc3e5d92d48dd7f6cd3f98af}
+      \strng{bibnamehash}{dc318b37bc3e5d92d48dd7f6cd3f98af}
+      \strng{authorbibnamehash}{dc318b37bc3e5d92d48dd7f6cd3f98af}
+      \strng{authornamehash}{dc318b37bc3e5d92d48dd7f6cd3f98af}
+      \strng{authorfullhash}{dc318b37bc3e5d92d48dd7f6cd3f98af}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Acciones Esenciales para la Seguridad del Paciente}
+      \field{type}{techreport}
+      \field{year}{2026}
+      \true{nocite}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

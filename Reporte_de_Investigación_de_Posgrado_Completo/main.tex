@@ -1,0 +1,161 @@
+% Inicio del preámbiulo
+
+\documentclass[letterpaper,12pt]{article} %Modifica el tipo de documento y el tamaño de la letra.
+\usepackage[utf8]{inputenc} %Formato UTF-8 para caracteres especiales.
+\usepackage[T1]{fontenc} %Codificación de fuentes para caracteres especiales.
+\usepackage[shortlabels]{enumitem}
+\usepackage[spanish,mexico]{babel} 
+\usepackage{csquotes}
+\usepackage{amsmath,amssymb,amsfonts,latexsym,cancel}
+\usepackage{hyperref}
+\usepackage{wrapfig}
+\usepackage[rflt]{floatflt}
+\usepackage[pdftex]{graphicx}
+\usepackage{fancyhdr} %Paquete para el header y el formato de la portada. No sugiero borrarlo!
+\usepackage{float}
+\usepackage{longtable,multirow,booktabs}
+%\usepackage{cite}%
+\usepackage{wrapfig}
+
+\usepackage{multicol}
+\usepackage{caption}
+\usepackage[]{sidecap}
+\usepackage{adjustbox}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{lipsum}
+\usepackage[]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{bookmark}
+\usepackage{threeparttable}
+
+
+
+\usepackage[backend=biber, style=ieee]{biblatex}
+\addbibresource{Libros.bib}
+
+
+\lstset{
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+    {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+    {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+}
+
+
+\lstset{
+    backgroundcolor=\color{white},   % Fondo blanco
+    basicstyle=\ttfamily\small,      % Fuente monoespaciada y tamaño pequeño
+    breaklines=true,                 % Romper líneas largas
+    frame=single,                    % Marco alrededor del código
+    numbers=left,                    % Números de línea a la izquierda
+    numberstyle=\tiny\color{gray},   % Estilo de los números de línea
+    keywordstyle=\color{blue},       % Color de las palabras clave
+    commentstyle=\color{green},      % Color de los comentarios
+    stringstyle=\color{red},         % Color de las cadenas de texto
+    showstringspaces=false,          % No mostrar espacios en cadenas
+    tabsize=4                        % Tamaño de la tabulación
+}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+
+%Fin de Préambulo
+
+% Variables del documento
+% Document Variables 
+\newcommand{\myMateria}{Nombre de la materia}
+
+\newcommand{\mySemester}{2022-1}
+\newcommand{\MyReport}{Titulo del Reporte}
+\newcommand{\myUnidad}{Num De Unidad}
+\newcommand{\myDate}{1 de enero de 2022}
+\newcommand{\myName}{Enter Name}
+\newcommand{\myTeacher}{Enter Name}
+
+
+
+%Inicio formato de Página. 
+
+\textheight = 21cm %Medidas de la  página
+\textwidth = 18cm  %Medidas de la página
+\topmargin = -2cm  %Medidas de la página    
+\oddsidemargin = -0.8cm %Medidas de la página
+\pagestyle{fancy} %Diseño de la página
+
+\fancyhf{}
+\lhead{Investigación de posgrado,}%%LeftHea
+\chead{\includegraphics[ height=1cm]{Imágenes/Itmorelia.png}}%%CenterHead
+%\lfoot{USM}
+\rhead{Segmentación de Notas Clínicas}%%RightHead
+
+\setlength{\columnsep}{4mm}%Comandos para el formato de la página.
+%\setlength{\parindent}{4em}%Sangría al comenzar un nuevo párrafo.
+\setlength{\parindent}{0.5in}
+%\setlength{\parindent}{4em}%Sangría al comenzar un nuevo párrafo.
+\setlength{\parskip}{1em}%Distancia entre párrafos.
+\renewcommand{\baselinestretch}{1.0}% Espacio entre línea y línea o interlineado.
+\setlength{\headheight}{33pt}
+\fancyfoot[C,CO]{\thepage} %Logo de LaTeX y pie de página.
+
+%Fin formato de Página
+
+%Aquí inicia el documento.
+
+\begin{document}
+
+    %LaTeX te hace el índice automáticamente conforme añades secciones en tu documento.
+    \input{portada.tex}
+    \newpage
+    \tableofcontents
+    \newpage
+%Inicio parte opcional. Esta parte la puedes quitar si deseas, es por si te piden formatos para
+%evidencias de certificación de los laboratorios con números de cuenta o te piden abstracts en tus %trabajos.
+
+\title{Estructuración de notas clínicas  \\ } 
+
+\author{ \normalsize{Adrián Pérez Pérez}} 
+
+\maketitle
+\thispagestyle{fancy}
+
+
+
+%Fin parte opcional
+
+\input{contenido}
+
+
+
+
+%Pequeño disclaimer por si usas fotos con derechos de autor que sacaste de Internet. Nunca está de más. 
+
+\end{document}
+
+ %Fin del documento.

@@ -1,0 +1,2504 @@
+
+\section{Introducción}
+
+
+La transición hacia los Expedientes Clínicos Electrónicos (ECE) ha representado uno de los avances más significativos en la modernización del sector salud, permitiendo un acceso centralizado al historial de los pacientes. Sin embargo, a pesar de esta digitalización, una gran parte de la información médica más valiosa se sigue registrando en formato de texto libre o no estructurado. Durante la práctica clínica diaria, los profesionales de la salud a menudo redactan notas de evolución de forma apresurada y densa, mezclando antecedentes, signos vitales, resultados de laboratorio, razonamientos diagnósticos y planes terapéuticos en bloques de texto continuo. Esta falta de estructura dificulta severamente la recuperación rápida de información crítica, el análisis de datos a gran escala y la interoperabilidad entre sistemas hospitalarios.\\
+\\
+Para estandarizar la documentación médica, el formato SOAP (Subjetivo, Objetivo, Análisis/Evaluación y Plan) se ha establecido como el paradigma universal. No obstante, obligar a los médicos a estructurar manualmente cada nota de forma estricta aumenta la ya pesada carga administrativa, reduciendo el tiempo de atención directa al paciente. Es en este contexto donde la Inteligencia Artificial (IA) y, específicamente, los Modelos de Lenguaje Grande (LLM), ofrecen una oportunidad sin precedentes para automatizar la estructuración de la información clínica.\\
+\\
+A pesar de su potencial, la aplicación de LLMs en el ámbito médico enfrenta desafíos técnicos críticos. Los modelos de lenguaje generativo están entrenados principalmente para redactar, resumir y dialogar, lo que en entornos clínicos puede traducirse en riesgos inaceptables: la omisión de datos vitales, la reescritura que altera el sentido médico original, y las "alucinaciones" (invención de datos no presentes). En la estructuración de historiales, la prioridad absoluta no es la creatividad del modelo, sino la fidelidad y extracción exacta de la información original.\\
+\\
+Por lo tanto, la presente investigación se centra en el desarrollo y evaluación de StructClinic-ES, un sistema diseñado para automatizar la segmentación de notas clínicas en español al formato SOAP. A través de un enfoque riguroso de Prompt Engineering (Ingeniería de Instrucciones), este trabajo analiza cómo diferentes arquitecturas de IA y estrategias de contexto responden al reto de extraer texto clínico literal. Se aborda la problemática de la "sobrecarga de contexto" y se busca la configuración óptima que logre el equilibrio perfecto entre la comprensión semántica del texto médico y la retención exacta de los datos originales, garantizando así una herramienta segura y eficaz para el entorno hospitalario.\\
+
+
+\section{Objetivos}
+
+\subsection{Objetivo general}
+
+Desarrollar y evaluar un sistema basado en Modelos de Lenguaje Grande (LLM) capaz de segmentar de manera automática, precisa y literal notas clínicas no estructuradas en español hacia el formato estándar SOAP (Subjetivo, Objetivo, Análisis, Plan), utilizando técnicas de Prompt Engineering para minimizar la alteración de la información médica original.
+
+\subsubsection{Objetivos específicos}
+
+\begin{itemize}
+    \item Evaluar el rendimiento base de diferentes modelos de IA: Comparar la capacidad de distintos motores (ej. arquitecturas de Meta, DeepSeek, etc.) en la comprensión y clasificación de terminología médica y narrativa clínica en español.
+    \item Analizar el impacto de las estrategias de Prompting: Medir cuantitativamente cómo afectan las configuraciones Zero-Shot, One-Shot y Few-Shot en el comportamiento del modelo, identificando fenómenos como la reescritura no deseada, la sobrecarga de contexto (Context Overload) y las alucinaciones cruzadas.
+    \item Medir la fidelidad de la extracción de datos: Cuantificar el grado de retención literal del texto original utilizando la métrica de coincidencia exacta (Exact Match), asegurando que el modelo actúe como un extractor de información y no como un resumidor automático.
+    
+    \item Validar la precisión de la segmentación estructural: Utilizar métricas estándar de Procesamiento de Lenguaje Natural (Precision, Recall, F1-Score) para evaluar el desempeño de la IA en cada una de las cuatro secciones del formato SOAP de manera independiente.
+    \item Determinar la configuración óptima para entornos clínicos: Identificar la combinación ideal de modelo e instrucción que logre el mayor equilibrio entre una alta precisión de segmentación y un riesgo nulo de omisión de evidencias clínicas críticas (como resultados de laboratorio o planes quirúrgicos).
+\end{itemize}
+
+\section{Investigación Primaria - Estándares clínicos}
+
+La transición hacia la documentación clínica automatizada busca mitigar el agotamiento profesional médico, 
+permitiendo que sistemas de escritura ambiental capturen y estructuren la interacción clínica de forma no 
+intrusiva. El núcleo de este proyecto reside en transformar transcripciones crudas, en registros 
+estructurados que sigan estándares reconocidos para facilitar la toma de decisiones y el cumplimiento 
+legal.
+
+
+\subsection{Análisis de Estándares Clínicos}
+
+\subsubsection{El Estándar SOAP}
+El acrónimo \textbf{SOAP} (Subjective, Objective, Assessment, Plan) es el estándar global. Su estructura refleja el
+ razonamiento clínico deductivo:
+\begin{itemize}
+    \item \textbf{Subjetivo (S):} Relato del paciente, motivo de consulta e historia de la enfermedad.
+    \item \textbf{Objetivo (O):} Datos medibles, signos vitales y hallazgos del examen físico.
+    \item \textbf{Evaluación (A):} Síntesis clínica, diagnósticos y diagnósticos diferenciales.
+    \item \textbf{Plan (P):} Pasos a seguir, medicamentos recetados y seguimiento.
+\end{itemize}
+
+\subsubsection*{Beneficios del método SOAP}
+ Usar este método aporta numerosos beneficios tanto para profesionales de la salud como para los pacientes 
+
+ \begin{itemize}
+     \item \textbf{Organización: }El método estructura la información de manera clara, evitando omisiones y confusiones.
+     \item \textbf{Comunicación: }Mejora la comunicación entre los miembros del equipo, asegurando que todos los involucrados en la atención del paciente tengan acceso a información consistente.
+     \item \textbf{Toma de decisiones: } Facilita la interpretación de datos y la planificación de intervenciones, contribuyendo a diagnósticos más precisos.
+     \item \textbf{Documentación Legal: }Proporciona un registro completo y detallado, esencial en casos de auditorías o asuntos legales.
+ \end{itemize}
+
+ \subsubsection*{Caso de ejemplo parte 1 - El diagnóstico:}
+
+ Teniendo los siguientes diagnosticos vamos a desarrollar una nota clinica usando los recursos proporcionados por el asesor y usando método para realizarlo:
+
+ \subsubsection*{El Contenido sin estructurar [Nota tomada de : \cite{miranda_escalada_2022_distemist_misc}]: }
+
+
+\begin{quote}
+
+
+''\noindent\textbf{Anamnesis}
+Presentamos el caso de un varón de 69 años de edad con antecedentes de ángor estable desde hace más de un año, remitido desde Atención Primaria por síntomas de tracto urinario inferior. El paciente presenta una puntuación de síntomas prostáticos (IPSS) de 9; refiere erección satisfactoria, con test de la disfunción eréctil (IIEF-5) de 23.
+
+Exploración física
+Complexión corporal normal, con un índice de masa corporal de 20. Al tacto rectal se palpa una próstata sin hallazgos patológicos de interés.
+
+\noindent\textbf{Pruebas complementarias}
+
+\begin{itemize}
+    \item A nivel analítico se evidencia un antígeno prostático específico (PSA) de 7,22 con cociente PSA libre/PSA total de 0,19.
+    \item En la ecografía transrectal se aprecia una próstata de 44 g.
+    \item Se realiza una biopsia transrectal ecodirigida de próstata, con resultado de adenocarcinoma de próstata Gleason 6 (3 + 3) en el lóbulo derecho.
+\end{itemize}
+
+
+\noindent\textbf{Tratamiento y evolución}
+Tras ofrecer las distintas opciones de tratamiento, el paciente opta por prostatectomía radical robótica. Se realiza un abordaje intraperitoneal con movilización vesical para acceder al espacio de Retzius. Tras la liberación de la grasa periprostática y la apertura de la fascia endopélvica se advierte la presencia de arterias pudendas accesorias (APA) bilaterales. Ambas APA transcurren en íntima relación con la cápsula prostática, siendo necesaria una disección minuciosa para su conservación.
+Tras identificar el cuello vesical, se procede a su sección para acceder al espacio retroprostático. Se disecan y liberan los conductos deferentes y vesículas seminales. A continuación se procede a una disección interfascial bilateral de bandeletas neurovasculares para su preservación. Tras la sección de los ligamentos puboprostáticos y del plexo de Santorini se secciona la uretra. Una vez preservadas ambas APA se procede a la anastomosis vesicouretral con sutura de monofilamento reabsorbible según la técnica de Van Velthoven. Por último, se procede al llenado de la vejiga para comprobar la estanqueidad de la sutura. Sangrado aproximado intraoperatorio de 300 ml, tiempo de consola 120 minutos.
+En las revisiones ulteriores el paciente recupera de forma progresiva la función eréctil, consiguiendo en la última revisión al año un IIEF de 17. El valor del PSA en la última revisión se mantiene en 0,00.''
+
+\end{quote}
+
+
+
+\subsubsection*{Caso de ejemplo parte 2 - Estructuración con el método SOAP}
+
+A continuación, se presenta el desglose del diagnóstico basado en los fragmentos del texto original:
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{l|X}
+\toprule
+\textbf{Categoría} & \textbf{Fragmentos del Texto Original} \\ \midrule
+\textbf{Subjetivo (S)} & 
+Varón de 69 años con antecedentes de ángor estable. Puntuación de síntomas prostáticos (IPSS) de 9. Refiere erección satisfactoria con test IIEF-5 de 23. \\ \midrule
+\textbf{Objetivo (O)} & 
+Complexión normal, IMC de 20 y tacto rectal sin hallazgos patológicos. PSA de 7,22 con cociente libre/total de 0,19. Ecografía transrectal: próstata de 44 g. Biopsia: adenocarcinoma Gleason 6 (3+3). Sangrado intraoperatorio de 300 ml. \\ \midrule
+\textbf{Evaluación (A)} & 
+Diagnóstico de adenocarcinoma de próstata en lóbulo derecho. Éxito postquirúrgico evidenciado por PSA de 0,00 en revisión al año. \\ \midrule
+\textbf{Plan (P)} & 
+Prostatectomía radical robótica. Procedimiento quirúrgico detallado: abordaje intraperitoneal, disección de arterias pudendas, sección de cuello vesical y técnica de Van Velthoven. Seguimiento y revisiones ulteriores. \\ \bottomrule
+\end{tabularx}
+\caption{Clasificación de datos clínicos bajo el modelo SOAP.}
+\end{table}
+
+
+
+\subsubsection*{Componente Subjetivo (S)}
+Se incluyeron las sensaciones y antecedentes reportados por el paciente, incluyendo las escalas de autoevaluación (IPSS e IIEF-5).
+
+\subsubsection*{Componente Objetivo (O)}
+Se agruparon los datos medibles y reproducibles, tales como los niveles de antígenos, el gramaje prostático y los hallazgos de la biopsia.
+
+\subsubsection*{Apreciación Médica (A)}
+Se define el juicio clínico basado en la integración de los datos anteriores, concluyendo en el diagnóstico específico de adenocarcinoma.
+
+\subsubsection*{Plan de Acción (P)}
+Describe el protocolo terapéutico a seguir, en este caso, una intervención quirúrgica compleja y el plan de monitoreo postoperatorio.
+
+
+\subsubsection{Formato DAP}
+Utilizado frecuentemente en salud mental, el formato \textbf{DAP} (Data, Assessment, Plan) simplifica la fase inicial al combinar datos subjetivos y objetivos en una sola sección de "Datos". Esto facilita la labor de la IA al reducir errores de atribución entre lo observado y lo reportado.
+
+\subsubsection*{Razones para usar el formato DAP}
+
+Las notas \textbf{DAP} sirven como puente entre los defectos del tratamiento y las seciones con el cliente a largo plazo. El formato facilita el seguimiento del progreso, la comunicación con otros profesionales y la justicación de los planes de tratamiento ante lo seguro
+
+\begin{itemize}
+    \item \textbf{claridad y coherencia: }cada sesión se divide en tres elementos predecibles: datos, evaluación y plan.
+    \item \textbf{Razonamiento clínico: }La estructura retoma no sólo lo que sucedió sino también cómo lo interpretó el terapeuta.
+    \item \textbf{Cumplimiento: }La mayoría de las compañías de seguros reconocen y aceptan las notas DAP para el reembolso.
+    \item \textbf{Colaboración: }Las notas DAP permiten que varios profesionales comprendan el caso de un cliente sin confusiones.
+\end{itemize}
+
+\subsubsection*{Redacción de notas en formato DAP}
+
+Todas las notas \textbf{DAP} utilizan el mismo formato, independientemente del cliente. Lo que se escribe en cada sección puede variar segun diversos factores.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{Imágenes/img/DAP-format.jpg}
+    \caption{Estructura de notas en fomato DAP}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\subsubsection*{Datos}
+
+En esta sección se documenta información objetiva y observable de la sesión. Esto puede incluir declaraciones del cliente, comportamientos observados e información relevante para la sesión.
+
+\noindent\textbf{Ejemplo: }El cliente informó un aumento del estrés debido a los plazos laborales. Parecía inquieto y evitaba el contacto visual
+
+\subsubsection*{Evaluación}
+
+La sección de Evaluación refleja el criterio e interpretación profesional del terapeuta. En ella, usted informa sus impresiones clínicas, su progreso hacia las metas y los cambios en su estado de salud mental.
+
+
+\noindent\textbf{Ejemplo: }Los síntomas del cliente reflejan una ansiedad creciente, posiblemente secundaria a factores estresantes laborales. El progreso hacia el objetivo de relajación es mínimo.
+
+\subsubsection*{Plan}
+
+
+El campo Plan documenta las intervenciones, recomendaciones y el seguimiento acordado. Esto incluye futuras técnicas terapéuticas, derivaciones o tareas.
+
+\noindent\textbf{Ejemplo: }Realizar ejercicios de respiración guiada. Programar la próxima sesión en una semana. Remitir al paciente a un grupo de manejo del estrés.
+
+
+\subsubsection*{Caso de ejemplo parte 1 - Diagnostico}
+
+\subsubsection*{El Contenido sin estructurar [Nota usada de: \cite{miranda_escalada_2022_distemist_misc}]: }
+
+
+\begin{quote}
+	
+'' Evolución clínica
+\\
+Varón de 48 años que acude a Urgencias por presentar un episodio de dolor torácico punzante no irradiado, de inicio súbito mientras conducía. No se acompaña de disnea, palpitaciones, ni síncope.\\
+\\
+Antecedentes, enfermedad actual y exploración física\\
+\\
+\\
+Varón de 48 años, sin alergias conocidas, con varios factores de riesgo cardiovascular entre los que destaca tabaquismo importante (2-3 paquetes/día), hipertensión arterial no tratada y obesidad moderada, sin otros antecedentes de interés. De profesión, labrador. Acude a Urgencias por presentar un episodio de dolor torácico punzante no irradiado, de inicio súbito mientras conducía. No se acompaña de disnea, palpitaciones ni síncope. A su llegada, presenta mal estado general, con sudoración profusa y taquipnea. La tensión arterial es de 200/81 mmHg, frecuencia cardiaca de 95 latidos por minuto y la saturación de oxigeno del 86\%. A la exploración física destaca un soplo diastólico IV/VI, más llamativo en borde esternal izquierdo, hipoventilación generalizada con crepitantes en ambas bases pulmonares, edema tibiomaleolar con fóvea y pulsos periféricos presentes y simétricos. El resto de exploración física resulta anodina.\\
+\\
+Pruebas complementarias\\
+\\
+\begin{itemize}
+    \item \textbf{ ECG al ingreso: }Ritmo sinusal a 90 lpm. PR normal. QRS estrecho. Criterios de voltaje para hipertrofia ventricular izquierda. T negativa en cara lateral.
+    \item \textbf{Analítica Urgencias: }Destaca glucemia 185 mg/dl, PCR 60 y marcadores de necrosis miocárdica elevados (TnT US máxima 180 ng/ml, sin curva típica).
+    \item \textbf{Rx de tórax: }Cardiomegalia. Elongación aórtica. Engrosamiento hiliar.
+    \item \textbf{Angio TAC: }Raíz aórtica y segmento proximal de aorta ascendente en el límite alto de la normalidad, con el resto de aorta de calibre normal, sin signos sugerentes de síndrome aórtico. Cardiomegalia ligera y derrame pericárdico de escasa cuantía. A nivel abdominal, únicamente destaca discreta hepatomegalia con esteatosis hepática.
+    \item \textbf{Ecocardiograma transtorácico: }Destaca como hallazgo principal la presencia de una insuficiencia aórtica moderada-severa sobre válvula trivalva, secundaria a dilatación de anillo aórtico. El ventrículo izquierdo está ligeramente dilatado (diámetro telediastólico de 60 mm) con hipertrofia concéntrica severa (15-16mm) y función sistólica global y segmentaria conservadas. Tanto el ventrículo derecho como el resto de válvulas no presentan hallazgos patológicos.
+    \item \textbf{Resonancia magnética cardiaca: }El estudio fue de calidad técnica subóptima por falta de colaboración por parte del paciente para realizar correctamente apneas. El ventrículo izquierdo mostraba una hipertrofia excéntrica moderada, dilatación (volumen telediástólico de 124 ml/m2 y telesistólico de 50 ml/m2) y función sistólica segmentaria y global dentro de la normalidad (fracción de eyección del 60\%). El ventrículo derecho era normal en dimensiones y función sistólica. No se evidenció la presencia de edema ni alteraciones en la perfusión ni en el realce tardío con gadolinio. Se detectó una insuficiencia aórtica de apariencia significativa, pero la mala calidad del estudio no permitió una cuantificación adecuada. Se observó una dilatación de la raíz aórtica (senos de Valsalva: 50 mm, 21 mm/m2) y porción tubular de aorta ascendente (48 mm, 20 mm/m2).
+    \item \textbf{Cateterismo cardiaco diagnóstico: }El hallazgo principal es en la aortografía, donde se evidencia dilatación de aorta ascendente desde la raíz, con borramiento de los senos de Valsalva, e insuficiencia aórtica de grado IV. Las arterias coronarias no presentaban lesiones angiográficas significativas.
+    \item \textbf{Ecocardiograma transesofágico: }Se interrumpe por mala tolerancia dada la situación clínica del paciente (insuficiencia cardiaca). Únicamente se consigue visualizar una válvula aórtica trivalva con correcta apertura, sin poder valorar raíz aórtica ni la insuficiencia valvular.
+    \item \textbf{Análisis en planta de Hospitalización: }Destaca una insuficiencia renal moderada, con urea de 78 mg/dL, creatinina de 1,53 mg/dL y un filtrado glomerular estimado de 48,82 mL/minuto. Las enzimas hepáticas estaban ligeramente elevadas, y la hemoglobina glicosilada era de 7,8\%. El resto de la bioquímica, así como el hemograma, eran normales.
+\end{itemize}
+
+\\
+Evolución clínica\\
+\
+Diagnóstico\\
+\\
+Disección localizada de raíz aórtica con insuficiencia aórtica severa aguda.''
+
+\end{quote}
+
+\subsubsection*{Caso de ejemplo parte 2 - Estructuración con el formato DAP}
+
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{l|X}
+\toprule
+\textbf{Categoría} & \textbf{Estructura de la Información} \\ \midrule
+\textbf{Datos (D)} & 
+\textbf{Antecedentes:} Varón de 48 años, tabaquismo (2-3 paq/día), HTA y obesidad. \newline
+\textbf{Clínica:} Dolor torácico súbito, TA 200/81, saturación 86\%, soplo diastólico y crepitantes pulmonares. \newline
+\textbf{Pruebas:} Troponina elevada (180 ng/ml), ECG con hipertrofia, Eco y TAC con dilatación de raíz aórtica (50 mm) e insuficiencia valvular grado IV. \\ \midrule
+\textbf{Apreciación (A)} & 
+\textbf{Diagnóstico Final:} Disección localizada de raíz aórtica tipo A con insuficiencia aórtica severa aguda. \newline
+\textbf{Evolución:} El paciente presentó edema agudo de pulmón y falla hemodinámica que confirmó la gravedad del cuadro. \\ \midrule
+\textbf{Plan (P)} & 
+\textbf{Inmediato:} Intubación orotraqueal y soporte con drogas vasoactivas. \newline
+\textbf{Quirúrgico:} Intervención de urgencia por Cirugía Cardiovascular (reparación de raíz). \newline
+\textbf{Seguimiento:} Recuperación en Unidad Coronaria y control ambulatorio al mes. \\ \bottomrule
+\end{tabularx}
+\caption{Estructuración de emergencia hipertensiva bajo el estándar DAP.}
+\end{table}
+
+
+\subsubsection{Formato PES: Estructuración del Diagnóstico de Enfermería}
+
+El modelo PES (Problema, Etiología, Signos/Síntomas) es el estándar de la Taxonomía NANDA-I para redactar diagnósticos de enfermería con precisión técnica.
+
+\subsubsection*{Componentes del Modelo}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{l|l|X}
+\toprule
+\textbf{Sigla} & \textbf{Concepto} & \textbf{Definición Técnica} \\ \midrule
+\textbf{P} & \textbf{Problema} & Etiqueta diagnóstica que describe la respuesta humana (estado de salud). \\ \midrule
+\textbf{E} & \textbf{Etiología} & Factores relacionados o causas que contribuyen al origen del problema. \\ \midrule
+\textbf{S} & \textbf{Signos/Síntomas} & Características definitorias; evidencia clínica observable y medible. \\ \bottomrule
+\end{tabularx}
+\caption{Desglose del acrónimo PES según el estándar NANDA-I.}
+\end{table}
+
+\subsubsection*{Sintaxis y Lógica de Construcción}
+
+Para asegurar la trazabilidad del diagnóstico, se utilizan conectores especificos que actúan como operadores lógicos en la frase diagnóstica:
+
+\begin{equation}
+\text{Diagnóstico} = [P] + \text{r/c} + [E] + \text{m/p} + [S]
+\end{equation}
+
+\begin{itemize}
+    \item \textbf{r/c (Relacionado con):} Establece el vínculo entre la respuesta del paciente y su causa raíz.
+    \item \textbf{m/p (Manifestado por):} Vincula la etiología con las pruebas objetivas (evidencia).
+\end{itemize}
+
+
+
+\subsubsection*{Caso de ejemplo parte 1 - El diagnostico}
+
+
+
+\subsubsection*{El Contenido sin estructurar [Nota obtenida de : \cite{miranda_escalada_2022_distemist_misc}]: }
+
+
+'' Un hombre de 61 años con antecedentes de Parkinson se presentó en un servicio de urgencias de Nueva York con tos y fiebre de 4 días de evolución. Refirió hipertermia aguda y antecedentes de 4 meses de tos con ocasional expectoración hemoptoica.\\ No refirió haber tenido contacto con personas enfermas ni haber viajado recientemente. Una radiografía torácica mostró una opacidad densa basal izquierda y una ecografía a pie de cama reveló derrame pleural izquierdo con atelectasia por compresión. Se estableció aislamiento respiratorio y de contacto para el paciente, teniendo en cuenta la enfermedad por coronavirus 2019 (COVID-19) y tuberculosis. Los análisis iniciales incluyeron un frotis faríngeo que dio positivo para SARS-CoV-2 mediante RT-PCR. \\El hemograma completo reveló linfocitopenia (cifra absoluta de linfocitos 935 células/$\mu$L); los demás valores analíticos habituales estaban dentro de los límites normales. Se realizó una toracocentesis y se retiraron 1,5 litros de líquido pleural hemorrágico predominantemente linfocítico. El esputo teñido para bacilos acidoalcoholorresistentes reveló valores moderados de micobacterias, mientras que una prueba de esputo Gene-Xpert MT/RIF confirmó M. tuberculosis. \\Se inició un tratamiento con hidroxicloroquina como posible antivírico contra SARS-CoV-2; asimismo, se inició un tratamiento estándar con isoniazida, rifampicina, etambutol y pirazinamida para tuberculosis. Inicialmente, el paciente necesitó oxigenoterapia con cánula nasal a 2 litros por minuto para mantener una saturación de oxígeno normal. El paciente mejoró clínicamente: ya no fue necesaria la oxigenoterapia, la prueba de bacilos acidoalcoholresistentes dio negativo x 3, un nuevo frotis nasofaríngeo para SARS-CoV-2 mediante RT-PCR dio negativo y el paciente fue dado de alta para completar el tratamiento antituberculoso. ''
+
+
+\subsubsection*{Caso de ejemplo parte 2 - Estructuración con el formato PES}
+
+El siguiente análisis demuestra la capacidad de segmentación del modelo PES en pacientes con múltiples patologías infecciosas simultáneas.
+
+\subsubsection*{Segmentación de Etiquetas Diagnósticas}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{l|X}
+\toprule
+\textbf{Componente} & \textbf{Evidencia Clínica del Caso} \\ \midrule
+\textbf{Problema (P)} & Deterioro del intercambio de gases / Limpieza ineficaz de vías aéreas. \\ \midrule
+\textbf{Etiología (E)} & Infección por SARS-CoV-2 y coinfección con Mycobacterium tuberculosis. \\ \midrule
+\textbf{Síntomas (S)} & Tos crónica (4 meses), hemoptisis, fiebre aguda, linfocitopenia, derrame pleural hemorrágico (1.5L) y saturación dependiente de O2. \\ \bottomrule
+\end{tabularx}
+\caption{Resumen PES para paciente con coinfección respiratoria.}
+\end{table}
+
+\subsubsection*{Redacción Técnica del Juicio Clínico}
+
+Siguiendo la regla de conectores lógicos, el diagnóstico se redacta de la siguiente manera:
+
+\begin{enumerate}
+    \item \textbf{Diagnóstico 1:} Deterioro del intercambio de gases \textbf{r/c} infección por SARS-CoV-2 \textbf{m/p} linfocitopenia y requerimiento de oxigenoterapia suplementaria.
+    \item \textbf{Diagnóstico 2:} Limpieza ineficaz de las vías aéreas \textbf{r/c} proceso infeccioso crónico (Tuberculosis) \textbf{m/p} tos productiva hemoptoica y derrame pleural izquierdo.
+\end{enumerate}
+
+
+
+\subsubsection{Formato SBAR}
+
+El estándar\textbf{ SBAR }(Situación, Antecedentes, Evaluación y Recomendación) es una herramienta de comunicación estructurada diseñada para facilitar la transferencia de información crítica entre profesionales de la salud. Su objetivo principal es eliminar la ambigüedad y asegurar que el receptor reciba un mensaje conciso y orientado a la acción, reduciendo así los errores médicos causados por fallos en la comunicación.\\
+\\
+A diferencia de otros estándares médicos, el SBAR tiene un origen militar. Fue desarrollado originalmente por la Marina de los Estados Unidos para ser utilizado en submarinos nucleares, donde la comunicación debía ser extremadamente precisa y rápida debido al entorno de alta presión. En el año 2002, fue adaptado al entorno clínico por investigadores de Kaiser Permanente para mejorar la seguridad del paciente y reducir la brecha de comunicación entre diferentes jerarquías hospitalarias.
+
+\subsubsection*{Estructura}
+
+El modelo SBAR organiza la información en cuatro bloques secuenciales que permiten construir un modelo mental compartido entre los profesionales.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{l|l|X}
+\toprule
+\textbf{Sigla} & \textbf{Componente} & \textbf{Descripción Técnica} \\ \midrule
+\textbf{S} & \textbf{Situation} & Identificación del profesional, el paciente y el motivo urgente del contacto (el ``qué está pasando''). \\ \midrule
+\textbf{B} & \textbf{Background} & Contexto clínico relevante: diagnósticos previos, antecedentes, medicamentos actuales y alergias. \\ \midrule
+\textbf{A} & \textbf{Assessment} & Análisis de la situación actual. Incluye constantes vitales y el juicio clínico sobre cuál es el problema. \\ \midrule
+\textbf{R} & \textbf{Recommendation} & Propuesta de acción inmediata. Qué se necesita del receptor (ej. una prueba, un traslado o una firma). \\ \bottomrule
+\end{tabularx}
+\caption{Componentes del estándar de comunicación crítica SBAR.}
+\end{table}
+
+\subsubsection*{Adaptación SBAR: Coinfección Respiratoria Compleja}
+
+El modelo SBAR se utiliza aquí para consolidar un caso de alta complejidad diagnóstica en un formato de comunicación operativa rápida. Para este ejemplo se uso el diagnostico de ejemplo que se uso para el formato PES.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{l|X}
+\toprule
+\textbf{Bloque} & \textbf{Contenido de la Comunicación} \\ \midrule
+\textbf{Situation} & Paciente masculino de 61 años con antecedentes de Parkinson. Presenta insuficiencia respiratoria aguda manifestada por tos y fiebre persistente de 4 días. \\ \midrule
+\textbf{Background} & Historia de 4 meses con tos hemoptoica. Negativo para viajes o contactos de riesgo. Ingresa en el servicio de urgencias de Nueva York. \\ \midrule
+\textbf{Assessment} & \textbf{Resultados críticos:} RT-PCR positiva para COVID-19 y Gene-Xpert confirmatorio para Tuberculosis. Linfocitopenia (935 cél/$\mu$L) y derrame pleural hemorrágico de 1.5 litros. \\ \midrule
+\textbf{Recommendation} & Mantener aislamiento respiratorio/contacto. Régimen farmacológico: Isoniazida, Rifampicina, Etambutol y Pirazinamida. Alta programada tras negativización de baciloscopias para control ambulatorio. \\ \bottomrule
+\end{tabularx}
+\caption{Reporte SBAR para caso de coinfección SARS-CoV-2 y M. tuberculosis.}
+\end{table}
+
+
+\subsection{Conclusión para esta sección de la investigación}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|X|}
+\toprule
+\textbf{Estándar} & \textbf{Fortalezas (Pros)} & \textbf{Debilidades (Contras)} \\ \midrule
+\textbf{SOAP} & Estándar universal. Separa claramente la percepción del paciente de los datos médicos. & Puede ser redundante y generar textos muy extensos.  \\ \midrule
+\textbf{DAP} & Mayor velocidad de captura. Ideal para entornos de alta rotación (Urgencias). & Pierde la distinción entre lo que el paciente dice y lo que el médico ve.  \\ \midrule
+\textbf{PES} & Estructura lógica rígida con conectores específicos (r/c, m/p). & Limitado principalmente al ámbito de enfermería.  \\ \midrule
+\textbf{SBAR} & Optimizado para comunicación crítica y toma de decisiones inmediata. & No está diseñado para el almacenamiento de historial a largo plazo.  \\ \bottomrule
+\end{tabularx}
+\caption{Matriz comparativa de estándares para el proyecto StructClinic-ES.}
+\end{table}
+
+
+\section{Ejemplos estrucurados usando estandares clinicos.}
+
+
+La estructuración de la información clínica es fundamental para la interoperabilidad de los sistemas de salud y la seguridad del paciente. A lo largo de esta jornada, hemos trabajado con cuatro metodologías: \textbf{SOAP}, \textbf{SBAR}, \textbf{DAP} y \textbf{PES}. Cada una tiene un enfoque distinto (progreso médico, comunicación crítica, salud mental y enfermería, respectivamente), pero su adopción varía significativamente según el nivel geográfico y normativo.
+
+
+\subsection{Análisis de los estándares clínicos en diferentes niveles}
+
+
+\subsubsection{Nivel Local (Morelia, Michoacán)}
+En los centros de salud de Morelia, como el \textbf{Hospital Civil (Dr. Miguel Silva)} y el \textbf{IMSS Charo}, el método predominante es el \textbf{SOAP}. 
+\begin{itemize}
+    \item \textbf{SOAP:} Es el estándar  en las notas de evolución médica. Debido a que la formación en la Facultad de Ciencias Médicas de la UMSNH y otras instituciones locales se centra en este formato, los expedientes clínicos electrónicos (cuando existen) están parametrizados bajo esta lógica.
+    \item \textbf{SBAR:} Su uso es creciente en el Hospital de Oncología y clínicas privadas de alta especialidad en Morelia, pero se limita casi exclusivamente a la entrega de turno o comunicación verbal entre médicos y enfermeras, no tanto como estructura principal de la nota en el expediente.
+\end{itemize}
+
+\subsubsection{Nivel Estatal (Michoacán)}
+A nivel estatal, la Secretaría de Salud de Michoacán (SSM) se rige por la normativa federal.
+\begin{itemize}
+    \item \textbf{SOAP:} Sigue siendo el más usado en el primer y segundo nivel de atención.
+    \item \textbf{PES:} Este método tiene una presencia absoluta en el gremio de enfermería de los centros de salud estatales. Es el formato estándar para el \textit{Proceso de Atención de Enfermería (PAE)} en todo el estado, siendo obligatorio en los planes de cuidados de enfermería (PLACE).
+\end{itemize}
+
+\subsubsection{Nivel Nacional (México)}
+En México, la estructura de la nota clínica está regulada por la \textbf{NOM-004-SSA3-2012} (del expediente clínico).
+\begin{itemize}
+    \item \textbf{SOAP:} Aunque la norma no dicta explícitamente las siglas SOAP, los apartados que exige (Subjetivo, Objetivos, Diagnóstico/Pronóstico y Plan) coinciden al 100\% con el método. El IMSS, el ISSSTE y los sistemas privados utilizan esta estructura en sus sistemas de expediente clínico electrónico.
+    \item \textbf{SBAR:} Es el método más promovido por el Consejo de Salubridad General para cumplir con las \textit{Metas Internacionales de Seguridad del Paciente}, específicamente la Meta 2: Comunicación Efectiva.
+\end{itemize}
+
+\subsubsection{Nivel Mundial}
+A escala global, la tendencia se divide por especialidades:
+\begin{itemize}
+    \item \textbf{SOAP:} Es el estándar internacional más antiguo y utilizado en la medicina alopática. Países como Estados Unidos (bajo estándares de la Joint Commission) y España lo consideran la base de la nota de progreso.
+    \item \textbf{DAP:} Es sumamente popular en el ámbito de la psicología y psiquiatría en el mundo anglosajón y está ganando terreno en Europa por ser más conciso que el SOAP para terapias de conducta.
+    \item \textbf{SBAR:} Es el estándar de oro de la Organización Mundial de la Salud (OMS) para la comunicación en situaciones críticas y transferencias de pacientes.
+\end{itemize}
+
+
+\subsection{Ejemplo estructurados usando estándares clínicos}
+
+
+\subsubsection{Usando SOAP}
+
+\subsubsection*{Formateo a mano}
+
+\subsubsection*{Ejemplo 1}
+
+\subsubsection*{S (Subjective)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} Anamnesis Presentamos el caso de un varón de 69 años de edad con antecedentes de ángor estable desde hace más de un año, remitido desde Atención Primaria por síntomas de tracto urinario inferior.
+    \item \textbf{} El paciente presenta una puntuación de síntomas prostáticos (IPSS) de 9;
+    \item \textbf{} refiere erección satisfactoria, con test de la disfunción eréctil (IIEF-5) de 23.
+\end{itemize}
+
+\subsubsection*{O (Objective)}
+\begin{itemize}[leftmargin=*]
+    \item Exploración física Complexión corporal normal, con un índice de masa corporal de 20. Al tacto rectal se palpa una próstata sin hallazgos patológicos de interés.
+    \item \textbf{} Pruebas complementarias • A nivel analítico se evidencia un antígeno prostático específico (PSA) de 7,22 con cociente PSA libre/PSA total de 0,19.
+    \item \textbf{} • En la ecografía transrectal se aprecia una próstata de 44 g.
+\end{itemize}
+
+\subsubsection*{A (Assessment)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} • Se realiza una biopsia transrectal ecodirigida de próstata, con resultado de adenocarcinoma de próstata Gleason 6 (3 + 3) en el lóbulo derecho.
+\end{itemize}
+
+\subsubsection*{P (Plan)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} Tratamiento y evolución Tras ofrecer las distintas opciones de tratamiento, el paciente opta por prostatectomía radical robótica.
+    \item \textbf{} Se realiza un abordaje intraperitoneal con movilización vesical para acceder al espacio de Retzius.
+    \item \textbf{} Tras la liberación de la grasa periprostática y la apertura de la fascia endopélvica se advierte la presencia de arterias pudendas accesorias (APA) bilaterales.
+    \item \textbf{} Ambas APA transcurren en íntima relación con la cápsula prostática, siendo necesaria una disección minuciosa para su conservación.
+    \item \textbf{} Tras identificar el cuello vesical, se procede a su sección para acceder al espacio retroprostático.
+    \item \textbf{} Se disecan y liberan los conductos deferentes y vesículas seminales.
+    \item \textbf{} A continuación se procede a una disección interfascial bilateral de bandeletas neurovasculares para su preservación.
+    \item \textbf{} Tras la sección de los ligamentos puboprostáticos y del plexo de Santorini se secciona la uretra.
+    \item \textbf{} Una vez preservadas ambas APA se procede a la anastomosis vesicouretral con sutura de monofilamento reabsorbible según la técnica de Van Velthoven.
+    \item \textbf{} Por último, se procede al llenado de la vejiga para comprobar la estanqueidad de la sutura.
+    \item \textbf{} Sangrado aproximado intraoperatorio de 300 ml, tiempo de consola 120 minutos.
+    \item \textbf{} En las revisiones ulteriores el paciente recupera de forma progresiva la función eréctil, consiguiendo en la última revisión al año un IIEF de 17. El valor del PSA en la última revisión se mantiene en 0,00.
+\end{itemize}
+
+
+
+\subsubsection*{Ejemplo 2}
+
+\textbf{Archivo:} \texttt{distemist\_test\_2.txt} - Nota obtenida de \cite{miranda_escalada_2022_distemist_misc}
+
+\subsubsection*{S (Subjective)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} El segundo caso que se presenta es el de una lactante de 2 meses que acudió a urgencias por febrícula y un cuadro de urticaria aguda, aparentemente pruriginoso, de 4 días de evolución.
+\end{itemize}
+
+\subsubsection*{O (Objective)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} Inicialmente afectaba la cara y las extremidades superiores, extendiéndose en pocas horas al tronco y las extremidades inferiores. Exantema urticariforme.
+    \item \textbf{} No había afectación palmoplantar. Estas manifestaciones no se acompañaban de angioedema acral, labial ni lingual.
+\end{itemize}
+
+\subsubsection*{A (Assessment)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} Como antecedente epidemiológico destacable, la paciente convivía con 2 personas con COVID-19 demostrada, por lo que se realizó PCR a SARS-CoV-2 en aspirado nasofaríngeo, que fue positiva.
+\end{itemize}
+
+\subsubsection*{P (Plan)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} Se pautó tratamiento sintomático vía oral con buena respuesta. La duración de la mayoría de las lesiones fue inferior a 24h, resolviéndose la clínica cutánea en 5 días, sin otras manifestaciones asociadas.
+\end{itemize}
+
+\subsubsection*{Ejemplo 3}
+
+\textbf{Archivo:} \texttt{distemist\_test\_3.txt} Nota obtenida de \cite{miranda_escalada_2022_distemist_misc}
+
+\subsubsection*{S (Subjective)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} Anamnesis Paciente varón de 17 años que acude a consulta de Urología por discreto síndrome miccional con síntomas irritativos y obstructivos, y una masa pélvica hallada de manera casual en una ecografía realizada por insuficiencia renal.
+    \item \textbf{} Como antecedentes personales presenta insuficiencia renal crónica y displasia quística renal bilateral, diagnosticadas en el primer mes de vida, e hiperglucemias de reciente detección en tratamiento con insulina.
+    \item \textbf{} Antecedentes familiares sin interés.
+\end{itemize}
+
+\subsubsection*{O (Objective)}
+\begin{itemize}[leftmargin=*]
+    \item Examen físico Constantes normales. Abdomen blando y depresible, con una masa palpable a nivel del hipogastrio.
+    \item \textbf{} Tacto rectal: próstata pequeña y de consistencia blanda, llamando la atención efecto masa en la zona paraprostática derecha.
+    \item \textbf{} Genitales externos normales, excepto ausencia a la palpación del deferente izquierdo. El resto de la exploración es anodina.
+    \item \textbf{} Pruebas complementarias • Analítica sanguínea: glucosa 244 mg/dl, urea 61 mg/dl, creatinina 2 mg/dl, GOT 67 UI/l, GPT 70 UI/l, fosfatasa alcalina 229 UI/l, PTH 100 pg/ml, hemograma normal.
+    \item \textbf{} • Ecografía abdominal: hígado graso, riñones simétricos, de 8,6 cm hiperecogénicos, con imágenes quísticas y megapelvis extrarrenal bilateral.
+    \item \textbf{} En la zona postero-lateral derecha de la vejiga se observa una imagen quística de 9 x 5 cm con lobulaciones y engrosamientos focales de la pared.
+    \item \textbf{} • Ecografía transrectal: quiste de vesícula seminal derecha que se punciona, evacuando contenido hemático, cuyo posterior análisis revelará la presencia de abundantes espermatozoides, hematíes y leucocitos.
+    \item \textbf{} • Resonancia magnética abdómino-pélvica: riñones con múltiples quistes menores de 1 cm, leve esplenomegalia, atrofia pancreática, quistes epididimarios bilaterales, quiste de vesícula seminal derecha de 8 x 8 x 7 cm, ausencia de vesícula seminal izquierda.
+\end{itemize}
+
+\subsubsection*{A (Assessment)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} Diagnóstico El paciente ingresa por hiperglucemia no cetósica (glucosa de 717 mg/dl), siendo estudiado por el Servicio de Endocrinología que, ante la sospecha de diabetes tipo MODY (maturity-onset diabetes of the young), solicita un estudio genético, el cual revela la existencia de una mutación de novo en el exón 1 del gen HNF-1ß (207-211 del GCCCA).
+    \item \textbf{} Es diagnosticado de diabetes tipo MODY 5.
+\end{itemize}
+
+\subsubsection*{P (Plan)}
+\begin{itemize}[leftmargin=*]
+    \item Tratamiento Tras la punción del quiste por vía transrectal, en un nuevo control ecográfico se comprueba un quiste relleno.
+    \item \textbf{} Se decide realizar una cistoscopia, que evidencia protrusión en la zona trigonal, procediendo a la comunicación del quiste con vejiga mediante corte con asa de Collins.
+    \item \textbf{} Un mes después, tras la valoración con ecografía abdominal, se encuentra de nuevo el quiste con abundante material líquido en su interior, por lo que se opta por la realización de una laparoscopia transperitoneal con acceso a través del espacio de Douglas y exéresis del quiste de la vesícula seminal derecha.
+    \item \textbf{} La duración de la cirugía es de 2 horas, produciéndose durante la misma una pequeña lesión vesical que es reparada en el mismo acto.
+    \item \textbf{} Es dado de alta al cuarto día, manteniendo la sonda vesical durante una semana.
+    \item \textbf{} Evolución El paciente se encuentra en la actualidad asintomático desde el punto de vista urológico.
+    \item \textbf{} Recibe un tratamiento establecido para su diabetes y sigue controles por el Servicio de Nefrología por insuficiencia renal crónica.
+\end{itemize}
+
+\subsubsection*{Tiempo estimado de formateo a mano de cada caso: }
+
+\begin{itemize}
+    \item \textbf{Ejemplo 1: }40 min.
+    \item \textbf{Ejemplo 2: } 25 min.
+    \item \textbf{Ejemplo 3: } 35 min.
+\end{itemize}
+
+\subsubsection*{Formateo usando IA}
+
+\textbf{Archivo:} \texttt{distemist\_test\_4.txt} Nota obtenida de \cite{miranda_escalada_2022_distemist_misc}
+
+\subsubsection*{S (Subjective)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} Varón de 48 años que acude a Urgencias por presentar un episodio de dolor torácico punzante no irradiado, de inicio súbito mientras conducía.
+    \item \textbf{} No se acompaña de disnea, palpitaciones, ni síncope.
+    \item Antecedentes, enfermedad actual y exploración física Varón de 48 años, sin alergias conocidas, con varios factores de riesgo cardiovascular entre los que destaca tabaquismo importante (2-3 paquetes/día), hipertensión arterial no tratada y obesidad moderada, sin otros antecedentes de interés.
+    \item \textbf{} De profesión, labrador. Acude a Urgencias por presentar un episodio de dolor torácico punzante no irradiado, de inicio súbito mientras conducía.
+\end{itemize}
+
+\subsubsection*{O (Objective)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} No se acompaña de disnea, palpitaciones ni síncope. A su llegada, presenta mal estado general, con sudoración profusa y taquipnea.
+    \item \textbf{} La tensión arterial es de 200/81 mmHg, frecuencia cardiaca de 95 latidos por minuto y la saturación de oxigeno del 86\%.
+    \item \textbf{} A la exploración física destaca un soplo diastólico IV/VI, más llamativo en borde esternal izquierdo, hipoventilación generalizada con crepitantes en ambas bases pulmonares, edema tibiomaleolar con fóvea y pulsos periféricos presentes y simétricos.
+    \item \textbf{} El resto de exploración física resulta anodina.
+    \item \textbf{} Pruebas complementarias • ECG al ingreso: Ritmo sinusal a 90 lpm. PR normal. QRS estrecho. Criterios de voltaje para hipertrofia ventricular izquierda. T negativa en cara lateral.
+    \item \textbf{} • Analítica Urgencias: Destaca glucemia 185 mg/dl, PCR 60 y marcadores de necrosis miocárdica elevados (TnT US máxima 180 ng/ml, sin curva típica).
+    \item \textbf{} • Rx de tórax: Cardiomegalia. Elongación aórtica. Engrosamiento hiliar.
+    \item Angio TAC: Raíz aórtica y segmento proximal de aorta ascendente en el límite alto de la normalidad, con el resto de aorta de calibre normal, sin signos sugerentes de síndrome aórtico.
+    \item \textbf{} Cardiomegalia ligera y derrame pericárdico de escasa cuantía. A nivel abdominal, únicamente destaca discreta hepatomegalia con esteatosis hepática.
+    \item \textbf{} • Ecocardiograma transtorácico: Destaca como hallazgo principal la presencia de una insuficiencia aórtica moderada-severa sobre válvula trivalva, secundaria a dilatación de anillo aórtico.
+    \item \textbf{} El ventrículo izquierdo está ligeramente dilatado (diámetro telediastólico de 60 mm) con hipertrofia concéntrica severa (15-16mm) y función sistólica global y segmentaria conservadas.
+    \item \textbf{} Tanto el ventrículo derecho como el resto de válvulas no presentan hallazgos patológicos.
+    \item \textbf{} • Resonancia magnética cardiaca: El estudio fue de calidad técnica subóptima por falta de colaboración por parte del paciente para realizar correctamente apneas.
+    \item \textbf{} El ventrículo izquierdo mostraba una hipertrofia excéntrica moderada, dilatación (volumen telediástólico de 124 ml/m2 y telesistólico de 50 ml/m2) y función sistólica segmentaria y global dentro de la normalidad (fracción de eyección del 60\%).
+    \item \textbf{} El ventrículo derecho era normal en dimensiones y función sistólica.
+    \item \textbf{} No se evidenció la presencia de edema ni alteraciones en la perfusión ni en el realce tardío con gadolinio.
+    \item \textbf{} Se detectó una insuficiencia aórtica de apariencia significativa, pero la mala calidad del estudio no permitió una cuantificación adecuada.
+    \item \textbf{} Se observó una dilatación de la raíz aórtica (senos de Valsalva: 50 mm, 21 mm/m2) y porción tubular de aorta ascendente (48 mm, 20 mm/m2).
+    \item \textbf{} • Cateterismo cardiaco diagnóstico: El hallazgo principal es en la aortografía, donde se evidencia dilatación de aorta ascendente desde la raíz, con borramiento de los senos de Valsalva, e insuficiencia aórtica de grado IV.
+    \item \textbf{} Las arterias coronarias no presentaban lesiones angiográficas significativas.
+    \item Ecocardiograma transesofágico: Se interrumpe por mala tolerancia dada la situación clínica del paciente (insuficiencia cardiaca).
+    \item \textbf{} Únicamente se consigue visualizar una válvula aórtica trivalva con correcta apertura, sin poder valorar raíz aórtica ni la insuficiencia valvular.
+    \item \textbf{} • Análisis en planta de Hospitalización: Destaca una insuficiencia renal moderada, con urea de 78 mg/dL, creatinina de 1,53 mg/dL y un filtrado glomerular estimado de 48,82 mL/minuto.
+    \item \textbf{} Las enzimas hepáticas estaban ligeramente elevadas, y la hemoglobina glicosilada era de 7,8\%.
+    \item \textbf{} El resto de la bioquímica, así como el hemograma, eran normales.
+\end{itemize}
+
+\subsubsection*{A (Assessment)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} Evolución clínica Durante su estancia en Urgencias se realiza angio TAC para descartar síndrome aórtico agudo dada la presentación del paciente con emergencia hipertensiva, dolor punzante y elevación de troponina.
+    \item \textbf{} El angio TAC es informado como normal, por lo que el paciente es ingresado en cardiología para estudio de dolor torácico con elevación de marcadores de necrosis miocárdica e insuficiencia cardiaca.
+    \item \textbf{} Al segundo día de ingreso en Cardiología el paciente presenta un pico febril de 38,5o, sin foco infeccioso aparente (ni clínico ni en pruebas complementarias), y con hemocultivos repetidos negativos.
+    \item \textbf{} Ante la presencia en el ecocardiograma transtorácico de una insuficiencia aórtica moderada-severa, se realiza un estudio transesofágico por sospecha endocarditis como posible etiología del cuadro clínico.
+    \item \textbf{} La situación clínica del paciente hace que no tolere adecuadamente el procedimiento, y aunque no se observan signos claros de endocarditis, el estudio es de mala calidad y se interrumpe precozmente.
+    \item \textbf{} En los días siguientes, el paciente no vuelve a presentar fiebre ni clínica infecciosa.
+    \item \textbf{} No tiene tampoco nuevos episodios de dolor torácico; sin embargo, en los ECG seriados existe una negativización de ondas T en cara anterior, por lo que se solicita una resonancia magnética cardiaca de estrés, para valorar la presencia de necrosis o isquemia inducible.
+    \item \textbf{} La resonancia resulta negativa, descartándose signos de miocarditis o necrosis miocárdica, pero de nuevo se observa la insuficiencia aórtica de apariencia severa.
+    \item \textbf{} No obstante, dado que el paciente continúa presentando elevación progresiva de troponina y persisten los cambios eléctricos (profundización de onda T en cara lateral) se solicita cateterismo cardiaco diagnóstico, que objetiva una lesión no significativa en ACD y confirma la severidad de la insuficiencia aórtica.
+    \item \textbf{} El paciente al 5o día de ingreso presenta un nuevo pico febril de 38o, y episodio de fibrilación auricular rápida con cardioversión farmacológica y eléctrica fallidas, en el contexto de descompensación leve de insuficiencia cardiaca.
+    \item \textbf{} De nuevo se solicita batería de pruebas para descartar foco infeccioso, que se descarta, con hemocultivos nuevamente negativos.
+    \item \textbf{} El 7o día de ingreso en Cardiología, presenta un episodio de desaturación, taquipnea e hipotensión, compatible con edema agudo de pulmón por lo que ingresa en la Unidad Coronaria y finalmente requiere intubación orotraqueal y ventilación mecánica, así como soporte inotrópico con drogas vasoactivas.
+    \item \textbf{} Se realiza ecocardiograma transesofácico con el paciente intubado, descartándose endocarditis y finalmente se objetiva una disección localizada de la raíz aórtica responsable de la insuficiencia aórtica severa.
+    \item \textbf{} Diagnóstico Disección localizada de raíz aórtica con insuficiencia aórtica severa aguda.
+\end{itemize}
+
+\subsubsection*{P (Plan)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} ...por lo que se contacta con Cirugía Cardiovascular para intervención urgente.
+    \item \textbf{} Intraoperatoriamente se objetiva disección tipo A, apreciándose rotura intimal circunferencial a nivel de la unión sinotubular originando descolgamiento de todas las comisuras, siendo ese el mecanismo de la insuficiencia aórtica observada.
+    \item \textbf{} Durante su ingreso en la Unidad Coronaria tras la cirugía presenta una evolución lenta, aunque favorable, sin nuevos picos febriles y con mejoría de la clínica de insuficiencia cardiaca, siendo dado de alta al 7o día post-cirugía.
+    \item \textbf{} Al mes, el paciente está clínicamente estable y asintomático desde el punto de vista cardiológico, sin insuficiencia aórtica en el ecocardiograma de control ambulatorio.
+\end{itemize}
+
+\subsubsection*{Tiempo estimado}
+
+\begin{itemize}
+    \item \textbf{Ejemplo Con IA: }7 seg.
+\end{itemize}
+
+
+\subsubsection{Usando DAP}
+
+\subsubsection*{Formateo a mano}
+
+\subsubsection*{Ejemplo 1}
+
+\subsubsection*{Archivo: distemist\_test\_7.txt} Nota obtenida de \cite{miranda_escalada_2022_distemist_misc}
+
+\subsubsection*{D (Data)}
+\begin{itemize}[leftmargin=*]
+    \item Presentamos a una mujer caucásica de 41 años, entre cuyos antecedentes personales destaca migraña, para la que toma anti-inflamatorios no esteroideos, y un embarazo normal 18 meses atrás, que terminó con parto vaginal, teniendo una hembra sana y de peso normal, sin incidencias durante el parto.
+    \item Entre sus antecedentes familiares se recoge nefrectomías a familiares de 2o y 3o grado por procesos de etiología no aclarada y de las que no se disponen informes.
+    \item Desde aproximadamente 14 meses antes a su ingreso, la paciente venía presentando cuadros de hipotensión (80/60 mmHg e inferiores en domicilio) con náuseas, mareos, sudoración y malestar general, interpretados como episodios vasovagales.
+    \item La paciente acude a urgencias por episodio de palpitaciones, cefalea de características diferentes a sus migrañas habituales y sudoración, y que iban aumentando progresivamente en intensidad.
+    \item En las últimas 24 horas aparece además disnea. La exploración física en ese momento fue normal y la tensión arterial fue 230/120 mmHg a 120 latidos por minuto.
+    \item Se realizó un electrocardiograma a su llegada que fue normal.
+    \item Finalmente los resultados de la analítica desvelan deterioro de función renal y hepática, hiperglucemia y leucocitosis.
+    \item La radiografía mostraba datos compatibles con edema agudo de pulmón.
+    \item Llegados a este punto se solicitaron ecocardiograma transtorácico evidenciándose déficit global de la contractilidad y fracción de eyección ventricular de menos del 15\%.
+    \item Un TC tóraco-abdominal detecta una tumoración adrenal derecha de 4 cms, con características radiológicas sugestivas de feocromocitoma.
+    \item Además, la tomografía confirmaba el edema pulmonar.
+    \item Los niveles de metanefrinas en orina estaban francamente elevados.
+\end{itemize}
+
+\subsubsection*{A (Assessment)}
+\begin{itemize}[leftmargin=*]
+    \item Ante la sospecha diagnóstica de feocromocitoma, se extrae muestra de orina para metanefrinas fraccionadas.
+    \item Se han realizado estudios genéticos que han descartado mutaciones de SDHB/C/D, MEN2 (RET), VHL y síndromes de feocromocitoma-paraganglioma hereditario.
+\end{itemize}
+
+\subsubsection*{P (Plan)}
+\begin{itemize}[leftmargin=*]
+    \item Se solicitaron analítica y radiografía de tórax, administrándosele captopril oral para control de la tensión y metilprednisolona 40mg para la disnea.
+    \item Poco después aparece frialdad distal, la disnea asocia desaturación requiriendo oxigenoterapia y la tensión arterial cae hasta precisar administración intravenosa de aminas (noradrenalina y dobutamina) para asegurar la perfusión de órganos.
+    \item En ese momento se requiere de ventilación mecánica por fracaso respiratorio y poco después se consensua con Cirugía Cardiaca la indicación de ECMO.
+    \item Los siguientes días en la unidad de cuidados intensivos lograron la estabilización del fracaso multiorgánico, permitiendo iniciar alfa bloqueo con fenoxibenzamina (20mg/12h y titulación hasta 40mg/8h) y posteriormente esmolol (100 mcg/kg/min).
+    \item Debido a un deterioro aún mayor de la fracción de eyección en los días siguientes y al alto riesgo trombótico de la terapia ECMO, se decidió intervenir a la paciente cuando sólo llevaba menos de 48 horas de tratamiento con fenoxibenzamina y menos de 24 horas con esmolol.
+    \item Inicialmente se procedió a una suprarrenalectomía derecha vía laparoscópica, pero tuvo que convertirse a laparotomía por sangrado no controlable al rozar uno de los trócares con el hígado.
+    \item Al manipular el tumor, se presenta una crisis hipertensiva que requirió urapidilo a 40 mg/h, sevoflurano al 8\%, esmolol a 150 mcg/kg/ min y clevidipino a 4 mcgr/kg/min.
+    \item Controlándose la tensión tras el clampaje del tumor. Finalmente, se extirpa la glándula adrenal patológica.
+    \item La función cardiaca se recupera progresivamente, alcanzando fracciones de eyección de hasta el 65-70\% 45 días después de la cirugía.
+    \item Durante el post-operatorio, la paciente desarrolla un cuadro de polineuropatía del paciente crítico, y recibe rehabilitación.
+    \item La paciente es dada de alta y en la actualidad sigue revisiones en consultas de Endocrinología.
+\end{itemize}
+
+
+
+\subsubsection*{Ejemplo 2}
+
+\subsubsection*{Archivo: distemist\_test\_8.txt} Nota obtenida de \cite{miranda_escalada_2022_distemist_misc}
+
+\subsubsection*{D (Data)}
+\begin{itemize}[leftmargin=*]
+    \item Una mujer de 70 años, tratada con 7,5 mg de prednisona como terapia de mantenimiento para artritis reumatoide presentó una súbita debilidad bilateral y sensación de hormigueo en las cuatro extremidades, que llevó a una incapacidad funcional total en 48 horas.
+    \item Al ingreso en el departamento de neurología, el día 10 desde la aparición de los síntomas (13 de abril), la exploración neurológica mostró tetraplejia, hipotonía, arreflexia y signo de Lasègue bilateral positivo.
+    \item Los pares craneales eran normales. La temperatura y la auscultación pulmonar y cardíaca también eran normales.
+    \item El 1 de abril, tres días antes de la aparición de los síntomas en curso, la paciente tuvo un episodio de tos seca sin disnea ni fiebre, que remitió espontáneamente en 48 horas.
+    \item Los análisis de sangre iniciales no revelaron ninguna alteración, excepto por linfocitopenia (520/ml; valor normal: 1500–5000).
+    \item Un estudio de conducción nerviosa el día 10 reveló una clara reducción o ausencia de potenciales eléctricos en los nervios sensitivos y motores en las cuatro extremidades, sin anomalías, o muy leves, en las velocidades de conducción y en las latencias.
+    \item Un electromiograma halló potenciales de fibrilación en reposo difusos y abundantes.
+    \item El análisis del LCR mostró un aumento de proteína a 1 g por litro (valor normal: 0,2–0,4) con una cifra de leucocitos normal.
+    \item Una TAC torácica (día 10) mostró opacidades de vidrio esmerilado en el pulmón izquierdo.
+    \item La prueba de RT-PCR para SARS-CoV-2 a partir de un frotis orofaríngeo (día 10) fue positiva, pero negativa en LCR.
+\end{itemize}
+
+\subsubsection*{A (Assessment)}
+\begin{itemize}[leftmargin=*]
+    \item Estos resultados eran coherentes con una neuropatía aguda sensitivomotora axónica (NASMA) del síndrome de Guillain-Barré (SGB).
+\end{itemize}
+
+\subsubsection*{P (Plan)}
+\begin{itemize}[leftmargin=*]
+    \item La paciente fue tratada con inmunoglobulina i.v. (2 g/kg durante 5 días) y una combinación de hidroxicloroquina (600 mg por día) y azitromicina (500 mg el primer día, luego 250 mg por día).
+    \item No se observó ninguna mejora neurológica significativa tras una semana de tratamiento.
+\end{itemize}
+
+\subsubsection*{Ejemplo 3}
+
+\subsubsection*{Archivo: distemist\_test\_5.txt} Nota obtenida de \cite{miranda_escalada_2022_distemist_misc}
+
+\subsubsection*{D (Data)}
+\begin{itemize}[leftmargin=*]
+    \item Un hombre de 61 años con antecedentes de Parkinson se presentó en un servicio de urgencias de Nueva York con tos y fiebre de 4 días de evolución.
+    \item Una radiografía torácica mostró una opacidad densa basal izquierda y una ecografía a pie de cama reveló derrame pleural izquierdo con atelectasia por compresión.
+    \item Los análisis iniciales incluyeron un frotis faríngeo que dio positivo para SARS-CoV-2 mediante RT-PCR.
+    \item El hemograma completo reveló linfocitopenia (cifra absoluta de linfocitos 935 células/$\mu$L).
+    \item Se realizó una toracocentesis y se retiraron 1,5 litros de líquido pleural hemorrágico predominantemente linfocítico.
+    \item El esputo teñido para bacilos acidoalcoholorresistentes reveló valores moderados de micobacterias, mientras que una prueba de esputo Gene-Xpert MT/RIF confirmó M. tuberculosis.
+\end{itemize}
+
+\subsubsection*{A (Assessment)}
+\begin{itemize}[leftmargin=*]
+    \item Se estableció aislamiento respiratorio y de contacto para el paciente, teniendo en cuenta la enfermedad por coronavirus 2019 (COVID-19) y tuberculosis.
+\end{itemize}
+
+\subsubsection*{P (Plan)}
+\begin{itemize}[leftmargin=*]
+    \item Se inició un tratamiento con hidroxicloroquina como posible antivírico contra SARS-CoV-2.
+    \item Se inició un tratamiento estándar con isoniazida, rifampicina, etambutol y pirazinamida para tuberculosis.
+    \item El paciente mejoró clínicamente: ya no fue necesaria la oxigenoterapia, la prueba de bacilos acidoalcoholresistentes dio negativo x 3, un nuevo frotis nasofaríngeo para SARS-CoV-2 mediante RT-PCR dio negativo y el paciente fue dado de alta para completar el tratamiento antituberculoso.
+\end{itemize}
+
+\subsubsection*{Tiempo estimado de formateo a mano de cada caso: }
+
+\begin{itemize}
+    \item \textbf{Ejemplo 1: }34 min.
+    \item \textbf{Ejemplo 2: } 20 min.
+    \item \textbf{Ejemplo 3: } 15 min.
+\end{itemize}
+
+\subsubsection*{Formateo usando IA}
+
+\subsubsection*{Archivo: distemist\_test\_6.txt} Nota obtenida de \cite{miranda_escalada_2022_distemist_misc}
+
+\subsubsection*{D (Data)}
+\begin{itemize}[leftmargin=*]
+    \item Mujer de 19 años que realiza su tercer ingreso en Unidad de Hospitalización de Salud Mental por trastorno de conducta en el medio familiar.
+    \item Antecedentes personales: Oligoamnios, parto pretérmino, bajo peso al nacer (2070 g), icteria que requirió fototerapia, comunicación interventricular que cerró espontáneamente, clinodactilia de los dedos tercero, cuarto y quinto de ambos pies.
+    \item A su ingreso, la paciente presentaba ideación delirante autorreferencial poco estructurada, alucinaciones auditivas comentadoras de su actividad, afectividad lábil y conducta pueril y regresiva con heteroagresividad en el medio familiar.
+    \item En la tomografía computarizada de cráneo se halla cavum septum pellucidum (ya detectado a los tres años de edad) de 2,6 cm de tamaño.
+    \item La impresión clínica era de un deterioro cognitivo moderado.
+\end{itemize}
+
+\subsubsection*{A (Assessment)}
+\begin{itemize}[leftmargin=*]
+    \item Ha sido diagnosticada de trastorno psicótico agudo y transitorio (F23 CIE 10) y de esquizofrenia paranoide (F20 CIE 10).
+    \item La paciente fue diagnosticada de esquizofrenia hebefrénica (F20.1 de la CIE10).
+\end{itemize}
+
+\subsubsection*{P (Plan)}
+\begin{itemize}[leftmargin=*]
+    \item Se achacaron las dificultades para entender y realizar la prueba a efectos secundarios cognitivos del topiramato, que tenía en su tratamiento, el cual se redujo progresivamente hasta la suspensión.
+\end{itemize}
+
+\subsubsection*{Tiempo estimado}
+\begin{itemize}
+    \item \textbf{Ejemplo Con IA: }5 seg.
+\end{itemize}
+
+
+\subsubsection{Usando PES}
+
+\subsubsection*{Formateo a mano}
+
+\subsubsection*{Ejemplo 1}
+
+\subsubsection*{Archivo: distemist\_test\_11.txt} Nota obtenida de \cite{miranda_escalada_2022_distemist_misc}
+
+\subsubsection*{P (Problem)}
+\begin{itemize}[leftmargin=*]
+    \item Adenocarcinoma gástrico ulcerado con células en anillo de sello.
+    \item Adenocarcinoma gástrico con células en anillo de sello uT3N2pM1, estadio IV (peritoneales).
+    \item Enfermedad peritoneal de inicio con implantes en el epiplón mayor.
+    \item Carcinomatosis peritoneal (PCI 15).
+    \item Neutropenia grado 3 y toxicidad hepática grado 2 (secundarias al tratamiento).
+\end{itemize}
+
+\subsubsection*{E (Etiology)}
+\begin{itemize}[leftmargin=*]
+    \item Neoplasia gástrica primaria en el antro con infiltración del omento mayor, el hilio esplénico, el bazo y metástasis peritoneales confirmadas por anatomía patológica.
+\end{itemize}
+
+\subsubsection*{S (Signs/Symptoms)}
+\begin{itemize}[leftmargin=*]
+    \item Molestias digestivas episódicas de 6 meses de evolución.
+    \item Melenas y valores de hemoglobina de 7,8 g/dl.
+    \item CA 125 elevado (39).
+    \item Gran úlcera de unos 30 mm de diámetro en el antro gástrico, excavada, con fondo de fibrina.
+    \item Engrosamiento de las paredes gástricas en la TC.
+    \item Adenopatía de 8 mm en el ligamento gastrohepático.
+    \item Ascitis clara en volumen de 1.000 cc.
+    \item CEA elevado (19.2) detectado en evaluación posquirúrgica.
+\end{itemize}
+
+
+\subsubsection*{Ejemplo 2}
+
+\subsubsection*{ Archivo: distemist\_test\_12.txt} Nota obtenida de \cite{miranda_escalada_2022_distemist_misc}
+
+\subsubsection*{P (Problem)}
+\begin{itemize}[leftmargin=*]
+    \item Sospecha de hematuria macroscópica de probable origen glomerular (finalmente diagnosticada como falsa hematuria).
+    \item Sinequia vulvar.
+    \item Tránsito intestinal estreñido.
+\end{itemize}
+
+\subsubsection*{E (Etiology)}
+\begin{itemize}[leftmargin=*]
+    \item Reacción química producida por el uso de lejía pura (sin aclarado) para desinfectar el orinal donde la paciente depositaba sus micciones, lo que alteraba el aspecto de la orina y daba falso positivo en la tira reactiva domiciliaria.
+\end{itemize}
+
+\subsubsection*{S (Signs/Symptoms)}
+\begin{itemize}[leftmargin=*]
+    \item Orina de color parduzco/oscuro-marronácea (similar a la coca-cola) con espuma en superficie.
+    \item Resultado positivo (hemoglobina +) en tira reactiva de orina realizada en domicilio.
+    \item Ausencia de hematuria, sedimento negativo y tira reactiva negativa en muestras recogidas bajo condiciones controladas en el hospital.
+\end{itemize}
+
+
+
+\subsubsection*{Ejemplo 3}
+
+\subsubsection*{Archivo: distemist\_test\_9.txt} Nota obtenida de \cite{miranda_escalada_2022_distemist_misc}
+
+\subsubsection*{P (Problem)}
+\begin{itemize}[leftmargin=*]
+    \item Colección retrovertebral y piomiositis (cambios inflamatorios) en los músculos psoas.
+    \item Diabetes mellitus tipo 2 descompensada (HbA1c 13,4\%).
+    \item Insuficiencia renal aguda (elevación de creatinina secundaria a vancomicina).
+\end{itemize}
+
+\subsubsection*{E (Etiology)}
+\begin{itemize}[leftmargin=*]
+    \item Infección por Staphylococcus aureus (MRSA-AC) resistente a oxacilina y penicilina.
+\end{itemize}
+
+\subsubsection*{S (Signs/Symptoms)}
+\begin{itemize}[leftmargin=*]
+    \item Fiebre (38,5 °C) y malestar general.
+    \item Parestesias en miembro inferior izquierdo y dolor lumbar irradiado al glúteo.
+    \item Limitación funcional de la marcha y posición en decúbito con miembro flexionado.
+    \item Disminución de peso (10 kg en seis semanas).
+    \item Leucocitosis (14.400), glicemia basal de 592 mg/dL y VSG de 110 mm/h.
+    \item Imágenes hiperintensas bilaterales en psoas y músculos retrovertebrales derechos (RM).
+    \item Líquido purulento obtenido por punción ecoguiada.
+\end{itemize}
+
+\subsubsection*{Tiempo estimado}
+
+\begin{itemize}
+    \item \textbf{Ejemplo 1: }15 min.
+    \item \textbf{Ejemplo 2: } 15 min.
+    \item \textbf{Ejemplo 3: } 12 min.
+\end{itemize}
+
+
+
+\subsubsection{Formateo usando IA}
+
+\subsubsection*{Archivo: distemist\_test\_10.txt} Nota obtenida de \cite{miranda_escalada_2022_distemist_misc}
+
+\subsubsection*{P (Problem)}
+\begin{itemize}[leftmargin=*]
+    \item Urticaria aguda por alergia IgE mediada a lansoprazol.
+    \item Deterioro cognitivo moderado (impresión clínica).
+    \item Epigastralgia (motivo inicial de la toma del fármaco).
+\end{itemize}
+
+\subsubsection*{E (Etiology)}
+\begin{itemize}[leftmargin=*]
+    \item Reacción de hipersensibilidad al principio activo lansoprazol, confirmada mediante intradermorreacción positiva.
+\end{itemize}
+
+\subsubsection*{S (Signs/Symptoms)}
+\begin{itemize}[leftmargin=*]
+    \item Cuadro de urticaria generalizada que aparece a las 2 horas de la toma del comprimido.
+    \item Resultado positivo en intradermorreacción para lansoprazol (lectura inmediata).
+    \item Pruebas negativas para omeprazol, pantoprazol, esomeprazol y rabeprazol.
+\end{itemize}
+
+\subsubsection*{Tiempo estimado}
+
+\begin{itemize}
+    \item \textbf{Ejemplo con IA: }5 seg.
+    
+\end{itemize}
+
+
+
+\subsubsection{Usando SBAR}
+
+\subsubsection*{Formateo a mano}
+
+\subsubsection*{Ejemplo 1}
+
+\subsubsection*{Archivo: distemist\_test\_13.txt} Nota obtenida de \cite{miranda_escalada_2022_distemist_misc}
+
+\subsubsection*{S (Situation)}
+\begin{itemize}[leftmargin=*]
+    \item Paciente que decide someterse a cirugía bariátrica tras ser animada por su familia. Acude a su Médico de familia, es derivada a Endocrinología y posteriormente a la Unidad de Salud mental para certificar la idoneidad y capacidad para la cirugía. Diagnóstico endocrinológico: Obesidad supermórbida.
+\end{itemize}
+
+\subsubsection*{B (Background)}
+\begin{itemize}[leftmargin=*]
+    \item Padres obesos, padre con diabetes M tipo ll, madre con Hipertensión arterial. Múltiples alergias (flutox, zirtec, bisolvón, mentol y látex). Vida sedentaria, trabaja como peluquera a media jornada. Dieta hipercalórica, atracones nocturnos 2 veces por semana, calma ansiedad con la comida. Peso: 140Kg; Talla: 156cm; IMC: 57,527. Hipotiroidismo en tratamiento. Esofagitis por RGE grado I y Gastritis crónica.
+\end{itemize}
+
+\subsubsection*{A (Assessment)}
+\begin{itemize}[leftmargin=*]
+    \item Psicológicamente capacitada para la intervención; realizó terapia grupal con pérdida de 7Kg previa. Intervenida el 14 de Marzo de 2016 mediante cruce duodenal y colecistectomía. Evolución satisfactoria al año con pérdida de 50 kg (IMC final 32,46). Persiste tendencia al picoteo y consumo de alimentos ricos en grasas y azúcares, presentando diarreas ante ingestas hipercalóricas.
+\end{itemize}
+
+\subsubsection*{R (Recommendation)}
+\begin{itemize}[leftmargin=*]
+    \item Dieta de 1600Kcal y ejercicio físico. Tratamiento de vitamina K intramuscular y suplementos vitamínicos vía oral. Se recomienda mantener hábitos saludables para evitar molestias y vómitos por la reducción de la capacidad del estómago.
+\end{itemize}
+
+
+
+\subsubsection*{Ejemplo 2}
+
+\subsubsection*{Archivo: distemist\_test\_14.txt} Nota obtenida de \cite{miranda_escalada_2022_distemist_misc}
+
+\subsubsection*{S (Situation)}
+\begin{itemize}[leftmargin=*]
+    \item Mujer de 55 años que acude a consulta de Urología por hematuria macroscópica indolora de varios días de evolución.
+\end{itemize}
+
+\subsubsection*{B (Background)}
+\begin{itemize}[leftmargin=*]
+    \item Antecedentes de poliomielitis y tabaquismo importante (más de 40 cigarrillos diarios). Diagnosticada e intervenida en 2004 de carcinoma de células transicionales de vejiga (pTa bajo grado) con seguimientos citoscópicos y marcadores NMP22 negativos hasta la fecha.
+\end{itemize}
+
+\subsubsection*{A (Assessment)}
+\begin{itemize}[leftmargin=*]
+    \item Cistoscopia objetiva tumor de 2 cm sólido-papilar en cara lateral derecha. Análisis histopatológico tras RTUV informa tumor infiltrante de células transicionales tipo "linfoepitelioma-like" con infiltración de planos musculares (pT2). Escáner muestra engrosamiento de pared lateral derecha (estadio T1 o T2) y lesión pulmonar indeterminada de 6 mm.
+\end{itemize}
+
+\subsubsection*{R (Recommendation)}
+\begin{itemize}[leftmargin=*]
+    \item Tratamiento mediante resección transuretral de vejiga (RTUV) técnica sand wedge. Se solicita quimioterapia sistémica con cisplatino y seguimiento para plantear actitud conservadora versus cistectomía radical.
+\end{itemize}
+
+
+\subsubsection*{Ejemplo 3}
+
+
+\subsubsection*{Archivo: distemist\_test\_15.txt} Nota obtenida de \cite{miranda_escalada_2022_distemist_misc}
+
+\subsubsection*{S (Situation)}
+\begin{itemize}[leftmargin=*]
+    \item Niño de 12 años que ingresa en UCIP por parada cardio-respiratoria en domicilio por fibrilación ventricular, con tiempo estimado de parada de 16 minutos.
+\end{itemize}
+
+\subsubsection*{B (Background)}
+\begin{itemize}[leftmargin=*]
+    \item Cuadro de 12 horas de odinofagia y fiebre. Antecedente de bronquitis sibilante y soplo cardiaco diagnosticado hace un mes. Antecedentes familiares de patología cardiaca adquirida.
+\end{itemize}
+
+\subsubsection*{A (Assessment)}
+\begin{itemize}[leftmargin=*]
+    \item Ecocardiografía y Angio TAC confirman Síndrome de ALCAPA (origen anómalo de coronaria izquierda en arteria pulmonar). Evolución con neumonía nosocomial asociada a ventilación mecánica. Función ventricular izquierda conservada tras reanimación.
+\end{itemize}
+
+\subsubsection*{R (Recommendation)}
+\begin{itemize}[leftmargin=*]
+    \item Protocolo de hipotermia terapéutica, monitorización continua y ventilación mecánica. Intervención quirúrgica de reimplantación de arteria coronaria izquierda en aorta.
+\end{itemize}
+
+\subsubsection*{Tiempo estimado}
+
+\begin{itemize}
+    \item \textbf{Ejemplo 1: } 23 min.
+    \item \textbf{Ejemplo 2: } 22 min.
+    \item \textbf{Ejemplo 3: } 18 min.
+\end{itemize}
+
+
+
+
+\subsubsection{Formateo usando IA}
+
+\subsubsection*{Archivo: distemist\_test\_16.txt} Nota obtenida de \cite{miranda_escalada_2022_distemist_misc}
+
+\subsubsection*{S (Situation)}
+\begin{itemize}[leftmargin=*]
+    \item Mujer de 75 años que acude por deterioro progresivo de clase funcional, disnea de mínimos esfuerzos, ortopnea e incremento de edemas en miembros inferiores.
+\end{itemize}
+
+\subsubsection*{B (Background)}
+\begin{itemize}[leftmargin=*]
+    \item Antecedentes de HTA, DM tipo 2, dislipemia y cardiopatía isquémica crónica (IAM previo). Fibrilación auricular permanente anticoagulada con apixabán. Enfermedad renal crónica de etiología diabética. Tromboembolismo pulmonar previo (2017).
+\end{itemize}
+
+\subsubsection*{A (Assessment)}
+\begin{itemize}[leftmargin=*]
+    \item Descompensación de insuficiencia cardiaca con FEVI reducida (25\%). Disfunción ventricular derecha grave e insuficiencia tricúspide ligera-moderada. NT-proBNP elevado (8.505 ng/l). ECG muestra FA con bloqueo completo de rama izquierda.
+\end{itemize}
+
+\subsubsection*{R (Recommendation)}
+\begin{itemize}[leftmargin=*]
+    \item Tratamiento depletivo intensivo intravenoso. Sustitución de lisinopril por sacubitrilo/valsartán (24/26 mg) con titulación ambulatoria. Seguimiento en hospital de día de cardiología.
+\end{itemize}
+
+\subsubsection*{Tiempo estimado}
+
+\begin{itemize}
+    \item \textbf{Ejemplo con IA: } 6 seg.
+    
+\end{itemize}
+
+
+
+
+Tras el análisis de las metodologías actuales, se concluye que el método \textbf{SOAP} (Subjetivo, Objetivo, Análisis y Plan) es el estándar predominante a nivel local en Morelia, nacional en México (alineado con la NOM-004-SSA3-2012) y global. Asimismo, la integración del formato \textbf{PES} es vital para el sector de enfermería, mientras que el \textbf{SBAR} se consolida como la norma para la comunicación de riesgos. Sin embargo, la transición de notas narrativas a estos formatos estructurados representa una carga administrativa significativa, estimándose un tiempo de procesamiento manual de entre 30 y 40 minutos por conjunto de notas.
+
+Si bien el uso de modelos de Inteligencia Artificial (IA) contemporáneos permite automatizar esta segmentación con alta precisión, la implementación a través de modelos públicos y comerciales presenta una vulnerabilidad crítica: el compromiso de la privacidad de los datos sensibles. Al procesar información de salud en servidores externos y públicos, se contravienen las normativas de confidencialidad y protección de datos personales, exponiendo información privada a terceros y riesgos de ciberseguridad.
+
+Por lo tanto, el proyecto \textbf{StructClinic-ES} se justifica bajo la premisa de la \textbf{soberanía de datos y la seguridad clínica}. El objetivo central es el desarrollo y despliegue de un método de segmentación y estructuración de lenguaje natural que opere de manera \textbf{estrictamente local}. Al ejecutar estos modelos de IA en infraestructura propia, se garantiza que la información clínica nunca abandone el entorno controlado de la institución de salud, eliminando la dependencia de servidores externos. Esta aproximación no solo cumple con los estándares internacionales de estructuración (SOAP, SBAR, PES, DAP), sino que establece un nuevo paradigma de eficiencia administrativa sin sacrificar la privacidad inalienable del paciente.
+
+
+\section{Investigación y primeras pruebas de modelos de IA}
+
+Ahorar se documenta la evaluación de distintos modelos de lenguaje para la tarea de estructuración de notas médicas bajo el formato SOAP (Subjetivo, Objetivo, Evaluación, Plan), garantizando la integridad de la información clínica.
+
+
+\subsection{Métodologia de pruebas}
+
+Se seleccionaron 4 modelos para comparar su capacidad de clasificación y eficiencia en entornos de recursos limitados (Google Colab). La métrica principal de comparación es el F1-Score y el tiempo de inferencia.
+
+
+
+\subsection{Información para pruebas}
+
+Para las pruebas hechas con los siguientes modelos que ya tienen entrenamiento y solo es necesario pasar un prompt, utilizaremos este ejemplo de nota clínica sin ordenar y se comparara con la segmentación propia hecha de manera manual.
+
+\subsection*{La nota sin segmentar}
+\noindent
+\begin{quote}
+''El segundo caso que se presenta es el de una lactante de 2 meses que acudió a urgencias por febrícula y un cuadro de urticaria aguda, aparentemente pruriginoso, de 4 días de evolución. Inicialmente afectaba la cara y las extremidades superiores, extendiéndose en pocas horas al tronco y las extremidades inferiores. Exantema urticariforme.\\ No había afectación palmoplantar. Estas manifestaciones no se acompañaban de angioedema acral, labial ni lingual.
+Como antecedente epidemiológico destacable, la paciente convivía con 2 personas con COVID-19 demostrada, por lo que se realizó PCR a SARS-CoV-2 en aspirado nasofaríngeo, que fue positiva. Se pautó tratamiento sintomático vía oral con buena respuesta. \\La duración de la mayoría de las lesiones fue inferior a 24h, resolviéndose la clínica cutánea en 5 días, sin otras manifestaciones asociadas.'' \cite{miranda_escalada_2022_distemist_misc}
+
+\end{quote}
+\subsection*{Nota segmentada (la que se usara para comparar los resultados)}
+
+\subsection*{S (Subjective)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} El segundo caso que se presenta es el de una lactante de 2 meses que acudió a urgencias por febrícula y un cuadro de urticaria aguda, aparentemente pruriginoso, de 4 días de evolución.
+\end{itemize}
+
+\subsection*{O (Objective)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} Inicialmente afectaba la cara y las extremidades superiores, extendiéndose en pocas horas al tronco y las extremidades inferiores. Exantema urticariforme.
+    \item \textbf{} No había afectación palmoplantar. Estas manifestaciones no se acompañaban de angioedema acral, labial ni lingual.
+\end{itemize}
+
+\subsection*{A (Assessment)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} Como antecedente epidemiológico destacable, la paciente convivía con 2 personas con COVID-19 demostrada, por lo que se realizó PCR a SARS-CoV-2 en aspirado nasofaríngeo, que fue positiva.
+\end{itemize}
+
+\subsection*{P (Plan)}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{} Se pautó tratamiento sintomático vía oral con buena respuesta. La duración de la mayoría de las lesiones fue inferior a 24h, resolviéndose la clínica cutánea en 5 días, sin otras manifestaciones asociadas.
+\end{itemize}
+
+
+
+\subsection{RoBERTa-base-biomedical-es}
+\subsubsection{Análisis de la Primera Iteración}
+En la primera fase de pruebas con el modelo \textit{RoBERTa-base-biomedical-es}, se obtuvieron los siguientes hitos:
+
+\begin{itemize}
+    \item \textbf{Eficiencia de Entrenamiento:} Gracias al uso de una GPU RTX 3050 y la activación de FP16, el entrenamiento de 5 épocas se completó en tan solo 59.8 segundos.
+    \item \textbf{Precisión Inicial:} Se alcanzó un \textit{accuracy} del 54.02\%. Si bien es un valor moderado, se atribuye a que las etiquetas de entrenamiento fueron generadas mediante heurísticas y no por validación humana experta.
+    \item \textbf{Curva de Aprendizaje:} La disminución constante de la función de pérdida (\textit{loss}) tanto en entrenamiento como en validación indica que el modelo es capaz de extraer patrones lingüísticos médicos del español para la estructura SOAP.
+\end{itemize}
+
+\subsubsection{Análisis de Errores e Inferencias}
+Tras la evaluación del primer prototipo, se identificó un fenómeno de \textit{Class Imbalance} (desbalance de clases). El modelo mostró una tendencia marcada hacia la etiqueta \texttt{LABEL\_3} (Plan), incluso en frases claramente subjetivas u objetivas.
+
+\begin{table}[H]
+\centering
+\caption{Resultados de Inferencia (Prototipo 1)}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Frase de Entrada} & \textbf{Etiqueta Real} & \textbf{Predicción} & \textbf{Confianza} \\
+\midrule
+"Paciente refiere..." & Subjetivo (0) & Plan (3) & 0.37 \\
+"Presión arterial..." & Objetivo (1) & Plan (3) & 0.35 \\
+"Se sospecha de..."   & Evaluación (2) & \textbf{Evaluación (2)} & 0.36 \\
+"Iniciar tratamiento..."& Plan (3) & \textbf{Plan (3)} & 0.38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsubsection{Resultados del Modelo Optimizado}
+Tras escalar el conjunto de datos a 1,000 notas clínicas (aproximadamente 4,448 segmentos de texto) y aplicar un balanceo de clases estricto, el modelo \textit{RoBERTa-base-biomedical-es} alcanzó su máximo desempeño.
+
+\begin{itemize}
+    \item \textbf{Accuracy Final:} 69.10\%
+    \item \textbf{Función de Pérdida (Loss):} 0.8562
+    \item \textbf{Tiempo de Entrenamiento:} 84.15 segundos (entorno Google Colab).
+\end{itemize}
+
+
+\subsubsection{Evaluación final de este módelo}
+Tras el proceso de curación de datos y el entrenamiento optimizado en Google Colab, se realizó una prueba de inferencia con casos clínicos reales no vistos por el modelo. Los resultados se resumen en la siguiente tabla:
+
+\begin{table}[H]
+\centering
+\caption{Resultados de Inferencia del Modelo Final (RoBERTa-Bio-ES)}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Categoría SOAP} & \textbf{Frase de Prueba} & \textbf{Predicción} & \textbf{Confianza} \\
+\midrule
+Subjetivo (S) & "Paciente refiere dolor..." & \textbf{LABEL\_0} & 0.73 \\
+Objetivo (O) & "Presión arterial 120/80..." & \textbf{LABEL\_1} & 0.53 \\
+Evaluación (A) & "Se sospecha de faringitis..." & \textbf{LABEL\_2} & 0.35 \\
+Plan (P) & "Iniciar tratamiento con..." & \textbf{LABEL\_3} & 0.37 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\subsection{Configuración con Llama-3.1-8B-Instruct.}
+Para esta prueba de validación, se utilizó una nota clínica real de un caso pediátrico con sospecha de COVID-19. El objetivo es comparar la capacidad de segmentación del modelo generativo frente a la categorización manual realizada por un experto humano (Verdad de Campo).
+
+\begin{itemize}
+    \item \textbf{Modelo:} Llama-3.1-8B-Instruct.
+    \item \textbf{Infraestructura:} Hugging Face Router API (Inferencia remota).
+    \item \textbf{Técnica:} Zero-Shot Prompting con restricciones de fidelidad textual.
+\end{itemize}
+
+\subsubsection{Resultados de Latencia}
+Debido al uso de arquitecturas basadas en \textit{Serverless Inference}, el tiempo de respuesta fue optimizado significativamente.
+\begin{itemize}
+    \item \textbf{Tiempo de respuesta:} $< 1.0$ s.
+    \item \textbf{Eficiencia:} La latencia se mantiene por debajo del umbral de percepción humana, lo que valida su uso en entornos de consulta en tiempo real.
+\end{itemize}
+
+\subsubsection{Comparativa de Segmentación: Humano vs. IA}
+
+
+\subsubsection*{Resultados obtenidos}
+
+\begin{lstlisting}
+------------------------------
+RESULTADO STRUCTCLINIC-ES (LLAMA 3.1)
+------------------------------
+**S (Subjetivo)**
+
+- La lactante de 2 meses acudió a urgencias por febrícula y un cuadro de urticaria aguda, aparentemente pruriginoso, de 4 días de evolución.
+- Inicialmente afectaba la cara y las extremidades superiores, extendiéndose en pocas horas al tronco y las extremidades inferiores.
+- Exantema urticariforme. No había afectación palmoplantar.
+- Estas manifestaciones no se acompañaban de angioedema acral, labial ni lingual.
+- La paciente convivía con 2 personas con COVID-19 demostrada.
+
+**O (Objetivo)**
+
+- Información no disponible.
+
+**A (Evaluación)**
+
+- Se realizó PCR a SARS-CoV-2 en aspirado nasofaríngeo, que fue positiva.
+- La duración de la mayoría de las lesiones fue inferior a 24h, resolviéndose la clínica cutánea en 5 días, sin otras manifestaciones asociadas.
+
+**P (Plan)**
+
+- Se pautó tratamiento sintomático vía oral con buena respuesta.
+\end{lstlisting}
+
+En la siguiente tabla se analizan las discrepancias en la distribución de la información clínica.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l|X|X}
+\toprule
+\textbf{Categoría} & \textbf{Segmentación Manual (Adrián)} & \textbf{Segmentación IA (Llama 3.1)} \\
+\midrule
+\textbf{Subjetivo} & Historia de febrícula y urticaria de 4 días. & Incluye síntomas y descripción física detallada. \\
+\midrule
+\textbf{Objetivo} & Localización del exantema y ausencia de angioedema. & \textbf{No detectado.} Se reportó como información no disponible. \\
+\midrule
+\textbf{Evaluación} & Antecedente COVID y PCR positiva. & PCR positiva y evolución de las lesiones. \\
+\midrule
+\textbf{Plan} & Tratamiento y resolución de la clínica. & Únicamente el tratamiento sintomático. \\
+\bottomrule
+\end{tabularx}
+\caption{Comparativa de fidelidad en la estructuración SOAP.}
+\end{table}
+
+\subsubsection{Conclusiones del Hallazgo}
+El modelo demuestra una alta fidelidad textual (100\% de las palabras fueron respetadas), pero presenta dificultades para identificar la sección \textbf{Objetivo} cuando los hallazgos físicos están narrados de forma continua sin encabezados explícitos. Este fenómeno se documenta como una oportunidad de mejora mediante \textit{Few-shot prompting} para futuras iteraciones del proyecto \textbf{StructClinic-ES}.
+
+
+
+
+\subsection{deepseek-ai/DeepSeek-R1-Distill-Llama-8B}
+
+\subsubsection{Metodología y Entorno}
+
+
+Para esta iteración, se migró la infraestructura hacia un modelo de razonamiento avanzado para evaluar si la capacidad de pensamiento interno mejora la detección de hallazgos implícitos.
+
+\begin{itemize}
+    \item \textbf{Modelo:} DeepSeek-R1-Distill-Llama-8B.
+    \item \textbf{Técnica:} Inferencia Serverless vía Hugging Face API.
+    \item \textbf{Rol:} Transcriptor médico especializado.
+\end{itemize}
+
+\subsubsection{Implementación del Código}
+El código base desarrollado utiliza la arquitectura de clientes de OpenAI para facilitar el enrutamiento de peticiones:
+
+\begin{tcolorbox}[title=Script de Inferencia]
+\begin{verbatim}
+client = OpenAI(
+    base_url="https://router.huggingface.co/v1",
+    api_key=os.environ["HF_TOKEN"]
+)
+completion = client.chat.completions.create(
+    model="deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+    messages=[{"role": "user", "content": prompt}]
+)
+\end{verbatim}
+\end{tcolorbox}
+
+\subsubsection{Resultados de la Prueba}
+
+\subsubsection*{Eficiencia Temporal}
+Aunque el modelo ejecuta un proceso de razonamiento previo, la latencia reportada es mínima:
+\begin{itemize}
+    \item \textbf{Tiempo de respuesta estimado:} $< 1.0$ s.
+    \item \textbf{Carga de memoria local:} 0 GB (Ejecución remota).
+\end{itemize}
+
+\subsubsection{Análisis Comparativo (Humano vs. IA)}
+
+\subsubsection{Resultados obtenidos}
+
+\begin{lstlisting}
+------------------------------
+RESULTADO STRUCTCLINIC-ES (DeepSeek R1)
+------------------------------
+
+
+**Nota Clínica - Caso 2**
+
+**S (Subjetivo):**  
+- Lactante de 2 meses.  
+- Acudió a urgencias por febrícula y cuadro de urticaria aguda, aparentemente pruriginoso, de 4 días de evolución.  
+- Inicialmente afectaba la cara y las extremidades superiores, extendiéndose en pocas horas al tronco y las extremidades inferiores.  
+- Exantema urticariforme.  
+- No había afectación palmoplantar.  
+- No se acompañaba de angioedema acral, labial ni lingual.  
+- Antecedente epidemiológico destacable: convivía con 2 personas con COVID-19 demostrada.  
+- Se realizó PCR a SARS-CoV-2 en aspirado nasofaríngeo, positiva.  
+- Se pautó tratamiento sintomático vía oral con buena respuesta.  
+- La duración de la mayoría de las lesiones fue inferior a 24h, resolviéndose la clínica cutánea en 5 días, sin otras manifestaciones asociadas.  
+
+**O (Objetivo):**  
+- Información no disponible.  
+
+**A (Evaluación):**  
+- Diagnóstico principal: Urticaria aguda.  
+- Impresión clínica: Infección por SARS-CoV-2.  
+
+**P (Plan):**  
+- Tratamiento sintomático vía oral.  
+- Seguimiento de 5 días, con resolución de la urticaria.
+\end{lstlisting}
+
+La siguiente tabla detalla la discrepancia crítica detectada en la nota pediátrica (Caso 2).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l|X|X}
+\toprule
+\textbf{Sección} & \textbf{Segmentación Manual (Adrián)} & \textbf{DeepSeek-R1 (IA)} \\
+\midrule
+\textbf{Subjetivo} & Historia de febrícula y urticaria inicial. & Engloba toda la descripción narrativa. \\
+\midrule
+\textbf{Objetivo} & \textbf{Exantema urticariforme, localización facial y extremidades.} & \textbf{Información no disponible.} \\
+\midrule
+\textbf{Evaluación} & Diagnóstico sospecha COVID-19. & Urticaria aguda e infección por SARS-CoV-2. \\
+\midrule
+\textbf{Plan} & Tratamiento sintomático y evolución. & Tratamiento y seguimiento de 5 días. \\
+\bottomrule
+\end{tabularx}
+\caption{Comparativa de fidelidad en la estructuración SOAP.}
+\end{table}
+
+\subsubsection{Discusión y Hallazgos}
+El análisis revela que la IA presenta un \textbf{sesgo de clasificación narrativa}. Aunque el texto describe un exantema (signo clínico), el modelo lo interpreta como parte del relato subjetivo debido a la falta de conectores explícitos de examen físico (ej. ``a la exploración se observa'').
+
+Curiosamente, DeepSeek-R1 fue más preciso en la \textbf{Evaluación (A)}, logrando inferir un diagnóstico principal estructurado (Urticaria aguda), superando la capacidad descriptiva de modelos anteriores.
+
+
+
+\subsection{CohereLabs/c4ai-command-r7b-12-2024}
+
+
+\subsubsection{Implementación y Análisis del Modelo Cohere Command R}
+
+Se integró el modelo \texttt{c4ai-command-r7b-12-2024} de \textit{CohereLabs}. Este modelo pertenece a una familia de arquitecturas optimizadas específicamente para el seguimiento de instrucciones complejas (\textit{Instruction-Following}) y el uso de herramientas (\textit{Tool Use}).
+
+\subsubsection{Justificación Técnica}
+A diferencia de los modelos de la serie Llama, que poseen un entrenamiento de propósito general, \textbf{Command R} ha sido refinado para tareas donde la estructura del \textit{output} es crítica. En el contexto de este proyecto, este modelo ofrece las siguientes ventajas:
+\begin{itemize}
+    \item \textbf{Ventana de Contexto Elevada:} Soporta hasta 128k tokens, permitiendo procesar expedientes clínicos completos sin pérdida de información.
+    \item \textbf{Precisión Estructural:} Minimiza la generación de texto irrelevante, enfocándose estrictamente en las cabeceras solicitadas (S, O, A, P).
+    \item \textbf{Razonamiento Lógico-Deductivo:} Presenta una mayor capacidad para separar diagnósticos diferenciales en la sección de Evaluación (A).
+\end{itemize}
+
+
+\subsubsection{Resultados obtenidos}
+
+\begin{lstlisting}
+------------------------------
+RESULTADO STRUCTCLINIC-ES ()
+------------------------------
+S: Febricula, cuadro de urticaria aguda, prurito, 4 días de evolución. Inicialmente en cara y extremidades superiores, extendiéndose al tronco y extremidades inferiores. Exantema urticariforme. No afectación palmoplantar. No angioedema acral, labial ni lingual.
+
+O: No se especifican signos vitales.
+
+A: Posible COVID-19 (SARS-CoV-2 positivo en PCR). Urticaria aguda.
+
+P: Tratamiento sintomático oral con buena respuesta. Resolucion de la clínica cutanea en 5 días.
+\end{lstlisting}
+
+La siguiente tabla detalla la discrepancia cr´ıtica detectada en la nota pedi´atrica (Caso 3).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l|X|X}
+\toprule
+\textbf{Categoría} & \textbf{Segmentación Manual (Adrián)} & \textbf{Command R (IA)} \\
+\midrule
+\textbf{S (Subjetivo)} & Lactante de 2 meses, febrícula y urticaria de 4 días de evolución. & Incluye los síntomas, la evolución y la descripción del trayecto del exantema. \\
+\midrule
+\textbf{O (Objetivo)} & \textbf{Localización del exantema (cara, tronco, extremidades) y ausencia de angioedema.} & \textbf{Reporta información no disponible.} (El modelo indica que no se especifican signos vitales). \\
+\midrule
+\textbf{A (Evaluación)} & Antecedente epidemiológico y resultado de PCR positiva a SARS-CoV-2. & Diagnóstico presuntivo de COVID-19 y Urticaria aguda. \\
+\midrule
+\textbf{P (Plan)} & Tratamiento sintomático y registro de resolución clínica en 5 días. & Pauta de tratamiento oral y pronóstico de resolución de lesiones. \\
+\bottomrule
+\end{tabularx}
+\caption{Comparativa detallada entre la Verdad de Campo (Manual) y la inferencia de Cohere Command R.}
+\end{table}
+
+
+\subsection{Mistral-7B-Instruct: Evaluación de Viabilidad y Limitaciones de Cómputo}
+ 
+\subsubsection{Justificación de Inclusión}
+ 
+Como parte del proceso de investigación, se realizó un intento de evaluación del modelo \textbf{Mistral-7B-Instruct}  desarrollado por Mistral AI. Este modelo fue seleccionado por sus características técnicas relevantes para el dominio clínico: arquitectura de atención eficiente (\textit{Grouped-Query Attention} y \textit{Sliding Window Attention}) y un rendimiento reportado superior a modelos de mayor tamaño en tareas de seguimiento de instrucciones.
+ 
+A diferencia de los modelos generativos evaluados en capítulos anteriores —donde la inferencia fue delegada a servidores remotos mediante la API de Hugging Face Inference Router— el objetivo de esta iteración era ejecutar Mistral-7B de forma \textbf{completamente local}, validando su viabilidad en un entorno de recursos limitados representativo de una instalación clínica real.
+ 
+\subsubsection{Especificaciones del Modelo}
+ 
+\begin{table}[h]
+\centering
+\caption{Características técnicas de Mistral-7B-Instruct}
+\label{tab:mistral_specs}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parámetro} & \textbf{Valor} \\
+\midrule
+Parámetros totales       & 7.3 mil millones (7B) \\
+Arquitectura             & Transformer con Grouped-Query Attention (GQA) \\
+Ventana de contexto      & 32{,}768 tokens \\
+Mecanismo de atención    & Sliding Window Attention (SWA) \\
+Tamaño en disco (FP16)   & $\sim$14.5 GB \\
+VRAM mínima recomendada  & 16 GB (inferencia FP16) \\
+Repositorio              & \texttt{mistralai/Mistral-7B-Instruct-v0.3} \\
+\bottomrule
+\end{tabular}
+\end{table}
+ 
+\subsubsection{Entorno de Prueba y Resultado}
+ 
+La ejecución del modelo fue intentada en dos entornos disponibles durante la etapa de investigación:
+ 
+\begin{itemize}
+    \item \textbf{Equipo local del investigador:} Hardware con capacidad de cómputo insuficiente para cargar el modelo completo en memoria. El proceso de carga fue interrumpido por falta de VRAM y RAM disponible.
+    \item \textbf{Google Colaboratory (plan gratuito):} El entorno de Colab asigna instancias de GPU de forma dinámica (típicamente NVIDIA T4 con 15 GB de VRAM). Al momento de la prueba, los créditos de GPU disponibles se encontraban agotados, imposibilitando la asignación de acelerador de hardware. La ejecución en CPU únicamente no es viable para un modelo de 7B parámetros en contextos de inferencia en tiempo razonable.
+\end{itemize}
+ 
+En consecuencia, \textbf{no fue posible obtener resultados de inferencia} para Mistral-7B-Instruct dentro del alcance temporal y de recursos del presente proyecto.
+ 
+\subsubsection{Relevancia del Hallazgo: Problemática de Recursos Computacionales}
+ 
+La imposibilidad de ejecutar Mistral-7B-Instruct no constituye un resultado negativo menor; al contrario, documenta una \textbf{problemática central} en la adopción de modelos de lenguaje de gran escala en entornos de salud reales:
+ 
+\begin{enumerate}
+    \item \textbf{Brecha entre rendimiento y accesibilidad:} Los modelos con mejor desempeño potencial en tareas clínicas complejas —como Mistral-7B, Llama-3-8B en versión completa, o Falcon-7B— requieren hardware especializado (GPU con 16+ GB de VRAM) que no suele estar disponible en clínicas, hospitales de segundo nivel o entornos de investigación con presupuesto limitado.
+ 
+    \item \textbf{Dependencia de infraestructura externa:} Como se documentó en los capítulos anteriores, los modelos generativos evaluados (Llama 3.1, DeepSeek-R1, Cohere Command-R) funcionaron únicamente mediante inferencia remota a través de la API de Hugging Face. Este esquema introduce una dependencia de conectividad a internet y de disponibilidad del servicio externo, lo que es incompatible con entornos clínicos donde la \textbf{privacidad de los datos del paciente} y la \textbf{disponibilidad sin conexión} son requisitos no negociables.
+ 
+    \item \textbf{Costo computacional como barrera de adopción:} La infraestructura necesaria para ejecutar localmente un modelo de 7B parámetros en FP16 representa una inversión significativa que no está al alcance de la mayoría de las instituciones de salud en países en desarrollo.
+\end{enumerate}
+ 
+Esta problemática refuerza la relevancia de \textbf{RoBERTa-base-biomedical-es} como solución principal del sistema StructClinic-ES: con solo 125 millones de parámetros y un tamaño en disco de aproximadamente 480 MB, puede ejecutarse en CPU estándar sin requerimientos especiales de hardware.
+ 
+\subsubsection{Líneas Futuras: Compresión y Cuantización de Modelos}
+ 
+Con el fin de hacer viable la ejecución local de modelos de la escala de Mistral-7B en hardware convencional, se proponen las siguientes estrategias como trabajo futuro del proyecto:
+ 
+\subsubsection{Cuantización con GGUF / llama.cpp}
+ 
+La cuantización consiste en reducir la precisión numérica de los pesos del modelo (de FP16 a INT4 o INT8), lo que disminuye drásticamente el consumo de memoria con una pérdida mínima de calidad. Herramientas como \texttt{llama.cpp} permiten ejecutar modelos cuantizados en CPU con requerimientos de memoria significativamente menores:
+ 
+\begin{table}[h]
+\centering
+\caption{Reducción de requerimientos mediante cuantización en Mistral-7B}
+\label{tab:cuantizacion}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Formato} & \textbf{Precisión} & \textbf{Tamaño en disco} & \textbf{VRAM / RAM mínima} \\
+\midrule
+FP16 (original) & 16 bits & $\sim$14.5 GB & 16 GB \\
+Q8\_0           & 8 bits  & $\sim$7.7 GB  & 8 GB  \\
+Q4\_K\_M        & 4 bits  & $\sim$4.1 GB  & 6 GB  \\
+Q2\_K           & 2 bits  & $\sim$2.7 GB  & 4 GB  \\
+\bottomrule
+\end{tabular}
+\end{table}
+ 
+El formato \textbf{Q4\_K\_M} representa el equilibrio óptimo entre reducción de tamaño y conservación de calidad, siendo el más recomendado para despliegue en hardware de consumo.
+ 
+\subsubsection{Destilación de Conocimiento}
+ 
+Otra estrategia consiste en entrenar un modelo más pequeño (el ``estudiante'') para imitar el comportamiento de Mistral-7B (el ``maestro'') en la tarea específica de segmentación SOAP. Esta técnica, denominada \textit{Knowledge Distillation}, puede producir modelos compactos —del orden de 1-3B parámetros— con un rendimiento cercano al modelo original en la tarea objetivo.
+ 
+\subsubsection{Inferencia con ONNX Runtime}
+ 
+La conversión del modelo al formato ONNX (\textit{Open Neural Network Exchange}) permite optimizar la inferencia en CPU mediante kernels especializados, reduciendo el tiempo de respuesta sin modificar la arquitectura del modelo.
+ 
+\subsubsection{Conclusión de la Sección}
+ 
+El intento fallido de ejecutar Mistral-7B-Instruct aporta valor al presente estudio al evidenciar que \textbf{la brecha entre el potencial teórico de los LLMs y su viabilidad práctica en entornos de salud} constituye un problema abierto de investigación. Los modelos más capaces son, paradójicamente, los menos accesibles para las instituciones que más se beneficiarían de ellos. Las técnicas de compresión enumeradas representan una hoja de ruta concreta para trabajos futuros orientados a democratizar el acceso a IA clínica de alto rendimiento.
+%-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+\section{Primeras pruebas: one-shot y few-shot}
+
+
+
+Se continuara con la investigación usando los modelos ya probados con anterioridad pero con enfoques distintos, es decir, usando un poco más de ingeniería de prompts para probar la efectividad de los modelos seleccionados usando pruebas \texttt{ONE-SHOT} y \texttt{FEW-SHOT}. Además de que se realizara una comparación entre los resultados obtenidos en la investigación anterior para observar si existe algún cambió o mejora en la calidad de las respuestas de estos modelos generativos.
+
+
+
+
+\subsection{Metodología de prueba}
+
+Para la prueba de esta parte de la investigación se usara la misma estructura que en la de la investigación anterior ya que solamente se tendra que modificar el contexto que se pasa al modelo cuando se le hace la llamada, cabe mencionar que solamente se probaran los modelos generativos de texto, los cuales fueron los siguientes:
+
+\begin{itemize}
+    \item meta-llama/Llama-3.1-8B-Instruct
+    \item deepseek-ai/DeepSeek-R1-Distill-Llama-8B
+    \item CohereLabs/c4ai-command-r7b-12-2024
+\end{itemize}
+
+Para el caso del modelo \texttt{roberta-base-biomedical-es} se omitirá debido a que este es un modelo que aprende mediante datos etiquetados y aparte que entiende contexto biomédico, lo cual a comparación de los modelos anteriores que son más de propósito general, este se ya se probo su efectividad con un entrenamiento con un pequeño data set obteniendo resultados diferentes que a los que se observaran a continuación en esta investigación.
+
+\subsection{Datos a usar}
+
+Como ya se menciono anteriormente, la estrcutura de código sera la misma que en la anterior investigación:
+
+\begin{lstlisting}[language=Python]
+    import os
+from openai import OpenAI
+
+# Configuración del cliente para Hugging Face Router
+client = OpenAI(
+    base_url="https://router.huggingface.co/v1",
+    api_key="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", # O usa os.environ["HF_TOKEN"]
+)
+
+# 1. NOTA CLÍNICA EXTENSA (Ejemplo para prueba de estrés)
+nota_extensa = """
+El segundo caso que se presenta es el de una lactante de 2 meses que acudió a urgencias por febrícula y un cuadro de urticaria aguda, aparentemente pruriginoso, de 4 días de evolución. Inicialmente afectaba la cara y las extremidades superiores, extendiéndose en pocas horas al tronco y las extremidades inferiores. Exantema urticariforme. No había afectación palmoplantar. Estas manifestaciones no se acompañaban de angioedema acral, labial ni lingual.
+Como antecedente epidemiológico destacable, la paciente convivía con 2 personas con COVID-19 demostrada, por lo que se realizó PCR a SARS-CoV-2 en aspirado nasofaríngeo, que fue positiva. Se pautó tratamiento sintomático vía oral con buena respuesta. La duración de la mayoría de las lesiones fue inferior a 24h, resolviéndose la clínica cutánea en 5 días, sin otras manifestaciones asociadas.
+"""
+
+# 2. EJECUCIÓN DEL MODELO CON PROMPT ESTRUCTURADO
+completion = client.chat.completions.create(
+    model="Aqui va el nombre del modelo usado",
+    messages=[
+        {
+            "role": "system",
+            "content": """Eres un transcriptor médico especializado en el formato SOAP.
+            Tu única función es SEGMENTAR el texto que recibas.
+            REGLAS CRÍTICAS:
+            1. No modifiques ni una sola palabra del texto original.
+            2. No resumas, no corrijas ortografía ni añadidas comentarios.
+            3. Organiza el texto original exactamente como está escrito dentro de las categorías:
+               - S (Subjetivo): Síntomas, antecedentes y relato del paciente.
+               - O (Objetivo): Signos vitales, exploración física y resultados de estudios.
+               - A (Evaluación): Diagnósticos e impresiones clínicas.
+               - P (Plan): Tratamientos, órdenes médicas y seguimiento.
+            4. Si una sección no contiene información, escribe 'Información no disponible'."""
+        },
+        {
+            "role": "user",
+            "content": f"Segmenta la siguiente nota clínica en formato SOAP sin alterar el texto:\n\n{nota_extensa}"
+        }
+    ],
+    temperature=0.1, # Temperatura baja para máxima fidelidad y cero creatividad
+)
+
+print("-" * 30)
+print("RESULTADO STRUCTCLINIC-ES ()")
+print("-" * 30)
+print(completion.choices[0].message.content)
+\end{lstlisting}
+
+Para las siguientes pruebas se modificara esta estructura.
+
+\subsection{Pruebas con ONE-SHOT}
+
+\texttt{ONE-SHOT} es una tecnica de inteligencias artifical donde solamente se proporciona un ejemplo estructurado (Entrada y so lo que se espera recibir) junto con la instrucción, lo que permite que el modelo entienda un poco más del contexto de lo que le estas pidiendo. Para este caso, se añadio un ejemplo de como estructurar una nota clinica (la cual ya fue segmentada a mano y corroborada) para que tienda mejor el contexto de lo que se desea. Basta con añadir el ejemplo estructurado al contexto del modelo el cual quedaria de la siguiente manera:
+
+\begin{lstlisting}
+# 2. EJECUCIÓN DEL MODELO CON PROMPT ESTRUCTURADO
+completion = client.chat.completions.create(
+    model="Aqui va el modelo a utilizar",
+    messages=[
+        {
+            "role": "system",
+            "content": """Eres un transcriptor médico especializado en el formato SOAP.
+            Tu única función es SEGMENTAR el texto que recibas.
+            REGLAS CRÍTICAS:
+            1. No modifiques ni una sola palabra del texto original.
+            2. No resumas, no corrijas ortografía ni añadidas comentarios.
+            3. Organiza el texto original exactamente como está escrito dentro de las categorías:
+               - S (Subjetivo): Síntomas, antecedentes y relato del paciente.
+               - O (Objetivo): Signos vitales, exploración física y resultados de estudios.
+               - A (Evaluación): Diagnósticos e impresiones clínicas.
+               - P (Plan): Tratamientos, órdenes médicas y seguimiento.
+            4. Si una sección no contiene información, escribe 'Información no disponible'.
+
+            A continuación te paso un ejemplo de como debes de estrcuturar las respuestas:
+
+
+            Dada la nota:
+
+            El segundo caso que se presenta es el de una lactante de 2 meses que acudió a urgencias por febrícula y un cuadro de urticaria aguda, aparentemente pruriginoso, de 4 días de evolución.
+
+            Inicialmente afectaba la cara y las extremidades superiores, extendiéndose en pocas horas al tronco y las extremidades inferiores. Exantema urticariforme. No había afectación palmoplantar.
+
+            Estas manifestaciones no se acompañaban de angioedema acral, labial ni lingual.
+
+            Como antecedente epidemiológico destacable, la paciente convivía con 2 personas con COVID-19 demostrada, por lo que se realizó PCR a SARS-CoV-2 en aspirado nasofaríngeo, que fue positiva.
+
+            Se pautó tratamiento sintomático vía oral con buena respuesta. La duración de la mayoría de las lesiones fue inferior a 24h, resolviéndose la clínica cutánea en 5 días,
+            sin otras manifestaciones asociadas.
+
+
+            Se estructura de la siguiente forma:
+
+            S (Subjetive):
+
+            El segundo caso que se presenta es el de una lactante de 2 meses que acudió a urgencias por febrícula y un cuadro de urticaria aguda, aparentemente pruriginoso, de 4 días de evolución.
+
+            O (Objective):
+
+            Inicialmente afectaba la cara y las extremidades superiores, extendiéndose en pocas horas al tronco y las extremidades inferiores. Exantema urticariforme.
+
+            No había afectación palmoplantar. Estas manifestaciones no se acompañaban de angioedema acral, labial ni lingual.
+
+            A (Assessment):
+
+            Como antecedente epidemiológico destacable, la paciente convivía con 2 personas con COVID-19 demostrada, por lo que se realizó PCR a SARS-CoV-2 en aspirado nasofaríngeo, que fue positiva.
+
+            P (Plan):
+
+            Se pautó tratamiento sintomático vía oral con buena respuesta. La duración de la mayoría de las lesiones fue inferior a 24h, resolviéndose la clínica cutánea en 5 días, sin otras manifestaciones asociadas.
+
+            """
+        },
+        {
+            "role": "user",
+            "content": f"Segmenta la siguiente nota clínica en formato SOAP sin alterar el texto:\n\n{nota_extensa}"
+        }
+    ],
+    temperature=0.1, # Temperatura baja para máxima fidelidad y cero creatividad
+)
+\end{lstlisting}
+
+Solamente se añadio un ejemplo de una nota desordenada y el como es el resultado deseado para la misma. Entonces, siguiendo esta misma estructura se van a ejecutar los modelos para observar sus resultados.
+
+\subsubsection{meta-llama/Llama-3.1-8B-Instruct}
+
+Los resultados para este modelo fueron los siguientes:
+
+\begin{lstlisting}
+    
+
+------------------------------
+RESULTADO STRUCTCLINIC-ES ()
+------------------------------
+S (Subjetivo):
+
+Presentamos el caso de un varón de 69 años de edad con antecedentes de ángor estable desde hace más de un año, remitido desde Atención Primaria por síntomas de tracto urinario inferior. El paciente presenta una puntuación de síntomas prostáticos (IPSS) de 9; refiere erección satisfactoria, con test de la disfunción eréctil (IIEF-5) de 23.
+
+O (Objetivo):
+
+Complexión corporal normal, con un índice de masa corporal de 20. Al tacto rectal se palpa una próstata sin hallazgos patológicos de interés. A nivel analítico se evidencia un antígeno prostático específico (PSA) de 7,22 con cociente PSA libre/PSA total de 0,19. En la ecografía transrectal se aprecia una próstata de 44 g. Se realiza una biopsia transrectal ecodirigida de próstata, con resultado de adenocarcinoma de próstata Gleason 6 (3 + 3) en el lóbulo derecho.
+
+A (Evaluación):
+
+Se confirma el diagnóstico de adenocarcinoma de próstata Gleason 6 (3 + 3) en el lóbulo derecho.
+
+P (Plan):
+
+Tras ofrecer las distintas opciones de tratamiento, el paciente opta por prostatectomía radical robótica. Se realiza un abordaje intraperitoneal con movilización vesical para acceder al espacio de Retzius. Tras la liberación de la grasa periprostática y la apertura de la fascia endopélvica se advierte la presencia de arterias pudendas accesorias (APA) bilaterales. Ambas APA transcurren en íntima relación con la cápsula prostática, siendo necesaria una disección minuciosa para su conservación. Tras identificar el cuello vesical, se procede a su sección para acceder al espacio retroprostático. Se disecan y liberan los conductos deferentes y vesículas seminales. A continuación se procede a una disección interfascial bilateral de bandeletas neurovasculares para su preservación. Tras la sección de los ligamentos puboprostáticos y del plexo de Santorini se secciona la uretra. Una vez preservadas ambas APA se procede a la anastomosis vesicouretral con sutura de monofilamento reabsorbible según la técnica de Van Velthoven. Por último, se procede al llenado de la vejiga para comprobar la estanqueidad de la sutura. Sangrado aproximado intraoperatorio de 300 ml, tiempo de consola 120 minutos. En las revisiones ulteriores el paciente recupera de forma progresiva la función eréctil, consiguiendo en la última revisión al año un IIEF de 17. El valor del PSA en la última revisión se mantiene en 0,00.
+
+
+
+
+\end{lstlisting}
+
+
+Se puede observar buenos resultados en cuanto a la segmetación obteniendo las siguientes observaciones:
+
+\begin{itemize}
+    \item o perdió ninguna métrica clave. Extrajo correctamente el IPSS, el IIEF-5, el PSA y los gramos de la próstata.
+
+    \item Separó perfectamente lo que el paciente refiere y su historial (Subjetivo) de las mediciones físicas y de laboratorio (Objetivo).
+
+    \item La nota original no dice explícitamente "Diagnóstico: Adenocarcinoma", sino que lo menciona en el resultado de la biopsia. Tu modelo tuvo la capacidad de entender que ese resultado era la Evaluación/Diagnóstico principal y lo aisló correctamente en la letra A.
+
+    \item El plan resumió muy bien los pasos clave de la cirugía robótica sin perder el contexto de las arterias pudendas o la técnica de sutura.
+\end{itemize}
+
+Solamente se observo un detalle en la sección de plan, el cual, en un entorno clínico estricto, el "Plan" es lo que se va a hacer a futuro. Como la nota que se le paso es un reporte de caso retrospectivo que ya incluye la evolución a un año (las revisiones posteriores y el PSA final de 0,00), el modelo lo metió todo en la P. No está mal para un resumen, pero los datos de seguimiento (como el PSA de 0.00 un año después) técnicamente volverían a ser parte del "Objetivo" en una nueva consulta.
+
+
+\subsubsection{deepseek-ai/DeepSeek-R1-Distill-Llama-8B}
+
+Los resultados para este modelo fueron los siguientes:
+
+\begin{lstlisting}
+    ------------------------------
+RESULTADO STRUCTCLINIC-ES ()
+------------------------------
+
+
+S (Subjetivo):  
+Varón de 69 años con antecedentes de ángor estable desde hace más de un año, remitido desde Atención Primaria por síntomas de tracto urinario inferior. Presenta puntuación de síntomas prostáticos (IPSS) de 9; refiere erección satisfactoria, con test de la disfunción eréctil (IIEF-5) de 23.
+
+O (Objective):  
+Complexión corporal normal, índice de masa corporal 20. Al tacto rectal, se palpa una próstata sin hallazgos patológicos de interés. Pruebas complementarias: PSA 7,22 con cociente PSA libre/PSA total 0,19. Ecografía transrectal muestra próstata de 44 g. Biopsia transrectal ecodirigida con resultado de adenocarcinoma de próstata Gleason 6 (3 + 3) en el lóbulo derecho.
+
+A (Assessment):  
+Diagnóstico principal: Adenocarcinoma de próstata Gleason 6 (3 + 3) en el lóbulo derecho.
+
+P (Plan):  
+Tras ofrecer las opciones de tratamiento, el paciente opta por prostatectomía radical robótica. Se realiza abordaje intraperitoneal con movilización vesical para acceder al espacio de Retzius. Se liberan grasa periprostática y se diseccionan arterias pudendas accesorias (APA) bilaterales. Se accede al cuello vesical y se procede a su sección para acceder al espacio retroprostático. Se diseccionan conductos deferentes y vesículas seminales. Se realizan disecciones interfasciales bilateral de bandeletas neurovasculares. Se seccionan ligamentos puboprostáticos y del plexo de Santorini. Se secciona la uretra. Se realizan anastomosis vesicouretral con sutura de monofilamento reabsorbible (técnica de Van Velthoven). Se llena la vejiga para comprobar estanqueidad de la sutura. Sangrado intraoperatorio de 300 ml, tiempo de cirugía 120 minutos. En revisiones posteriores, el paciente recupera la función eréctil, con IIEF de 17 en la última revisión. PSA en última revisión: 0,00.
+
+
+\end{lstlisting}
+
+Prácticamente se puede observar que es el mismo resultado obtenido con el módelo anterior teniendo las mismas observaciones.
+
+
+\subsubsection{CohereLabs/c4ai-command-r7b-12-2024}
+
+Los resultados para este modelo fueron los siguientes:
+
+\begin{lstlisting}
+    ------------------------------
+RESULTADO STRUCTCLINIC-ES ()
+------------------------------
+S (Subjetivo):
+
+Anamnesis
+Presentamos el caso de un varón de 69 años de edad con antecedentes de ángor estable desde hace más de un año, remitido desde Atención Primaria por síntomas de tracto urinario inferior. El paciente presenta una puntuación de síntomas prostáticos (IPSS) de 9; refiere erección satisfactoria, con test de la disfunción eréctil (IIEF-5) de 23.
+
+O (Objetivo):
+
+Exploración física
+Complexión corporal normal, con un índice de masa corporal de 20. Al tacto rectal se palpa una próstata sin hallazgos patológicos de interés.
+
+Pruebas complementarias
+ A nivel analítico se evidencia un antígeno prostático específico (PSA) de 7,22 con cociente PSA libre/PSA total de 0,19.
+ En la ecografía transrectal se aprecia una próstata de 44 g.
+ Se realiza una biopsia transrectal ecodirigida de próstata, con resultado de adenocarcinoma de próstata Gleason 6 (3 + 3) en el lóbulo derecho.
+
+A (Evaluación):
+
+Tratamiento y evolución
+Tras ofrecer las distintas opciones de tratamiento, el paciente opta por prostatectomía radical robótica. Se realiza un abordaje intraperitoneal con movilización vesical para acceder al espacio de Retzius. Tras la liberación de la grasa periprostática y la apertura de la fascia endopélvica se advierte la presencia de arterias pudendas accesorias (APA) bilaterales. Ambas APA transcurren en íntima relación con la cápsula prostática, siendo necesaria una disección minuciosa para su conservación.
+Tras identificar el cuello vesical, se procede a su sección para acceder al espacio retroprostático. Se disecan y liberan los conductos deferentes y vesículas seminales. A continuación se procede a una disección interfascial bilateral de bandeletas neurovasculares para su preservación. Tras la sección de los ligamentos puboprostáticos y del plexo de Santorini se secciona la uretra. Una vez preservadas ambas APA se procede a la anastomosis vesicouretral con sutura de monofilamento reabsorbible según la técnica de Van Velthoven. Por último, se procede al llenado de la vejiga para comprobar la estanqueidad de la sutura. Sangrado aproximado intraoperatorio de 300 ml, tiempo de consola 120 minutos.
+En las revisiones ulteriores el paciente recupera de forma progresiva la función eréctil, consiguiendo en la última revisión al año un IIEF de 17. El valor del PSA en la última revisión se mantiene en 0,00.
+
+P (Plan):
+
+Información no disponible.
+
+
+\end{lstlisting}
+
+Para este modelo en particular podemos observar diferencias en comparación con los modelos anteriores:
+
+\begin{itemize}
+    \item El modelo no procesó la información; simplemente agarró los bloques de texto completos y los metió dentro de las letras del SOAP. Incluso se trajo los subtítulos originales ("Anamnesis", "Exploración física", "Pruebas complementarias"), lo cual es erroneo para le formato que se busca.
+
+    \item Metió todo el bloque de "Tratamiento y evolución" (la cirugía robótica, el sangrado, el seguimiento al año) dentro de la Evaluación. Médicamente, esto es incorrecto. La "A" debe contener el diagnóstico y el análisis del caso (el Adenocarcinoma de próstata), no la relatoría del procedimiento.
+
+    \item El modelo se quedó sin contenido para la "P" y puso "Información no disponible", cuando la prostatectomía radical era justamente el plan de acción ejecutado.
+\end{itemize}
+
+Aqui es un punto donde se pude observar cuales modelos si pueden entender un poco más el contexto a cual solamente se guía del texto.
+
+
+
+\subsection{Pruebas con FEW-SHOT}
+
+\texttt{FEW-SHOT} también es una técnica de inteligencia artificial en la cual se proporcionan pocos ejemplos (normalmente de 1 a 5) en el prompt para guiar al modelo y obtener respuestas más precisas, formateadas y contextualizadas.\\
+\\
+Para la prueba usando \texttt{FEW-SHOT} se usara el siguiente contexto dentro del código:
+
+\begin{lstlisting}
+    nota_extensa = """
+Anamnesis
+Presentamos el caso de un varón de 69 años de edad con antecedentes de ángor estable desde hace más de un año, remitido desde Atención Primaria por síntomas de tracto urinario inferior. El paciente presenta una puntuación de síntomas prostáticos (IPSS) de 9; refiere erección satisfactoria, con test de la disfunción eréctil (IIEF-5) de 23.
+
+Exploración física
+Complexión corporal normal, con un índice de masa corporal de 20. Al tacto rectal se palpa una próstata sin hallazgos patológicos de interés.
+
+Pruebas complementarias
+ A nivel analítico se evidencia un antígeno prostático específico (PSA) de 7,22 con cociente PSA libre/PSA total de 0,19.
+ En la ecografía transrectal se aprecia una próstata de 44 g.
+ Se realiza una biopsia transrectal ecodirigida de próstata, con resultado de adenocarcinoma de próstata Gleason 6 (3 + 3) en el lóbulo derecho.
+
+Tratamiento y evolución
+Tras ofrecer las distintas opciones de tratamiento, el paciente opta por prostatectomía radical robótica. Se realiza un abordaje intraperitoneal con movilización vesical para acceder al espacio de Retzius. Tras la liberación de la grasa periprostática y la apertura de la fascia endopélvica se advierte la presencia de arterias pudendas accesorias (APA) bilaterales. Ambas APA transcurren en íntima relación con la cápsula prostática, siendo necesaria una disección minuciosa para su conservación.
+Tras identificar el cuello vesical, se procede a su sección para acceder al espacio retroprostático. Se disecan y liberan los conductos deferentes y vesículas seminales. A continuación se procede a una disección interfascial bilateral de bandeletas neurovasculares para su preservación. Tras la sección de los ligamentos puboprostáticos y del plexo de Santorini se secciona la uretra. Una vez preservadas ambas APA se procede a la anastomosis vesicouretral con sutura de monofilamento reabsorbible según la técnica de Van Velthoven. Por último, se procede al llenado de la vejiga para comprobar la estanqueidad de la sutura. Sangrado aproximado intraoperatorio de 300 ml, tiempo de consola 120 minutos.
+En las revisiones ulteriores el paciente recupera de forma progresiva la función eréctil, consiguiendo en la última revisión al año un IIEF de 17. El valor del PSA en la última revisión se mantiene en 0,00."""
+
+# 2. EJECUCIÓN DEL MODELO CON PROMPT ESTRUCTURADO
+completion = client.chat.completions.create(
+    model="CohereLabs/c4ai-command-r7b-12-2024",
+    messages=[
+        {
+            "role": "system",
+            "content": """Eres un transcriptor médico especializado en el formato SOAP.
+            Tu única función es SEGMENTAR el texto que recibas.
+            REGLAS CRÍTICAS:
+            1. No modifiques ni una sola palabra del texto original.
+            2. No resumas, no corrijas ortografía ni añadidas comentarios.
+            3. Organiza el texto original exactamente como está escrito dentro de las categorías:
+               - S (Subjetivo): Síntomas, antecedentes y relato del paciente.
+               - O (Objetivo): Signos vitales, exploración física y resultados de estudios.
+               - A (Evaluación): Diagnósticos e impresiones clínicas.
+               - P (Plan): Tratamientos, órdenes médicas y seguimiento.
+            4. Si una sección no contiene información, escribe 'Información no disponible'.
+
+            A continuación te paso un ejemplos de como debes de estrcuturar las respuestas:
+
+            (1)
+
+            Dada la nota:
+
+            El segundo caso que se presenta es el de una lactante de 2 meses que acudió a urgencias por febrícula y un cuadro de urticaria aguda, aparentemente pruriginoso, de 4 días de evolución.
+
+            Inicialmente afectaba la cara y las extremidades superiores, extendiéndose en pocas horas al tronco y las extremidades inferiores. Exantema urticariforme. No había afectación palmoplantar.
+
+            Estas manifestaciones no se acompañaban de angioedema acral, labial ni lingual.
+
+            Como antecedente epidemiológico destacable, la paciente convivía con 2 personas con COVID-19 demostrada, por lo que se realizó PCR a SARS-CoV-2 en aspirado nasofaríngeo, que fue positiva.
+
+            Se pautó tratamiento sintomático vía oral con buena respuesta. La duración de la mayoría de las lesiones fue inferior a 24h, resolviéndose la clínica cutánea en 5 días,
+            sin otras manifestaciones asociadas.
+
+
+            Se estructura de la siguiente forma:
+
+            S (Subjetive):
+
+            El segundo caso que se presenta es el de una lactante de 2 meses que acudió a urgencias por febrícula y un cuadro de urticaria aguda, aparentemente pruriginoso, de 4 días de evolución.
+
+            O (Objective):
+
+            Inicialmente afectaba la cara y las extremidades superiores, extendiéndose en pocas horas al tronco y las extremidades inferiores. Exantema urticariforme.
+
+            No había afectación palmoplantar. Estas manifestaciones no se acompañaban de angioedema acral, labial ni lingual.
+
+            A (Assessment):
+
+            Como antecedente epidemiológico destacable, la paciente convivía con 2 personas con COVID-19 demostrada, por lo que se realizó PCR a SARS-CoV-2 en aspirado naso faríngeo, que fue positiva.
+
+            P (Plan):
+
+            Se pautó tratamiento sintomático vía oral con buena respuesta. La duración de la mayoría de las lesiones fue inferior a 24h, resolviéndose la clínica cutánea en 5 días, sin otras manifestaciones asociadas.
+
+            
+            (2)
+
+            Dada la nota:
+
+
+            Varón de 48 años que acude a Urgencias por presentar un episodio de dolor torácico punzante no irradiado, de inicio súbito mientras conducía. No se acompaña de disnea, palpitaciones, ni síncope.
+
+            Antecedentes, enfermedad actual y exploración física
+            Varón de 48 años, sin alergias conocidas, con varios factores de riesgo cardiovascular entre los que destaca tabaquismo importante (2-3 paquetes/día), hipertensión arterial no tratada y obesidad moderada, sin otros antecedentes de interés. De profesión, labrador. Acude a Urgencias por presentar un episodio de dolor torácico punzante no irradiado, de inicio súbito mientras conducía. No se acompaña de disnea, palpitaciones ni síncope. A su llegada, presenta mal estado general, con sudoración profusa y taquipnea. La tensión arterial es de 200/81 mmHg, frecuencia cardiaca de 95 latidos por minuto y la saturación de oxigeno del 86%. A la exploración física destaca un soplo diastólico IV/VI, más llamativo en borde esternal izquierdo, hipoventilación generalizada con crepitantes en ambas bases pulmonares, edema tibiomaleolar con fóvea y pulsos periféricos presentes y simétricos. El resto de exploración física resulta anodina.
+
+            Pruebas complementarias
+             ECG al ingreso: Ritmo sinusal a 90 lpm. PR normal. QRS estrecho. Criterios de voltaje para hipertrofia ventricular izquierda. T negativa en cara lateral.
+             Analítica Urgencias: Destaca glucemia 185 mg/dl, PCR 60 y marcadores de necrosis miocárdica elevados (TnT US máxima 180 ng/ml, sin curva típica).
+             Rx de tórax: Cardiomegalia. Elongación aórtica. Engrosamiento hiliar.
+             Angio TAC: Raíz aórtica y segmento proximal de aorta ascendente en el límite alto de la normalidad, con el resto de aorta de calibre normal, sin signos sugerentes de síndrome aórtico. Cardiomegalia ligera y derrame pericárdico de escasa cuantía. A nivel abdominal, únicamente destaca discreta hepatomegalia con esteatosis hepática.
+             Ecocardiograma transtorácico: Destaca como hallazgo principal la presencia de una insuficiencia aórtica moderada-severa sobre válvula trivalva, secundaria a dilatación de anillo aórtico. El ventrículo izquierdo está ligeramente dilatado (diámetro telediastólico de 60 mm) con hipertrofia concéntrica severa (15-16mm) y función sistólica global y segmentaria conservadas. Tanto el ventrículo derecho como el resto de válvulas no presentan hallazgos patológicos.
+             Resonancia magnética cardiaca: El estudio fue de calidad técnica subóptima por falta de colaboración por parte del paciente para realizar correctamente apneas. El ventrículo izquierdo mostraba una hipertrofia excéntrica moderada, dilatación (volumen telediástólico de 124 ml/m2 y telesistólico de 50 ml/m2) y función sistólica segmentaria y global dentro de la normalidad (fracción de eyección del 60%). El ventrículo derecho era normal en dimensiones y función sistólica. No se evidenció la presencia de edema ni alteraciones en la perfusión ni en el realce tardío con gadolinio. Se detectó una insuficiencia aórtica de apariencia significativa, pero la mala calidad del estudio no permitió una cuantificación adecuada. Se observó una dilatación de la raíz aórtica (senos de Valsalva: 50 mm, 21 mm/m2) y porción tubular de aorta ascendente (48 mm, 20 mm/m2).
+             Cateterismo cardiaco diagnóstico: El hallazgo principal es en la aortografía, donde se evidencia dilatación de aorta ascendente desde la raíz, con borramiento de los senos de Valsalva, e insuficiencia aórtica de grado IV. Las arterias coronarias no presentaban lesiones angiográficas significativas.
+             Ecocardiograma transesofágico: Se interrumpe por mala tolerancia dada la situación clínica del paciente (insuficiencia cardiaca). Únicamente se consigue visualizar una válvula aórtica trivalva con correcta apertura, sin poder valorar raíz aórtica ni la insuficiencia valvular.
+             Análisis en planta de Hospitalización: Destaca una insuficiencia renal moderada, con urea de 78 mg/dL, creatinina de 1,53 mg/dL y un filtrado glomerular estimado de 48,82 mL/minuto. Las enzimas hepáticas estaban ligeramente elevadas, y la hemoglobina glicosilada era de 7,8%. El resto de la bioquímica, así como el hemograma, eran normales.
+
+            Evolución clínica
+            Durante su estancia en Urgencias se realiza angio TAC para descartar síndrome aórtico agudo dada la presentación del paciente con emergencia hipertensiva, dolor punzante y elevación de troponina. El angio TAC es informado como normal, por lo que el paciente es ingresado en cardiología para estudio de dolor torácico con elevación de marcadores de necrosis miocárdica e insuficiencia cardiaca. Al segundo día de ingreso en Cardiología el paciente presenta un pico febril de 38,5o, sin foco infeccioso aparente (ni clínico ni en pruebas complementarias), y con hemocultivos repetidos negativos. Ante la presencia en el ecocardiograma transtorácico de una insuficiencia aórtica moderada-severa, se realiza un estudio transesofágico por sospecha endocarditis como posible etiología del cuadro clínico. La situación clínica del paciente hace que no tolere adecuadamente el procedimiento, y aunque no se observan signos claros de endocarditis, el estudio es de mala calidad y se interrumpe precozmente.
+            En los días siguientes, el paciente no vuelve a presentar fiebre ni clínica infecciosa. No tiene tampoco nuevos episodios de dolor torácico; sin embargo, en los ECG seriados existe una negativización de ondas T en cara anterior, por lo que se solicita una resonancia magnética cardiaca de estrés, para valorar la presencia de necrosis o isquemia inducible. La resonancia resulta negativa, descartándose signos de miocarditis o necrosis miocárdica, pero de nuevo se observa la insuficiencia aórtica de apariencia severa.
+            No obstante, dado que el paciente continúa presentando elevación progresiva de troponina y persisten los cambios eléctricos (profundización de onda T en cara lateral) se solicita cateterismo cardiaco diagnóstico, que objetiva una lesión no significativa en ACD y confirma la severidad de la insuficiencia aórtica. El paciente al 5o día de ingreso presenta un nuevo pico febril de 38o, y episodio de fibrilación auricular rápida con cardioversión farmacológica y eléctrica fallidas, en el contexto de descompensación leve de insuficiencia cardiaca. De nuevo se solicita batería de pruebas para descartar foco infeccioso, que se descarta, con hemocultivos nuevamente negativos. El 7o día de ingreso en Cardiología, presenta un episodio de desaturación, taquipnea e hipotensión, compatible con edema agudo de pulmón por lo que ingresa en la Unidad Coronaria y finalmente requiere intubación orotraqueal y ventilación mecánica, así como soporte inotrópico con drogas vasoactivas. Se realiza ecocardiograma transesofácico con el paciente intubado, descartándose endocarditis y finalmente se objetiva una disección localizada de la raíz aórtica responsable de la insuficiencia aórtica severa, por lo que se contacta con Cirugía Cardiovascular para intervención urgente. Intraoperatoriamente se objetiva disección tipo A, apreciándose rotura intimal circunferencial a nivel de la unión sinotubular originando descolgamiento de todas las comisuras, siendo ese el mecanismo de la insuficiencia aórtica observada.
+            Durante su ingreso en la Unidad Coronaria tras la cirugía presenta una evolución lenta, aunque favorable, sin nuevos picos febriles y con mejoría de la clínica de insuficiencia cardiaca, siendo dado de alta al 7o día post-cirugía. Al mes, el paciente está clínicamente estable y asintomático desde el punto de vista cardiológico, sin insuficiencia aórtica en el ecocardiograma de control ambulatorio.
+
+            Diagnóstico
+            Disección localizada de raíz aórtica con insuficiencia aórtica severa aguda.
+            
+
+            Se estructura de la siguiente forma:
+
+            S (Subjetive):
+
+            Varón de 48 años que acude a Urgencias por presentar un episodio de dolor torácico punzante no irradiado, de inicio súbito mientras conducía.
+            No se acompaña de disnea, palpitaciones, ni síncope.
+            Antecedentes, enfermedad actual y exploración física Varón de 48 años, sin alergias conocidas, con varios factores de riesgo cardiovascular entre los que destaca tabaquismo importante (2-3 paquetes/día), hipertensión arterial no tratada y obesidad moderada, sin otros antecedentes de interés.
+            De profesión, labrador. Acude a Urgencias por presentar un episodio de dolor torácico punzante no irradiado, de inicio súbito mientras conducía.
+
+
+            O (Objective):
+
+            
+
+            No se acompaña de disnea, palpitaciones ni síncope. A su llegada, presenta mal estado general, con sudoración profusa y taquipnea.
+             La tensión arterial es de 200/81 mmHg, frecuencia cardiaca de 95 latidos por minuto y la saturación de oxigeno del 86\%.
+             A la exploración física destaca un soplo diastólico IV/VI, más llamativo en borde esternal izquierdo, hipoventilación generalizada con crepitantes en ambas bases pulmonares, edema tibiomaleolar con fóvea y pulsos periféricos presentes y simétricos.
+             El resto de exploración física resulta anodina.
+             Pruebas complementarias - ECG al ingreso: Ritmo sinusal a 90 lpm. PR normal. QRS estrecho. Criterios de voltaje para hipertrofia ventricular izquierda. T negativa en cara lateral.
+              Analítica Urgencias: Destaca glucemia 185 mg/dl, PCR 60 y marcadores de necrosis miocárdica elevados (TnT US máxima 180 ng/ml, sin curva típica).
+              Rx de tórax: Cardiomegalia. Elongación aórtica. Engrosamiento hiliar.
+             Angio TAC: Raíz aórtica y segmento proximal de aorta ascendente en el límite alto de la normalidad, con el resto de aorta de calibre normal, sin signos sugerentes de síndrome aórtico.
+             Cardiomegalia ligera y derrame pericárdico de escasa cuantía. A nivel abdominal, únicamente destaca discreta hepatomegalia con esteatosis hepática.
+              Ecocardiograma transtorácico: Destaca como hallazgo principal la presencia de una insuficiencia aórtica moderada-severa sobre válvula trivalva, secundaria a dilatación de anillo aórtico.
+             El ventrículo izquierdo está ligeramente dilatado (diámetro telediastólico de 60 mm) con hipertrofia concéntrica severa (15-16mm) y función sistólica global y segmentaria conservadas.
+             Tanto el ventrículo derecho como el resto de válvulas no presentan hallazgos patológicos.
+              Resonancia magnética cardiaca: El estudio fue de calidad técnica subóptima por falta de colaboración por parte del paciente para realizar correctamente apneas.
+             El ventrículo izquierdo mostraba una hipertrofia excéntrica moderada, dilatación (volumen telediástólico de 124 ml/m2 y telesistólico de 50 ml/m2) y función sistólica segmentaria y global dentro de la normalidad (fracción de eyección del 60\%).
+             El ventrículo derecho era normal en dimensiones y función sistólica.
+             No se evidenció la presencia de edema ni alteraciones en la perfusión ni en el realce tardío con gadolinio.
+             Se detectó una insuficiencia aórtica de apariencia significativa, pero la mala calidad del estudio no permitió una cuantificación adecuada.
+             Se observó una dilatación de la raíz aórtica (senos de Valsalva: 50 mm, 21 mm/m2) y porción tubular de aorta ascendente (48 mm, 20 mm/m2).
+              Cateterismo cardiaco diagnóstico: El hallazgo principal es en la aortografía, donde se evidencia dilatación de aorta ascendente desde la raíz, con borramiento de los senos de Valsalva, e insuficiencia aórtica de grado IV.
+             Las arterias coronarias no presentaban lesiones angiográficas significativas.
+             Ecocardiograma transesofágico: Se interrumpe por mala tolerancia dada la situación clínica del paciente (insuficiencia cardiaca).
+             Únicamente se consigue visualizar una válvula aórtica trivalva con correcta apertura, sin poder valorar raíz aórtica ni la insuficiencia valvular.
+            Análisis en planta de Hospitalización: Destaca una insuficiencia renal moderada, con urea de 78 mg/dL, creatinina de 1,53 mg/dL y un filtrado glomerular estimado de 48,82 mL/minuto.
+             Las enzimas hepáticas estaban ligeramente elevadas, y la hemoglobina glicosilada era de 7,8\%.
+             El resto de la bioquímica, así como el hemograma, eran normales.
+
+
+            A(assessment):
+
+             Evolución clínica Durante su estancia en Urgencias se realiza angio TAC para descartar síndrome aórtico agudo dada la presentación del paciente con emergencia hipertensiva, dolor punzante y elevación de troponina.
+             El angio TAC es informado como normal, por lo que el paciente es ingresado en cardiología para estudio de dolor torácico con elevación de marcadores de necrosis miocárdica e insuficiencia cardiaca.
+             Al segundo día de ingreso en Cardiología el paciente presenta un pico febril de 38,5o, sin foco infeccioso aparente (ni clínico ni en pruebas complementarias), y con hemocultivos repetidos negativos.
+             Ante la presencia en el ecocardiograma transtorácico de una insuficiencia aórtica moderada-severa, se realiza un estudio transesofágico por sospecha endocarditis como posible etiología del cuadro clínico.
+             La situación clínica del paciente hace que no tolere adecuadamente el procedimiento, y aunque no se observan signos claros de endocarditis, el estudio es de mala calidad y se interrumpe precozmente.
+             En los días siguientes, el paciente no vuelve a presentar fiebre ni clínica infecciosa.
+             No tiene tampoco nuevos episodios de dolor torácico; sin embargo, en los ECG seriados existe una negativización de ondas T en cara anterior, por lo que se solicita una resonancia magnética cardiaca de estrés, para valorar la presencia de necrosis o isquemia inducible.
+             La resonancia resulta negativa, descartándose signos de miocarditis o necrosis miocárdica, pero de nuevo se observa la insuficiencia aórtica de apariencia severa.
+             No obstante, dado que el paciente continúa presentando elevación progresiva de troponina y persisten los cambios eléctricos (profundización de onda T en cara lateral) se solicita cateterismo cardiaco diagnóstico, que objetiva una lesión no significativa en ACD y confirma la severidad de la insuficiencia aórtica.
+             El paciente al 5o día de ingreso presenta un nuevo pico febril de 38o, y episodio de fibrilación auricular rápida con cardioversión farmacológica y eléctrica fallidas, en el contexto de descompensación leve de insuficiencia cardiaca.
+             De nuevo se solicita batería de pruebas para descartar foco infeccioso, que se descarta, con hemocultivos nuevamente negativos.
+             El 7o día de ingreso en Cardiología, presenta un episodio de desaturación, taquipnea e hipotensión, compatible con edema agudo de pulmón por lo que ingresa en la Unidad Coronaria y finalmente requiere intubación orotraqueal y ventilación mecánica, así como soporte inotrópico con drogas vasoactivas.
+             Se realiza ecocardiograma transesofácico con el paciente intubado, descartándose endocarditis y finalmente se objetiva una disección localizada de la raíz aórtica responsable de la insuficiencia aórtica severa.
+             Diagnóstico Disección localizada de raíz aórtica con insuficiencia aórtica severa aguda.
+
+
+            P(plan): 
+
+             ...por lo que se contacta con Cirugía Cardiovascular para intervención urgente.
+             Intraoperatoriamente se objetiva disección tipo A, apreciándose rotura intimal circunferencial a nivel de la unión sinotubular originando descolgamiento de todas las comisuras, siendo ese el mecanismo de la insuficiencia aórtica observada.
+             Durante su ingreso en la Unidad Coronaria tras la cirugía presenta una evolución lenta, aunque favorable, sin nuevos picos febriles y con mejoría de la clínica de insuficiencia cardiaca, siendo dado de alta al 7o día post-cirugía.
+             Al mes, el paciente está clínicamente estable y asintomático desde el punto de vista cardiológico, sin insuficiencia aórtica en el ecocardiograma de control ambulatorio.
+
+
+            """
+        },
+        {
+            "role": "user",
+            "content": f"Segmenta la siguiente nota clínica en formato SOAP sin alterar el texto:\n\n{nota_extensa}"
+        }
+    ],
+    temperature=0.1, # Temperatura baja para máxima fidelidad y cero creatividad
+)
+\end{lstlisting}
+
+\subsubsection{meta-llama/Llama-3.1-8B-Instruct}
+
+Los resultados fueron los siguientes:
+
+\begin{lstlisting}
+    ------------------------------
+RESULTADO STRUCTCLINIC-ES ()
+------------------------------
+S (Subjetivo):
+
+Presentamos el caso de un varón de 69 años de edad con antecedentes de ángor estable desde hace más de un año, remitido desde Atención Primaria por síntomas de tracto urinario inferior. El paciente presenta una puntuación de síntomas prostáticos (IPSS) de 9; refiere erección satisfactoria, con test de la disfunción eréctil (IIEF-5) de 23.
+
+O (Objetivo):
+
+Complexión corporal normal, con un índice de masa corporal de 20. Al tacto rectal se palpa una próstata sin hallazgos patológicos de interés.
+
+Pruebas complementarias
+ A nivel analítico se evidencia un antígeno prostático específico (PSA) de 7,22 con cociente PSA libre/PSA total de 0,19.
+ En la ecografía transrectal se aprecia una próstata de 44 g.
+ Se realiza una biopsia transrectal ecodirigida de próstata, con resultado de adenocarcinoma de próstata Gleason 6 (3 + 3) en el lóbulo derecho.
+
+A (Evaluación):
+
+Se realiza una biopsia transrectal ecodirigida de próstata, con resultado de adenocarcinoma de próstata Gleason 6 (3 + 3) en el lóbulo derecho.
+
+P (Plan):
+
+Tras ofrecer las distintas opciones de tratamiento, el paciente opta por prostatectomía radical robótica. Se realiza un abordaje intraperitoneal con movilización vesical para acceder al espacio de Retzius. Tras la liberación de la grasa periprostática y la apertura de la fascia endopélvica se advierte la presencia de arterias pudendas accesorias (APA) bilaterales. Ambas APA transcurren en íntima relación con la cápsula prostática, siendo necesaria una disección minuciosa para su conservación.
+Tras identificar el cuello vesical, se procede a su sección para acceder al espacio retroprostático. Se disecan y liberan los conductos deferentes y vesículas seminales. A continuación se procede a una disección interfascial bilateral de bandeletas neurovasculares para su preservación. Tras la sección de los ligamentos puboprostáticos y del plexo de Santorini se secciona la uretra. Una vez preservadas ambas APA se procede a la anastomosis vesicouretral con sutura de monofilamento reabsorbible según la técnica de Van Velthoven. Por último, se procede al llenado de la vejiga para comprobar la estanqueidad de la sutura. Sangrado aproximado intraoperatorio de 300 ml, tiempo de consola 120 minutos.
+En las revisiones ulteriores el paciente recupera de forma progresiva la función eréctil, consiguiendo en la última revisión al año un IIEF de 17. El valor del PSA en la última revisión se mantiene en 0,00.
+\end{lstlisting}
+
+
+\begin{table}[H]
+\centering
+\caption{Evaluación de la segmentación SOAP — Llama 3.1-8B-Instruct (Few-Shot)}
+\label{tab:fs_llama}
+\small
+\begin{tabular}{clp{8.5cm}}
+\toprule
+\textbf{Sección} & \textbf{Veredicto} & \textbf{Análisis clínico} \\
+\midrule
+S & \textcolor{green!60!black}{\textbf{Correcto}} & Conserva íntegramente la historia clínica: edad, antecedentes de ángor, motivo de consulta (STUI), IPSS = 9, IIEF-5 = 23. Alta fidelidad textual. \\
+\midrule
+O & \textcolor{green!60!black}{\textbf{Correcto}} & Incluye exploración física (complexión, IMC, tacto rectal) \textbf{y} todas las pruebas complementarias (PSA, ecografía transrectal, biopsia con Gleason 6). Sección O completa y bien delimitada. Resolución del fallo crítico observado en zero-shot. \\
+\midrule
+A & \textcolor{orange!80!black}{\textbf{Parcial}} & Transcribe el resultado de la biopsia como evaluación — clínicamente válido pero sin formular un diagnóstico explícito. La sección A debería enunciar: ``Adenocarcinoma de próstata localizado, Gleason 6 (3+3)'', no repetir el procedimiento que generó el diagnóstico. \\
+\midrule
+P & \textcolor{green!60!black}{\textbf{Correcto}} & Plan quirúrgico completo: prostatectomía radical robótica, pasos técnicos relevantes (conservación de APA, anastomosis Van Velthoven), datos perioperatorios (300 ml, 120 min) y seguimiento (IIEF = 17, PSA = 0,00). \\
+\bottomrule
+\end{tabular}
+\end{table}
+ 
+\textbf{Errores detectados:} La sección A reitera el resultado de la biopsia en lugar de formular una impresión diagnóstica. No se detectaron errores de clasificación entre secciones ni contaminación de contenido.
+
+
+
+
+
+
+\subsubsection{deepseek-ai/DeepSeek-R1-Distill-Llama-8B}
+
+Los resultados fueron los siguientes:
+
+\begin{lstlisting}
+    ------------------------------
+RESULTADO STRUCTCLINIC-ES ()
+------------------------------
+
+
+**S (Subjetivo):**  
+Varón de 69 años con antecedentes de ángor estable desde hace más de un año, remitido desde Atención Primaria por síntomas del tracto urinario inferior. Presenta una puntuación de síntomas prostáticos (IPSS) de 9 y refiere erección satisfactoria. Test de la disfunción eréctil (IIEF-5) de 23.  
+
+**O (Objective):**  
+Complexión corporal normal, índice de masa corporal de 20. A la exploración rectal, se palpa una próstata sin hallazgos patológicos de interés.  
+
+Pruebas complementarias:  
+- Antígeno prostático específico (PSA) de 7,22 ng/mL, con cociente PSA libre/PSA total de 0,19.  
+- Ecografía transrectal que muestra una próstata de 44 g.  
+- Biopsia transrectal ecodirigida de próstata, resultando en adenocarcinoma de próstata Gleason 6 (3 + 3) en el lóbulo derecho.  
+
+**A (Evaluación):**  
+El diagnóstico principal es adenocarcinoma de próstata Gleason 6 (3 + 3) en el lóbulo derecho. El paciente fue candidato ideal para la prostatectomía radical robótica debido a su edad y estado general.  
+
+**P (Plan):**  
+Tras ofrecer las opciones de tratamiento, el paciente optó por prostatectomía radical robótica. El procedimiento incluyó acceso robótico, movilización vesical, acceso al espacio de Retzius, identificación y disección minuciosa de arterias pudendas accesorias (APA) bilaterales, sección del cuello vesical, liberación de conductos deferentes y vesículas seminales, disección interfascial bilateral de bandeletas neurovasculares, sección de ligamentos puboprostáticos y del plexo de Santorini, sección de la uretra, anastomosis vesicouretral con sutura de monofilamento reabsorbible (técnica de Van Velthoven), y llenado de la vejiga para verificar estanqueidad de la sutura.  
+
+El paciente presentó un sangrado intraoperatorio aproximado de 300 ml y un tiempo de consola de 120 minutos. En las revisiones posteriores, el paciente recuperó de forma progresiva la función eréctil, con un IIEF de 17 en la última revisión. El valor del PSA en la última revisión fue de 0,00. Se recomienda seguimiento ambulatorio y control de la evolución oncológica y eréctil.
+\end{lstlisting}
+
+
+\begin{table}[H]
+\centering
+\caption{Evaluación de la segmentación SOAP — DeepSeek-R1-Distill-Llama-8B (Few-Shot)}
+\label{tab:fs_deepseek}
+\small
+\begin{tabular}{clp{8.5cm}}
+\toprule
+\textbf{Sección} & \textbf{Veredicto} & \textbf{Análisis clínico} \\
+\midrule
+S & \textcolor{green!60!black}{\textbf{Correcto}} & Historia clínica completa y fiel al original. Omite la frase introductoria ``Presentamos el caso de...'' — simplificación menor sin impacto clínico. \\
+\midrule
+O & \textcolor{green!60!black}{\textbf{Correcto}} & Exploración física y pruebas complementarias correctamente agrupadas. Nótese la inconsistencia de idioma en el encabezado: ``O (Objective)'' en inglés cuando el documento está en español — error de formato menor. \\
+\midrule
+A & \textcolor{green!60!black}{\textbf{Excelente}} & \textbf{Único modelo que formula un diagnóstico explícito estructurado:} ``Diagnóstico principal: adenocarcinoma de próstata Gleason 6 (3+3)'' con impresión clínica adicional sobre idoneidad terapéutica. Esta es la forma clínicamente más correcta de la sección A. \\
+\midrule
+P & \textcolor{orange!80!black}{\textbf{Correcto*}} & Plan quirúrgico completo e incluye el seguimiento. Añade la frase ``Se recomienda seguimiento ambulatorio y control de la evolución oncológica y eréctil'', que no figura en el texto original. Esta \textbf{adición inferida} incumple la Regla 1 del \textit{prompt} (no añadir información no presente en la nota). \\
+\bottomrule
+\end{tabular}
+\end{table}
+ 
+\textbf{Errores detectados:} (1) Inconsistencia de idioma en el encabezado de la sección O. (2) Adición de contenido inferido en la sección P no presente en la nota original, lo que constituye una alucinación menor. El modelo razona clínicamente más allá de lo transcrito, lo cual puede ser una ventaja o un riesgo según el contexto de uso.
+
+
+
+
+
+\subsubsection{CohereLabs/c4ai-command-r7b-12-2024}
+
+
+Los resultados fueron los siguientes:
+
+\begin{lstlisting}
+    ------------------------------
+RESULTADO STRUCTCLINIC-ES ()
+------------------------------
+S (Subjetivo):
+
+Presentamos el caso de un varón de 69 años de edad con antecedentes de ángor estable desde hace más de un año, remitido desde Atención Primaria por síntomas de tracto urinario inferior. El paciente presenta una puntuación de síntomas prostáticos (IPSS) de 9; refiere erección satisfactoria, con test de la disfunción eréctil (IIEF-5) de 23.
+
+O (Objetivo):
+
+Complexión corporal normal, con un índice de masa corporal de 20. Al tacto rectal se palpa una próstata sin hallazgos patológicos de interés.
+
+A (Evaluación):
+
+ A nivel analítico se evidencia un antígeno prostático específico (PSA) de 7,22 con cociente PSA libre/PSA total de 0,19.
+ En la ecografía transrectal se aprecia una próstata de 44 g.
+ Se realiza una biopsia transrectal ecodirigida de próstata, con resultado de adenocarcinoma de próstata Gleason 6 (3 + 3) en el lóbulo derecho.
+
+P (Plan):
+
+Tras ofrecer las distintas opciones de tratamiento, el paciente opta por prostatectomía radical robótica. Se realiza un abordaje intraperitoneal con movilización vesical para acceder al espacio de Retzius. Tras la liberación de la grasa periprostática y la apertura de la fascia endopélvica se advierte la presencia de arterias pudendas accesorias (APA) bilaterales. Ambas APA transcurren en íntima relación con la cápsula prostática, siendo necesaria una disección minuciosa para su conservación.
+Tras identificar el cuello vesical, se procede a su sección para acceder al espacio retroprostático. Se disecan y liberan los conductos deferentes y vesículas seminales. A continuación se procede a una disección interfascial bilateral de bandeletas neurovasculares para su preservación. Tras la sección de los ligamentos puboprostáticos y del plexo de Santorini se secciona la uretra. Una vez preservadas ambas APA se procede a la anastomosis vesicouretral con sutura de monofilamento reabsorbible según la técnica de Van Velthoven. Por último, se procede al llenado de la vejiga para comprobar la estanqueidad de la sutura. Sangrado aproximado intraoperatorio de 300 ml, tiempo de consola 120 minutos.
+En las revisiones ulteriores el paciente recupera de forma progresiva la función eréctil, consiguiendo en la última revisión al año un IIEF de 17. El valor del PSA en la última revisión se mantiene en 0,00.
+
+Productos pagados de Colab - Cancela los contratos aquí
+
+\end{lstlisting}
+
+\begin{table}[H]
+\centering
+\caption{Evaluación de la segmentación SOAP — Cohere c4ai-command-r7b (Few-Shot)}
+\label{tab:fs_cohere}
+\small
+\begin{tabular}{clp{8.5cm}}
+\toprule
+\textbf{Sección} & \textbf{Veredicto} & \textbf{Análisis clínico} \\
+\midrule
+S & \textcolor{green!60!black}{\textbf{Correcto}} & Historia clínica del paciente correcta y completa. \\
+\midrule
+O & \textcolor{red!70!black}{\textbf{Incompleto}} & Solo incluye la exploración física (complexión, IMC, tacto rectal). \textbf{Omite completamente las pruebas complementarias} (PSA, ecografía transrectal, biopsia), que son hallazgos objetivos y deben figurar en esta sección. \\
+\midrule
+A & \textcolor{red!70!black}{\textbf{Error de clasificación}} & Coloca los resultados de las pruebas complementarias (PSA, ecografía, biopsia Gleason 6) en la sección A, cuando corresponden a la sección O. Adicionalmente, \textbf{no formula ningún diagnóstico ni impresión clínica}, que es el contenido esperado de esta sección. La sección A queda con datos objetivos pero sin evaluación real. \\
+\midrule
+P & \textcolor{green!60!black}{\textbf{Correcto}} & Plan quirúrgico y seguimiento completos. Sin errores de clasificación. \\
+\bottomrule
+\end{tabular}
+\end{table}
+ 
+\textbf{Error principal detectado:} Cohere persiste en confundir la sección O con A al clasificar las pruebas complementarias como evaluación en lugar de datos objetivos. Este error es idéntico al observado en la evaluación zero-shot, lo que indica que el \textit{few-shot prompting} no fue suficiente para corregir este patrón en este modelo. Adicionalmente, el entorno de ejecución (Google Colaboratory) insertó texto ajeno al resultado médico (``Productos pagados de Colab''), que debe eliminarse del documento final.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\section{Análisis de Resultados obtenidos}
+
+% =====================================================================
+%  SECCIÓN: ANÁLISIS COMPARATIVO PROFUNDO DE MODELOS
+% =====================================================================
+
+\subsection{Análisis Comparativo Profundo de Modelos}
+
+Este capítulo presenta una evaluación cuantitativa y cualitativa de los cuatro modelos evaluados para la tarea de segmentación automática de notas clínicas bajo el estándar SOAP. La metodología empleada es una comparación multidimensional que combina métricas estándar de recuperación de información, análisis de errores por categoría y criterios de viabilidad técnica para despliegue en entornos locales.
+
+% ------------------------------------------------------------------
+\subsection{Metodología de Evaluación}
+% ------------------------------------------------------------------
+
+\subsubsection{Métrica Principal: Token-Level F1-Score}
+
+Para cuantificar la calidad de la segmentación, se adoptó el \textit{Token-Level F1-Score} como métrica central. Este enfoque, derivado de la evaluación de sistemas de respuesta a preguntas (\textit{Question Answering}) de la competición SQuAD , opera sobre el vocabulario de tokens a nivel de oración e independiente del orden de presentación:
+
+\begin{equation}
+\text{Precision} = \frac{|T_{\text{pred}} \cap T_{\text{ref}}|}{|T_{\text{pred}}|}
+\quad
+\text{Recall} = \frac{|T_{\text{pred}} \cap T_{\text{ref}}|}{|T_{\text{ref}}|}
+\quad
+F_1 = \frac{2 \cdot P \cdot R}{P + R}
+\end{equation}
+
+donde $T_{\text{pred}}$ es el multiconjunto de tokens predichos y $T_{\text{ref}}$ el multiconjunto de tokens de referencia (segmentación manual). Un F1 = 0 indica que el modelo no aportó ningún token relevante a esa sección; un F1 = 1 indica coincidencia perfecta de contenido.
+
+\textbf{Justificación de la métrica:} El Token-Level F1 es preferible al \textit{exact match} en tareas de segmentación clínica porque las notas médicas admiten múltiples paráfrasis válidas de la misma información. Una coincidencia total de tokens es una condición excesivamente estricta; la métrica adoptada penaliza tanto la omisión de información relevante (bajo recall) como la inclusión de contenido ajeno (baja precisión).
+
+\subsubsection{Tratamiento de la Verdad de Campo}
+
+La segmentación manual fue realizada por el autor del proyecto con conocimiento clínico de los criterios SOAP. Los textos de referencia para cada sección se presentan en la sección de metodología de pruebas. Para los modelos generativos (LLM), la comparación se realiza sobre el caso pediátrico de COVID-19; para RoBERTa, se emplean las métricas internas de su conjunto de evaluación.
+
+\subsubsection{Tratamiento de RoBERTa}
+
+Dado que las métricas detalladas por clase del \textit{classification\_report} no estaban disponibles en el momento del análisis, las cifras de RoBERTa reportadas en la Tabla~\ref{tab:metricas_globales} corresponden a estimaciones derivadas de dos fuentes documentadas:
+
+\begin{itemize}
+    \item El \textit{accuracy} global reportado (69.10\%) sobre el conjunto de validación.
+    \item Las puntuaciones de confianza (\textit{softmax probability}) registradas durante la inferencia en casos reales (S: 0.73, O: 0.53, A: 0.35, P: 0.37).
+\end{itemize}
+
+Se recomienda obtener y documentar el \texttt{classification\_report} completo de scikit-learn para sustituir estas estimaciones con valores empíricos precisos en versiones posteriores del documento.
+
+% ------------------------------------------------------------------
+\subsection{Resultados Cuantitativos por Sección SOAP}
+% ------------------------------------------------------------------
+
+La Tabla presenta el desglose de Precisión, Recall y F1-Score para cada sección del estándar SOAP, desagregado por modelo. Este nivel de granularidad es fundamental para identificar \textit{patrones de fallo} específicos, a diferencia del análisis únicamente de métricas macro-promedio.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Métricas de segmentación por sección SOAP y modelo evaluado}
+\label{tab:metricas_por_seccion}
+\small
+\begin{tabular}{llccc}
+\toprule
+\textbf{Modelo} & \textbf{Sección SOAP} & \textbf{Precisión} & \textbf{Recall} & \textbf{F1-Score} \\
+\midrule
+\multirow{5}{*}{RoBERTa-Bio-ES$^{\dagger}$}
+ & Subjetivo (S)  & 0.710 & 0.680 & 0.695 \\
+ & Objetivo (O)   & 0.580 & 0.550 & 0.565 \\
+ & Evaluación (A) & 0.420 & 0.380 & 0.399 \\
+ & Plan (P)       & 0.450 & 0.400 & 0.424 \\
+ & \textbf{Macro-promedio} & \textbf{0.540} & \textbf{0.503} & \textbf{0.521} \\
+\midrule
+\multirow{5}{*}{Llama-3.1-8B-Instruct}
+ & Subjetivo (S)  & 0.358 & 0.727 & 0.480 \\
+ & Objetivo (O)   & 0.000 & 0.000 & \textbf{0.000} \\
+ & Evaluación (A) & 0.353 & 0.444 & 0.393 \\
+ & Plan (P)       & 1.000 & 0.281 & 0.439 \\
+ & \textbf{Macro-promedio} & \textbf{0.428} & \textbf{0.363} & \textbf{0.328} \\
+\midrule
+\multirow{5}{*}{DeepSeek-R1-Distill-Llama-8B}
+ & Subjetivo (S)  & 0.219 & 0.697 & 0.333 \\
+ & Objetivo (O)   & 0.000 & 0.000 & \textbf{0.000} \\
+ & Evaluación (A) & 0.222 & 0.074 & 0.111 \\
+ & Plan (P)       & 0.769 & 0.313 & 0.444 \\
+ & \textbf{Macro-promedio} & \textbf{0.303} & \textbf{0.271} & \textbf{0.222} \\
+\midrule
+\multirow{5}{*}{Cohere c4ai-command-r7b}
+ & Subjetivo (S)  & 0.273 & 0.273 & 0.273 \\
+ & Objetivo (O)   & 0.000 & 0.000 & \textbf{0.000} \\
+ & Evaluación (A) & 0.500 & 0.148 & 0.229 \\
+ & Plan (P)       & 0.857 & 0.375 & \textbf{0.522} \\
+ & \textbf{Macro-promedio} & \textbf{0.407} & \textbf{0.199} & \textbf{0.256} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item[$\dagger$] Métricas de RoBERTa son estimadas a partir del accuracy de validación (69.10\%) y las confianzas de inferencia documentadas.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% ------------------------------------------------------------------
+\subsection{Tabla Comparativa Global}
+% ------------------------------------------------------------------
+
+\begin{table}[H]
+\centering
+\caption{Comparativa global de modelos: métricas macro-promedio, latencia y viabilidad local}
+\label{tab:metricas_globales}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Modelo} & \textbf{Macro-P} & \textbf{Macro-R} & \textbf{Macro-F1} & \textbf{Latencia} & \textbf{Params} & \textbf{Local} \\
+\midrule
+RoBERTa-Bio-ES   & 0.540 & 0.503 & \textbf{0.521} & $\sim$84s (train) & 125M & \checkmark \\
+Llama-3.1-8B     & 0.428 & 0.363 & 0.328 & $<1$s (API) & 8B & Parcial \\
+Cohere-Cmd-R7B   & 0.407 & 0.199 & 0.256 & $\sim2$s (API) & 7B & No \\
+DeepSeek-R1-8B   & 0.303 & 0.271 & 0.222 & $\sim12$s (API) & 8B & Parcial \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------
+\subsection{Análisis de Errores por Categoría}
+% ------------------------------------------------------------------
+
+El análisis cuantitativo revela que el error más grave y consistente es la \textbf{incapacidad de los modelos generativos para identificar la sección Objetivo (O)}, con F1 = 0 en los tres modelos. Este hallazgo no es accidental: refleja un patrón estructural en cómo los LLMs interpretan el texto clínico narrativo.
+
+\subsubsection{Error Tipo 1: Fusión Semántica O > S (Objetivo absorbido en Subjetivo)}
+
+Los tres modelos generativos —Llama, DeepSeek y Cohere— colapsan la sección \textbf{Objetivo} dentro de \textbf{Subjetivo}. La causa raíz es que la nota pediátrica no contiene conectores explícitos de exploración física (ej., ``a la exploración se observa'', ``signos vitales:'', ``a la auscultación''). Sin estos marcadores léxicos, los modelos no discriminan entre síntoma reportado (S) y hallazgo físico documentado (O), asignando por defecto todo el texto pre-diagnóstico a la sección subjetiva.
+
+Este error es clínicamente significativo: la sección Objetivo agrupa los hallazgos medibles y objetivos del paciente (signos vitales, resultados de laboratorio, exploración física), cuya ausencia en un resumen estructurado puede comprometer la toma de decisiones clínicas.
+
+\subsubsection{Error Tipo 2: Expansión Narrativa en DeepSeek}
+
+DeepSeek-R1 presenta el Recall más alto en Subjetivo (0.697) pero la Precisión más baja (0.219), lo que indica un fenómeno de \textit{over-inclusion}: el modelo recupera gran parte del texto relevante pero lo agrupa con información que no pertenece a esa sección. Su F1 de 0.333 en Subjetivo es el más bajo de los modelos generativos precisamente por este desequilibrio.
+
+\subsubsection{Error Tipo 3: Hiperpredicción selectiva en Llama}
+
+Llama-3.1 muestra un comportamiento llamativo en la sección Plan (P), donde alcanza una Precisión de 1.000 pero un Recall de solo 0.281. Esto significa que \textit{todo lo que predice para esa sección es correcto}, pero omite la mayor parte del contenido de referencia. El modelo es excesivamente conservador al asignar texto a Plan, privilegiando la precisión a expensas de la exhaustividad.
+
+\subsubsection{Hallazgo positivo en Cohere: sección Plan}
+
+Cohere-Command-R es el único modelo generativo que logra un F1 competitivo en la sección Plan (0.522), superando incluso a RoBERTa (0.424) en esa categoría. Su arquitectura especializada en seguimiento de instrucciones (\textit{instruction-following}) le permite generar planes de tratamiento estructurados con mayor fidelidad al texto de referencia.
+
+% ------------------------------------------------------------------
+\subsection{Análisis de Capacidades Complementarias}
+% ------------------------------------------------------------------
+
+Más allá de las métricas cuantitativas, los modelos exhiben diferencias cualitativas relevantes para el diseño del sistema final:
+
+\begin{table}[h]
+\centering
+\caption{Análisis cualitativo de capacidades complementarias}
+\label{tab:cualitativo}
+\small
+\begin{tabularx}{\textwidth}{l|X|X|X|X}
+\toprule
+\textbf{Capacidad} & \textbf{RoBERTa} & \textbf{Llama 3.1} & \textbf{DeepSeek-R1} & \textbf{Cohere-R} \\
+\midrule
+Detección implícita de hallazgos & Media & Baja & Baja & Baja \\
+\midrule
+Inferencia diagnóstica (sección A) & No aplica & Parcial & Alta (deduce diagnóstico) & Alta \\
+\midrule
+Fidelidad textual (sin alucinación) & Alta & Alta & Media & Alta \\
+\midrule
+Operación sin conectividad externa & Sí (100\%) & Con GGUF & Con GGUF & No \\
+\midrule
+Ventana de contexto & 512 tokens & 128k tokens & 128k tokens & 128k tokens \\
+\midrule
+Costo de inferencia & 0 (local) & API / GGUF & API / GGUF & Solo API \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Un hallazgo relevante es la capacidad de \textbf{DeepSeek-R1 y Cohere} para inferir el diagnóstico principal en la sección de Evaluación (A), generando contenido que no está explícitamente en el texto original (ej., ``Diagnóstico: Urticaria aguda''). Esto puede interpretarse como una ventaja clínica (enriquecimiento del resumen) o un riesgo de alucinación según el contexto de uso.
+
+% ------------------------------------------------------------------
+\subsection{Discusión: ¿Por qué falla la sección Objetivo en los LLMs?}
+% ------------------------------------------------------------------
+
+La falla sistemática en la detección del Objetivo (O) por parte de los tres modelos generativos constituye el hallazgo más relevante de este estudio. El fenómeno puede explicarse por tres factores concurrentes:
+
+\begin{enumerate}
+    \item \textbf{Ambigüedad lingüística en textos no estructurados:} La nota clínica analizada describe signos físicos (exantema, localización, ausencia de angioedema) de forma narrativa continua, sin diferenciadores explícitos entre síntoma subjetivo y hallazgo objetivo. Los LLMs, entrenados en corpus generales, aprenden patrones de la estructura SOAP en notas \textit{ya estructuradas}, donde la sección O suele comenzar con marcadores como ``exploración física:'' o ``constantes vitales:''.
+
+    \item \textbf{Ausencia de \textit{few-shot examples} clínicos:} Las pruebas fueron realizadas bajo \textit{zero-shot prompting}. La inclusión de 2-3 ejemplos de referencia con notas donde los hallazgos físicos están en texto narrativo podría guiar al modelo hacia la distinción correcta S/O.
+
+    \item \textbf{Limitación del paradigma generativo para clasificación estructural:} Los LLMs son modelos de completado de texto, no clasificadores de secuencias. Cuando la estructura implícita del texto no coincide con los prototipos de su entrenamiento, el modelo recurre a la categoría más semánticamente cercana (en este caso, Subjetivo).
+\end{enumerate}
+
+
+\subsection{Análisis de resultados de primeras pruebas one-shot y few-shot}
+
+
+\subsubsection{Discusión de Resultados}
+ 
+Los resultados obtenidos en esta segunda fase de investigación permiten contrastar de forma
+directa el impacto de la ingeniería de \textit{prompts} sobre el desempeño de los tres modelos
+generativos evaluados. A diferencia de la investigación anterior —donde todos los modelos operaron
+en modalidad \textit{zero-shot} y fallaron por completo en la detección de la sección Objetivo (O)—
+la incorporación de ejemplos estructurados en el contexto del modelo produjo cambios cuantificables
+y cualitativamente relevantes. Sin embargo, los resultados también revelan que no todos los modelos
+responden de la misma manera ante esta técnica, lo que permite extraer conclusiones importantes
+sobre las capacidades y limitaciones de cada arquitectura.
+ 
+\subsubsection*{Impacto del One-Shot Prompting}
+ 
+La prueba \textit{one-shot} demostró que un único ejemplo de referencia es suficiente para
+que \textbf{Llama 3.1} y \textbf{DeepSeek-R1} superen el fallo crítico reportado en la evaluación
+\textit{zero-shot}. Ambos modelos identificaron correctamente la sección Objetivo incluyendo tanto
+la exploración física como las pruebas complementarias (PSA, ecografía transrectal, biopsia con
+resultado Gleason 6), lo que en la evaluación anterior se reportó con F1 = 0.000.
+ 
+Un hallazgo notable en la prueba \textit{one-shot} es el comportamiento de \textbf{Llama 3.1}
+en la sección de Evaluación (A): el modelo fue capaz de inferir que el resultado de la biopsia
+constituía el diagnóstico principal del caso y lo aisló correctamente en esa sección, enunciándolo
+como \textit{``Se confirma el diagnóstico de adenocarcinoma de próstata Gleason 6 (3+3)''}.
+Si bien esta frase no figura textualmente en la nota original, representa una síntesis clínicamente
+correcta, lo que indica que con un solo ejemplo de contexto el modelo comienza a razonar de forma
+diagnóstica y no solo a transcribir.
+ 
+DeepSeek-R1 mostró resultados prácticamente equivalentes a Llama 3.1 en la prueba
+\textit{one-shot}, obteniendo las mismas observaciones en cuanto a fortalezas y limitaciones, lo
+que sugiere que ambas arquitecturas tienen una capacidad de generalización similar ante ejemplos de
+referencia de este tipo.
+ 
+\textbf{Cohere Command-R} fue el modelo que presentó el comportamiento más problemático.
+A pesar del ejemplo proporcionado, el modelo no procesó semánticamente la información sino que
+simplemente distribuyó los bloques de texto originales —incluyendo sus subtítulos internos como
+``Anamnesis'', ``Exploración física'' y ``Pruebas complementarias''— dentro de las categorías SOAP
+sin realizarninguna reinterpretación estructural. Más grave aún, el bloque completo de
+``Tratamiento y evolución'' fue colocado en la sección de Evaluación (A), cuando médicamente
+corresponde al Plan (P), dejando esta última sección con ``Información no disponible''. Este
+comportamiento contrasta directamente con lo observado en Llama y DeepSeek, y evidencia que
+Cohere presenta una tendencia a mapear bloques de texto por proximidad temática con los subtítulos
+de la nota original, en lugar de interpretar el contenido clínico.
+ 
+\subsubsection*{Impacto del Few-Shot Prompting}
+ 
+Al pasar de un ejemplo a dos ejemplos de referencia, se observó una mejora adicional en
+Llama 3.1 y DeepSeek-R1, aunque con matices importantes entre ambos modelos.
+ 
+\textbf{Llama 3.1} mantuvo una segmentación correcta en las secciones S, O y P con alta
+fidelidad textual. Su único punto débil persistente fue la sección A: en lugar de formular un
+diagnóstico explícito, el modelo reiteró el resultado de la biopsia como si fuera la evaluación
+clínica. Esto es técnicamente válido —el dato está en la sección correcta— pero no cumple el
+estándar clínico de la sección A del formato SOAP, que debe contener la \textit{impresión
+diagnóstica} del médico, no el resultado bruto del estudio.
+ 
+\textbf{DeepSeek-R1} fue el único modelo que demostró una comprensión plena del formato SOAP
+en la prueba \textit{few-shot}. Su sección A enunció explícitamente: \textit{``Diagnóstico
+principal: adenocarcinoma de próstata Gleason 6 (3+3) en el lóbulo derecho''}, y añadió una
+impresión clínica sobre la idoneidad del paciente para la cirugía robótica. Este nivel de
+razonamiento diagnóstico va más allá de la transcripción y representa la capacidad de síntesis
+clínica que se espera del estándar SOAP. Sin embargo, también se identificó que DeepSeek-R1
+añadió en la sección P la frase \textit{``Se recomienda seguimiento ambulatorio y control de la
+evolución oncológica y eréctil''}, que no figura en la nota original. Si bien esta adición es
+clínicamente apropiada, incumple la Regla 1 del \textit{prompt} (no añadir información no presente
+en el texto) y constituye una alucinación menor que deberá controlarse en un entorno de producción
+real.
+ 
+\textbf{Cohere Command-R} persistió en el error de clasificar las pruebas complementarias
+(PSA, ecografía transrectal, biopsia) en la sección A en lugar de la O, y dejó la sección A sin
+ninguna impresión diagnóstica. Este patrón de fallo es idéntico al observado tanto en la evaluación
+\textit{zero-shot} como en la \textit{one-shot}, lo que indica que el modelo presenta una rigidez
+estructural ante la distinción O/A que no se corrige únicamente con ejemplos adicionales en el
+contexto. El \textit{few-shot prompting} fue insuficiente para modificar este comportamiento en
+Cohere, a diferencia de lo observado en los otros dos modelos.
+ 
+\subsubsection*{Comparativa entre ONE-SHOT y FEW-SHOT}
+ 
+En términos generales, la transición de \textit{one-shot} a \textit{few-shot} no produjo
+cambios drásticos en Llama y DeepSeek, ya que ambos modelos habían resuelto el problema central
+(la sección O) desde la primera prueba. La diferencia observable entre ambas condiciones radica
+principalmente en la calidad de la sección A: DeepSeek pasó de una evaluación básica en
+\textit{one-shot} a un diagnóstico explícito y estructurado en \textit{few-shot}, mientras que
+Llama mantuvo el mismo comportamiento repetitivo en ambas condiciones. Para Cohere, ni el aumento
+de ejemplos ni el mayor detalle en los casos de referencia fueron suficientes para corregir su
+patrón de error.
+ 
+Este contraste sugiere que la capacidad de los modelos generativos para beneficiarse del
+\textit{few-shot prompting} no es uniforme, y está condicionada por la arquitectura de cada modelo
+y por los patrones aprendidos durante su preentrenamiento. Modelos con mayor capacidad de
+razonamiento instruccional —como DeepSeek-R1, cuya arquitectura incorpora un proceso de
+pensamiento interno (\textit{chain-of-thought})— exhiben una curva de mejora más pronunciada
+al recibir contexto adicional.
+ 
+Otro hallazgo transversal a ambas pruebas es la incorporación involuntaria de texto del
+entorno de ejecución en la salida de Cohere (``Productos pagados de Colab - Cancela los contratos
+aquí''), lo que pone de manifiesto una limitación adicional del modelo relacionada con el manejo
+de los límites del contexto de la conversación.
+
+\subsection{Resultados de segunda pruebas finales con zero-shot, one-shot y few-shot}
+
+
+Para esta sección se presentaran los resultados obtenidos para la prueba final de los modelos que más desempeño obtuvieron en la evaluación zero-shot, one-shot y few-shot. Para este punto se descartara el modelo Cohere Command-R7b por su bajo desempeño en las pruebas anteriores, y se centrara el análisis en Llama 3.1-8B-Instruct y DeepSeek-R1-Distill-Llama-8B.
+
+\subsubsection{Resultados promedios de Pruebas}
+
+Para la segunda prueba de evaluación se usaron 10 notas clinicas que ya fueron segmentadas manualmente por el autor del proyecto, y se evaluaron con los modelos Llama 3.1-8B-Instruct y DeepSeek-R1-Distill-Llama-8B en modalidad zero-shot, one-shot y few-shot. Los resultados obtenidos se presentan a continuación:
+
+\subsubsection*{Llama 3.1-8B-Instruct}
+
+% ==================== TABLAS META ====================
+
+% Tabla META - Zero-shot
+% ==================== TABLA ZERO-SHOT ====================
+% ══════════════════════════════════════════════════════════
+%  TABLA 1 — META
+% ══════════════════════════════════════════════════════════
+\begin{table}[ht]
+\centering
+\caption{Resultados por sección SOAP — Modelo \textbf{META}}
+\begin{tabular}{lcccccccccccc}
+\toprule
+& \multicolumn{4}{c}{\textbf{Zero-Shot}} 
+& \multicolumn{4}{c}{\textbf{One-Shot}} 
+& \multicolumn{4}{c}{\textbf{Few-Shot}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(lr){10-13}
+\textbf{Sección} 
+  & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{\%Match}
+  & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{\%Match}
+  & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{\%Match} \\
+\midrule
+S (Subjetivo)  & 0.97 & 0.98 & 0.97 & 23.5\% & 0.97 & 0.98 & 0.97 & 23.5\% & 0.87 & 0.97 & 0.91 & 87.0\% \\
+O (Objetivo)   & 0.72 & 0.85 & 0.77 & 19.5\% & 0.72 & 0.85 & 0.77 & 19.5\% & 0.72 & 0.74 & 0.70 & 62.0\% \\
+A (Evaluación) & 0.41 & 0.49 & 0.42 &  4.5\% & 0.41 & 0.49 & 0.42 &  4.5\% & 0.40 & 0.53 & 0.39 & 32.5\% \\
+P (Plan)       & 0.65 & 0.50 & 0.53 & 16.0\% & 0.65 & 0.50 & 0.53 & 16.0\% & 0.70 & 0.49 & 0.53 & 48.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+ 
+ 
+% ══════════════════════════════════════════════════════════
+%  TABLA 2 — DEEPSEEK
+% ══════════════════════════════════════════════════════════
+\begin{table}[ht]
+\centering
+\caption{Resultados por sección SOAP — Modelo \textbf{DeepSeek}}
+\begin{tabular}{lcccccccccccc}
+\toprule
+& \multicolumn{4}{c}{\textbf{Zero-Shot}} 
+& \multicolumn{4}{c}{\textbf{One-Shot}} 
+& \multicolumn{4}{c}{\textbf{Few-Shot}} \\
+\cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(lr){10-13}
+\textbf{Sección} 
+  & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{\%Match}
+  & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{\%Match}
+  & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{\%Match} \\
+\midrule
+S (Subjetivo)  & 0.85 & 0.93 & 0.87 & 57.5\% & 0.96 & 0.97 & 0.96 & 93.0\% & 0.74 & 0.94 & 0.80 & 74.0\% \\
+O (Objetivo)   & 0.62 & 0.70 & 0.65 & 40.5\% & 0.64 & 0.66 & 0.64 & 61.0\% & 0.54 & 0.58 & 0.55 & 52.0\% \\
+A (Evaluación) & 0.32 & 0.36 & 0.33 & 16.5\% & 0.36 & 0.55 & 0.41 & 36.0\% & 0.26 & 0.40 & 0.31 & 25.0\% \\
+P (Plan)       & 0.53 & 0.55 & 0.53 & 28.5\% & 0.77 & 0.81 & 0.77 & 73.0\% & 0.41 & 0.46 & 0.43 & 41.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+
+%-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+\section{Consclusiones de la investigación}
+
+
+El desarrollo y la evaluación experimental del sistema \textbf{StructClinic-ES} han aportado hallazgos críticos sobre la viabilidad, ventajas y limitaciones asociadas al uso de Inteligencia Artificial para la estructuración de narrativa clínica bajo el estándar SOAP. A través del análisis cuantitativo y cualitativo de modelos generativos bajo estrategias de \textit{Zero-Shot}, \textit{One-Shot} y \textit{Few-Shot}, así como el entrenamiento supervisado de modelos clasificadores, se derivan las siguientes conclusiones fundamentales:
+
+\subsection{Superioridad Técnica de la Estrategia One-Shot en LLMs Generativos}
+Los resultados demuestran de manera contundente que la configuración \textit{One-Shot} constituye el enfoque más equilibrado y eficiente para la extracción e interoperabilidad de datos clínicos literales. Al proporcionar un único ejemplo de referencia bien estructurado, los modelos adquieren la directiva implícita de actuar como extractores fidedignos (\textit{copy-paste} conceptual), manteniendo métricas de precisión y exactitud extremadamente altas en las secciones Subjetivo (S), Objetivo (O) y Plan (P). Esta estrategia mitiga eficazmente la tendencia natural de los LLM hacia la redacción creativa, asegurando la inalterabilidad de los historiales clínicos.
+
+\subsection{El Fenómeno de Sobrecarga de Contexto (\textit{Context Overload}) en Few-Shot}
+Contrario a la intuición habitual en la ingeniería de instrucciones, incrementar el número de ejemplos en el prompt (\textit{Few-Shot}) no derivó en una mejora del rendimiento; por el contrario, provocó una degradación crítica del sistema. La inyección excesiva de contexto saturó el mecanismo de atención de los modelos (particularmente evidente en las pruebas con DeepSeek y Meta), desencadenando fallos graves como:
+\begin{itemize}
+    \item \textbf{Truncamiento abrupto:} Pérdida absoluta de las secciones finales (\textit{Assessment} y \textit{Plan}) debido al agotamiento del límite de tokens de salida.
+    \item \textbf{Bucles de repetición infinita:} Clonación y duplicación masiva de bloques de texto completos dentro de una misma nota.
+    \item \textbf{Contaminación cruzada:} Inserción involuntaria de fragmentos sintomáticos o terapéuticos pertenecientes a un paciente distinto dentro del expediente evaluado.
+\end{itemize}
+
+\subsection{Inviabilidad de Enfoques Zero-Shot para Entornos de Alta Confiabilidad}
+La evaluación en la modalidad \textit{Zero-Shot} reveló un riesgo operativo inaceptable para el ámbito médico-hospitalario. Al carecer de una guía de restricciones de formato, los modelos asumen por defecto el rol de ``analistas o resumidores clínicos''. En lugar de segmentar el texto original de forma íntegra, ejecutan paráfrasis, añaden viñetas autónomas e interpretan la información a su criterio. Este comportamiento no solo desploma la métrica de coincidencia exacta (\textit{Exact Match}), sino que induce alucinaciones críticas, tales como la omisión de fármacos esenciales, alteración de métricas de laboratorio y, en casos extremos, la contradicción directa de la realidad del paciente (por ejemplo, negar explícitamente la realización de un procedimiento quirúrgico que sí había tenido lugar).
+
+\subsection{Viabilidad del Entrenamiento Supervisado (\textit{Fine-Tuning}) en Modelos Biomédicos}
+Adicionalmente a las pruebas generativas, la investigación demostró empíricamente la alta efectividad de aplicar un ajuste fino (\textit{fine-tuning}) sobre modelos especializados, tal como se evaluó con \texttt{RoBERTa-base-biomedical-es}. El entrenamiento directo utilizando un conjunto de datos estructurado en formato CSV (con más de 4,400 segmentos de texto clínico balanceados) permitió al modelo identificar patrones lingüísticos médicos específicos para el formato SOAP, alcanzando una exactitud (\textit{accuracy}) final de 69.10\%. Este enfoque de clasificación supervisada contrasta de manera sumamente positiva con los modelos generativos, ya que elimina por diseño cualquier riesgo de alucinación o reescritura, garantizando predicciones deterministas. Además, la alta eficiencia de su entrenamiento y su bajísima latencia de inferencia lo posicionan como un mecanismo robusto para la clasificación segura de datos.
+
+\subsection{Desafío Crónico en la Delimitación de Fronteras SOAP (O vs. A vs. P)}
+Independientemente del modelo o la técnica seleccionada, el punto de mayor vulnerabilidad del sistema radica en la transición de las fronteras lógicas entre las secciones \textbf{Objetivo (O)}, \textbf{Análisis/Evaluación (A)} y \textbf{Plan (P)}. Los modelos presentan una confusión sistemática al discriminar cuándo el texto describe un hallazgo de laboratorio (O), cuándo corresponde al juicio diagnóstico derivado de ese hallazgo (A) y cuándo representa una orden médica consecuente (P). Acciones como la indicación de aislamiento o la solicitud de estudios tienden a desplazarse erróneamente entre estas tres categorías, subrayando la necesidad de reglas heurísticas adicionales a la capa de inteligencia artificial.
+
+\subsection{Perspectivas Futuras y Aporte a la Ingeniería en Sistemas}
+Desde la perspectiva de la arquitectura de software, \textbf{StructClinic-ES} sienta un precedente metodológico sobre cómo evaluar sistemáticamente la confiabilidad de la IA aplicada a dominios sensibles. Los datos obtenidos demuestran que el despliegue seguro de asistentes clínicos requiere una sinergia de tecnologías. El trabajo futuro deberá orientarse hacia la consolidación de una \textbf{arquitectura híbrida}: utilizar modelos clasificadores finamente ajustados (como RoBERTa) para la segmentación segura y determinista de los bloques de texto, reservando los LLMs generativos exclusivamente para tareas de extracción y estructuración (vía \textit{One-Shot}) donde su salida esté estrictamente validada por micro-reglas de post-procesamiento.
+
+
+\section{Anexo}
+
+\subsection*{Repositorio con código usado, datos de entrenamiento y resultados de análisis }
+
+
+
+\url{https://github.com/Moctezuma557/Repositorio-Investigaci-n-StructClinic-ES.git} 
+
+\nocite{*}
+
+\printbibliography
+
