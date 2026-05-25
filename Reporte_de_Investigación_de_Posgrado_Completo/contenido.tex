@@ -1461,11 +1461,7 @@ Como ya se menciono anteriormente, la estrcutura de código sera la misma que en
     import os
 from openai import OpenAI
 
-# Configuración del cliente para Hugging Face Router
-client = OpenAI(
-    base_url="https://router.huggingface.co/v1",
-    api_key="Aqui va tu api key", # O usa os.environ["HF_TOKEN"]
-)
+
 
 # 1. NOTA CLÍNICA EXTENSA (Ejemplo para prueba de estrés)
 nota_extensa = """
