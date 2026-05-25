@@ -7,90 +7,90 @@
 \contentsline {subsection}{\numberline {3.1}Análisis de Estándares Clínicos}{7}{subsection.3.1}%
 \contentsline {subsubsection}{\numberline {3.1.1}El Estándar SOAP}{7}{subsubsection.3.1.1}%
 \contentsline {subsubsection}{\numberline {3.1.2}Formato DAP}{9}{subsubsection.3.1.2}%
-\contentsline {subsubsection}{\numberline {3.1.3}Formato PES: Estructuración del Diagnóstico de Enfermería}{15}{subsubsection.3.1.3}%
-\contentsline {subsubsection}{\numberline {3.1.4}Formato SBAR}{17}{subsubsection.3.1.4}%
-\contentsline {subsection}{\numberline {3.2}Conclusión para esta sección de la investigación}{19}{subsection.3.2}%
-\contentsline {section}{\numberline {4}Ejemplos estrucurados usando estandares clinicos.}{19}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Análisis de los estándares clínicos en diferentes niveles}{19}{subsection.4.1}%
-\contentsline {subsubsection}{\numberline {4.1.1}Nivel Local (Morelia, Michoacán)}{19}{subsubsection.4.1.1}%
-\contentsline {subsubsection}{\numberline {4.1.2}Nivel Estatal (Michoacán)}{20}{subsubsection.4.1.2}%
-\contentsline {subsubsection}{\numberline {4.1.3}Nivel Nacional (México)}{20}{subsubsection.4.1.3}%
-\contentsline {subsubsection}{\numberline {4.1.4}Nivel Mundial}{20}{subsubsection.4.1.4}%
-\contentsline {subsection}{\numberline {4.2}Ejemplo estructurados usando estándares clínicos}{21}{subsection.4.2}%
-\contentsline {subsubsection}{\numberline {4.2.1}Usando SOAP}{21}{subsubsection.4.2.1}%
-\contentsline {subsubsection}{\numberline {4.2.2}Usando DAP}{29}{subsubsection.4.2.2}%
-\contentsline {subsubsection}{\numberline {4.2.3}Usando PES}{34}{subsubsection.4.2.3}%
-\contentsline {subsubsection}{\numberline {4.2.4}Formateo usando IA}{37}{subsubsection.4.2.4}%
-\contentsline {subsubsection}{\numberline {4.2.5}Usando SBAR}{37}{subsubsection.4.2.5}%
-\contentsline {subsubsection}{\numberline {4.2.6}Formateo usando IA}{40}{subsubsection.4.2.6}%
-\contentsline {section}{\numberline {5}Investigación y primeras pruebas de modelos de IA}{41}{section.5}%
-\contentsline {subsection}{\numberline {5.1}Métodologia de pruebas}{41}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Información para pruebas}{41}{subsection.5.2}%
-\contentsline {subsection}{\numberline {5.3}RoBERTa-base-biomedical-es}{43}{subsection.5.3}%
-\contentsline {subsubsection}{\numberline {5.3.1}Análisis de la Primera Iteración}{43}{subsubsection.5.3.1}%
-\contentsline {subsubsection}{\numberline {5.3.2}Análisis de Errores e Inferencias}{43}{subsubsection.5.3.2}%
-\contentsline {subsubsection}{\numberline {5.3.3}Resultados del Modelo Optimizado}{43}{subsubsection.5.3.3}%
-\contentsline {subsubsection}{\numberline {5.3.4}Evaluación final de este módelo}{44}{subsubsection.5.3.4}%
-\contentsline {subsection}{\numberline {5.4}Configuración con Llama-3.1-8B-Instruct.}{44}{subsection.5.4}%
-\contentsline {subsubsection}{\numberline {5.4.1}Resultados de Latencia}{44}{subsubsection.5.4.1}%
-\contentsline {subsubsection}{\numberline {5.4.2}Comparativa de Segmentación: Humano vs. IA}{44}{subsubsection.5.4.2}%
-\contentsline {subsubsection}{\numberline {5.4.3}Conclusiones del Hallazgo}{45}{subsubsection.5.4.3}%
-\contentsline {subsection}{\numberline {5.5}deepseek-ai/DeepSeek-R1-Distill-Llama-8B}{46}{subsection.5.5}%
-\contentsline {subsubsection}{\numberline {5.5.1}Metodología y Entorno}{46}{subsubsection.5.5.1}%
-\contentsline {subsubsection}{\numberline {5.5.2}Implementación del Código}{46}{subsubsection.5.5.2}%
-\contentsline {subsubsection}{\numberline {5.5.3}Resultados de la Prueba}{46}{subsubsection.5.5.3}%
-\contentsline {subsubsection}{\numberline {5.5.4}Análisis Comparativo (Humano vs. IA)}{46}{subsubsection.5.5.4}%
-\contentsline {subsubsection}{\numberline {5.5.5}Resultados obtenidos}{46}{subsubsection.5.5.5}%
-\contentsline {subsubsection}{\numberline {5.5.6}Discusión y Hallazgos}{48}{subsubsection.5.5.6}%
-\contentsline {subsection}{\numberline {5.6}CohereLabs/c4ai-command-r7b-12-2024}{48}{subsection.5.6}%
-\contentsline {subsubsection}{\numberline {5.6.1}Implementación y Análisis del Modelo Cohere Command R}{48}{subsubsection.5.6.1}%
-\contentsline {subsubsection}{\numberline {5.6.2}Justificación Técnica}{48}{subsubsection.5.6.2}%
-\contentsline {subsubsection}{\numberline {5.6.3}Resultados obtenidos}{48}{subsubsection.5.6.3}%
-\contentsline {subsection}{\numberline {5.7}Mistral-7B-Instruct: Evaluación de Viabilidad y Limitaciones de Cómputo}{49}{subsection.5.7}%
-\contentsline {subsubsection}{\numberline {5.7.1}Justificación de Inclusión}{49}{subsubsection.5.7.1}%
-\contentsline {subsubsection}{\numberline {5.7.2}Especificaciones del Modelo}{50}{subsubsection.5.7.2}%
-\contentsline {subsubsection}{\numberline {5.7.3}Entorno de Prueba y Resultado}{50}{subsubsection.5.7.3}%
-\contentsline {subsubsection}{\numberline {5.7.4}Relevancia del Hallazgo: Problemática de Recursos Computacionales}{50}{subsubsection.5.7.4}%
-\contentsline {subsubsection}{\numberline {5.7.5}Líneas Futuras: Compresión y Cuantización de Modelos}{51}{subsubsection.5.7.5}%
-\contentsline {subsubsection}{\numberline {5.7.6}Cuantización con GGUF / llama.cpp}{51}{subsubsection.5.7.6}%
-\contentsline {subsubsection}{\numberline {5.7.7}Destilación de Conocimiento}{52}{subsubsection.5.7.7}%
-\contentsline {subsubsection}{\numberline {5.7.8}Inferencia con ONNX Runtime}{52}{subsubsection.5.7.8}%
-\contentsline {subsubsection}{\numberline {5.7.9}Conclusión de la Sección}{52}{subsubsection.5.7.9}%
-\contentsline {section}{\numberline {6}Primeras pruebas: one-shot y few-shot}{52}{section.6}%
-\contentsline {subsection}{\numberline {6.1}Metodología de prueba}{52}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Datos a usar}{53}{subsection.6.2}%
-\contentsline {subsection}{\numberline {6.3}Pruebas con ONE-SHOT}{54}{subsection.6.3}%
-\contentsline {subsubsection}{\numberline {6.3.1}meta-llama/Llama-3.1-8B-Instruct}{56}{subsubsection.6.3.1}%
-\contentsline {subsubsection}{\numberline {6.3.2}deepseek-ai/DeepSeek-R1-Distill-Llama-8B}{58}{subsubsection.6.3.2}%
-\contentsline {subsubsection}{\numberline {6.3.3}CohereLabs/c4ai-command-r7b-12-2024}{59}{subsubsection.6.3.3}%
-\contentsline {subsection}{\numberline {6.4}Pruebas con FEW-SHOT}{60}{subsection.6.4}%
-\contentsline {subsubsection}{\numberline {6.4.1}meta-llama/Llama-3.1-8B-Instruct}{69}{subsubsection.6.4.1}%
-\contentsline {subsubsection}{\numberline {6.4.2}deepseek-ai/DeepSeek-R1-Distill-Llama-8B}{71}{subsubsection.6.4.2}%
-\contentsline {subsubsection}{\numberline {6.4.3}CohereLabs/c4ai-command-r7b-12-2024}{72}{subsubsection.6.4.3}%
-\contentsline {section}{\numberline {7}Análisis de Resultados obtenidos}{74}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Análisis Comparativo Profundo de Modelos}{74}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Metodología de Evaluación}{75}{subsection.7.2}%
-\contentsline {subsubsection}{\numberline {7.2.1}Métrica Principal: Token-Level F1-Score}{75}{subsubsection.7.2.1}%
-\contentsline {subsubsection}{\numberline {7.2.2}Tratamiento de la Verdad de Campo}{75}{subsubsection.7.2.2}%
-\contentsline {subsubsection}{\numberline {7.2.3}Tratamiento de RoBERTa}{75}{subsubsection.7.2.3}%
-\contentsline {subsection}{\numberline {7.3}Resultados Cuantitativos por Sección SOAP}{76}{subsection.7.3}%
-\contentsline {subsection}{\numberline {7.4}Tabla Comparativa Global}{77}{subsection.7.4}%
-\contentsline {subsection}{\numberline {7.5}Análisis de Errores por Categoría}{77}{subsection.7.5}%
-\contentsline {subsubsection}{\numberline {7.5.1}Error Tipo 1: Fusión Semántica O > S (Objetivo absorbido en Subjetivo)}{77}{subsubsection.7.5.1}%
-\contentsline {subsubsection}{\numberline {7.5.2}Error Tipo 2: Expansión Narrativa en DeepSeek}{77}{subsubsection.7.5.2}%
-\contentsline {subsubsection}{\numberline {7.5.3}Error Tipo 3: Hiperpredicción selectiva en Llama}{77}{subsubsection.7.5.3}%
-\contentsline {subsubsection}{\numberline {7.5.4}Hallazgo positivo en Cohere: sección Plan}{78}{subsubsection.7.5.4}%
-\contentsline {subsection}{\numberline {7.6}Análisis de Capacidades Complementarias}{78}{subsection.7.6}%
-\contentsline {subsection}{\numberline {7.7}Discusión: ¿Por qué falla la sección Objetivo en los LLMs?}{78}{subsection.7.7}%
-\contentsline {subsection}{\numberline {7.8}Análisis de resultados de primeras pruebas one-shot y few-shot}{79}{subsection.7.8}%
-\contentsline {subsubsection}{\numberline {7.8.1}Discusión de Resultados}{79}{subsubsection.7.8.1}%
-\contentsline {subsection}{\numberline {7.9}Resultados de segunda pruebas finales con zero-shot, one-shot y few-shot}{81}{subsection.7.9}%
-\contentsline {subsubsection}{\numberline {7.9.1}Resultados promedios de Pruebas}{81}{subsubsection.7.9.1}%
-\contentsline {section}{\numberline {8}Consclusiones de la investigación}{81}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Superioridad Técnica de la Estrategia One-Shot en LLMs Generativos}{82}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}El Fenómeno de Sobrecarga de Contexto (\textit {Context Overload}) en Few-Shot}{83}{subsection.8.2}%
-\contentsline {subsection}{\numberline {8.3}Inviabilidad de Enfoques Zero-Shot para Entornos de Alta Confiabilidad}{83}{subsection.8.3}%
-\contentsline {subsection}{\numberline {8.4}Viabilidad del Entrenamiento Supervisado (\textit {Fine-Tuning}) en Modelos Biomédicos}{83}{subsection.8.4}%
-\contentsline {subsection}{\numberline {8.5}Desafío Crónico en la Delimitación de Fronteras SOAP (O vs. A vs. P)}{84}{subsection.8.5}%
-\contentsline {subsection}{\numberline {8.6}Perspectivas Futuras y Aporte a la Ingeniería en Sistemas}{84}{subsection.8.6}%
-\contentsline {section}{\numberline {9}Anexo}{84}{section.9}%
+\contentsline {subsubsection}{\numberline {3.1.3}Formato PES: Estructuración del Diagnóstico de Enfermería}{14}{subsubsection.3.1.3}%
+\contentsline {subsubsection}{\numberline {3.1.4}Formato SBAR}{16}{subsubsection.3.1.4}%
+\contentsline {subsection}{\numberline {3.2}Conclusión para esta sección de la investigación}{18}{subsection.3.2}%
+\contentsline {section}{\numberline {4}Ejemplos estrucurados usando estandares clinicos.}{18}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Análisis de los estándares clínicos en diferentes niveles}{18}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Nivel Local (Morelia, Michoacán)}{18}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}Nivel Estatal (Michoacán)}{19}{subsubsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {4.1.3}Nivel Nacional (México)}{19}{subsubsection.4.1.3}%
+\contentsline {subsubsection}{\numberline {4.1.4}Nivel Mundial}{19}{subsubsection.4.1.4}%
+\contentsline {subsection}{\numberline {4.2}Ejemplo estructurados usando estándares clínicos}{20}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Usando SOAP}{20}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}Usando DAP}{28}{subsubsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.3}Usando PES}{33}{subsubsection.4.2.3}%
+\contentsline {subsubsection}{\numberline {4.2.4}Formateo usando IA}{36}{subsubsection.4.2.4}%
+\contentsline {subsubsection}{\numberline {4.2.5}Usando SBAR}{36}{subsubsection.4.2.5}%
+\contentsline {subsubsection}{\numberline {4.2.6}Formateo usando IA}{39}{subsubsection.4.2.6}%
+\contentsline {section}{\numberline {5}Investigación y primeras pruebas de modelos de IA}{40}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Métodologia de pruebas}{40}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Información para pruebas}{40}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}RoBERTa-base-biomedical-es}{42}{subsection.5.3}%
+\contentsline {subsubsection}{\numberline {5.3.1}Análisis de la Primera Iteración}{42}{subsubsection.5.3.1}%
+\contentsline {subsubsection}{\numberline {5.3.2}Análisis de Errores e Inferencias}{42}{subsubsection.5.3.2}%
+\contentsline {subsubsection}{\numberline {5.3.3}Resultados del Modelo Optimizado}{42}{subsubsection.5.3.3}%
+\contentsline {subsubsection}{\numberline {5.3.4}Evaluación final de este módelo}{43}{subsubsection.5.3.4}%
+\contentsline {subsection}{\numberline {5.4}Configuración con Llama-3.1-8B-Instruct.}{43}{subsection.5.4}%
+\contentsline {subsubsection}{\numberline {5.4.1}Resultados de Latencia}{43}{subsubsection.5.4.1}%
+\contentsline {subsubsection}{\numberline {5.4.2}Comparativa de Segmentación: Humano vs. IA}{43}{subsubsection.5.4.2}%
+\contentsline {subsubsection}{\numberline {5.4.3}Conclusiones del Hallazgo}{44}{subsubsection.5.4.3}%
+\contentsline {subsection}{\numberline {5.5}deepseek-ai/DeepSeek-R1-Distill-Llama-8B}{45}{subsection.5.5}%
+\contentsline {subsubsection}{\numberline {5.5.1}Metodología y Entorno}{45}{subsubsection.5.5.1}%
+\contentsline {subsubsection}{\numberline {5.5.2}Implementación del Código}{45}{subsubsection.5.5.2}%
+\contentsline {subsubsection}{\numberline {5.5.3}Resultados de la Prueba}{45}{subsubsection.5.5.3}%
+\contentsline {subsubsection}{\numberline {5.5.4}Análisis Comparativo (Humano vs. IA)}{45}{subsubsection.5.5.4}%
+\contentsline {subsubsection}{\numberline {5.5.5}Resultados obtenidos}{45}{subsubsection.5.5.5}%
+\contentsline {subsubsection}{\numberline {5.5.6}Discusión y Hallazgos}{47}{subsubsection.5.5.6}%
+\contentsline {subsection}{\numberline {5.6}CohereLabs/c4ai-command-r7b-12-2024}{47}{subsection.5.6}%
+\contentsline {subsubsection}{\numberline {5.6.1}Implementación y Análisis del Modelo Cohere Command R}{47}{subsubsection.5.6.1}%
+\contentsline {subsubsection}{\numberline {5.6.2}Justificación Técnica}{47}{subsubsection.5.6.2}%
+\contentsline {subsubsection}{\numberline {5.6.3}Resultados obtenidos}{47}{subsubsection.5.6.3}%
+\contentsline {subsection}{\numberline {5.7}Mistral-7B-Instruct: Evaluación de Viabilidad y Limitaciones de Cómputo}{48}{subsection.5.7}%
+\contentsline {subsubsection}{\numberline {5.7.1}Justificación de Inclusión}{48}{subsubsection.5.7.1}%
+\contentsline {subsubsection}{\numberline {5.7.2}Especificaciones del Modelo}{49}{subsubsection.5.7.2}%
+\contentsline {subsubsection}{\numberline {5.7.3}Entorno de Prueba y Resultado}{49}{subsubsection.5.7.3}%
+\contentsline {subsubsection}{\numberline {5.7.4}Relevancia del Hallazgo: Problemática de Recursos Computacionales}{49}{subsubsection.5.7.4}%
+\contentsline {subsubsection}{\numberline {5.7.5}Líneas Futuras: Compresión y Cuantización de Modelos}{50}{subsubsection.5.7.5}%
+\contentsline {subsubsection}{\numberline {5.7.6}Cuantización con GGUF / llama.cpp}{50}{subsubsection.5.7.6}%
+\contentsline {subsubsection}{\numberline {5.7.7}Destilación de Conocimiento}{51}{subsubsection.5.7.7}%
+\contentsline {subsubsection}{\numberline {5.7.8}Inferencia con ONNX Runtime}{51}{subsubsection.5.7.8}%
+\contentsline {subsubsection}{\numberline {5.7.9}Conclusión de la Sección}{51}{subsubsection.5.7.9}%
+\contentsline {section}{\numberline {6}Primeras pruebas: one-shot y few-shot}{51}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Metodología de prueba}{51}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Datos a usar}{52}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Pruebas con ONE-SHOT}{53}{subsection.6.3}%
+\contentsline {subsubsection}{\numberline {6.3.1}meta-llama/Llama-3.1-8B-Instruct}{55}{subsubsection.6.3.1}%
+\contentsline {subsubsection}{\numberline {6.3.2}deepseek-ai/DeepSeek-R1-Distill-Llama-8B}{57}{subsubsection.6.3.2}%
+\contentsline {subsubsection}{\numberline {6.3.3}CohereLabs/c4ai-command-r7b-12-2024}{58}{subsubsection.6.3.3}%
+\contentsline {subsection}{\numberline {6.4}Pruebas con FEW-SHOT}{59}{subsection.6.4}%
+\contentsline {subsubsection}{\numberline {6.4.1}meta-llama/Llama-3.1-8B-Instruct}{68}{subsubsection.6.4.1}%
+\contentsline {subsubsection}{\numberline {6.4.2}deepseek-ai/DeepSeek-R1-Distill-Llama-8B}{70}{subsubsection.6.4.2}%
+\contentsline {subsubsection}{\numberline {6.4.3}CohereLabs/c4ai-command-r7b-12-2024}{71}{subsubsection.6.4.3}%
+\contentsline {section}{\numberline {7}Análisis de Resultados obtenidos}{73}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Análisis Comparativo Profundo de Modelos}{73}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Metodología de Evaluación}{74}{subsection.7.2}%
+\contentsline {subsubsection}{\numberline {7.2.1}Métrica Principal: Token-Level F1-Score}{74}{subsubsection.7.2.1}%
+\contentsline {subsubsection}{\numberline {7.2.2}Tratamiento de la Verdad de Campo}{74}{subsubsection.7.2.2}%
+\contentsline {subsubsection}{\numberline {7.2.3}Tratamiento de RoBERTa}{74}{subsubsection.7.2.3}%
+\contentsline {subsection}{\numberline {7.3}Resultados Cuantitativos por Sección SOAP}{75}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Tabla Comparativa Global}{76}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Análisis de Errores por Categoría}{76}{subsection.7.5}%
+\contentsline {subsubsection}{\numberline {7.5.1}Error Tipo 1: Fusión Semántica O > S (Objetivo absorbido en Subjetivo)}{76}{subsubsection.7.5.1}%
+\contentsline {subsubsection}{\numberline {7.5.2}Error Tipo 2: Expansión Narrativa en DeepSeek}{76}{subsubsection.7.5.2}%
+\contentsline {subsubsection}{\numberline {7.5.3}Error Tipo 3: Hiperpredicción selectiva en Llama}{76}{subsubsection.7.5.3}%
+\contentsline {subsubsection}{\numberline {7.5.4}Hallazgo positivo en Cohere: sección Plan}{77}{subsubsection.7.5.4}%
+\contentsline {subsection}{\numberline {7.6}Análisis de Capacidades Complementarias}{77}{subsection.7.6}%
+\contentsline {subsection}{\numberline {7.7}Discusión: ¿Por qué falla la sección Objetivo en los LLMs?}{77}{subsection.7.7}%
+\contentsline {subsection}{\numberline {7.8}Análisis de resultados de primeras pruebas one-shot y few-shot}{78}{subsection.7.8}%
+\contentsline {subsubsection}{\numberline {7.8.1}Discusión de Resultados}{78}{subsubsection.7.8.1}%
+\contentsline {subsection}{\numberline {7.9}Resultados de segunda pruebas finales con zero-shot, one-shot y few-shot}{80}{subsection.7.9}%
+\contentsline {subsubsection}{\numberline {7.9.1}Resultados promedios de Pruebas}{80}{subsubsection.7.9.1}%
+\contentsline {section}{\numberline {8}Consclusiones de la investigación}{80}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Superioridad Técnica de la Estrategia One-Shot en LLMs Generativos}{81}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}El Fenómeno de Sobrecarga de Contexto (\textit {Context Overload}) en Few-Shot}{82}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Inviabilidad de Enfoques Zero-Shot para Entornos de Alta Confiabilidad}{82}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Viabilidad del Entrenamiento Supervisado (\textit {Fine-Tuning}) en Modelos Biomédicos}{82}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Desafío Crónico en la Delimitación de Fronteras SOAP (O vs. A vs. P)}{83}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}Perspectivas Futuras y Aporte a la Ingeniería en Sistemas}{83}{subsection.8.6}%
+\contentsline {section}{\numberline {9}Anexo}{83}{section.9}%

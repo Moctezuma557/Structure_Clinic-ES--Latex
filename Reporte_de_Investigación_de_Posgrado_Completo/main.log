@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 23.9) (preloaded format=pdflatex 2023.10.2)  24 MAY 2026 21:15
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 23.9) (preloaded format=pdflatex 2023.10.2)  24 MAY 2026 23:14
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1477,217 +1477,202 @@ Type  I <command> <return>  to replace it with another command,
 or  <return>  to continue without it.
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 210--220
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 210--220
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 210--220
+Underfull \hbox (badness 10000) in paragraph at lines 210--215
 
  []
 
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 220.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 240.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
 [13]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 245.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 264.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [14]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 269.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 302.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [15]
-File: Imágenes/Itmorelia.png Graphic file (type png)
-<use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 307.
-(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
- [16]
-Underfull \hbox (badness 10000) in paragraph at lines 321--324
+Underfull \hbox (badness 10000) in paragraph at lines 316--319
 
  []
 
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 341.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 336.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
-[17]
+[16]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 374.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 369.
+(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
+ [17]
+File: Imágenes/Itmorelia.png Graphic file (type png)
+<use Imágenes/Itmorelia.png>
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 390.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [18]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 395.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 422.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [19]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 427.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 445.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [20]
-File: Imágenes/Itmorelia.png Graphic file (type png)
-<use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 450.
-(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
- [21]
 LaTeX Font Info:    Trying to load font information for T1+cmtt on input line 4
-63.
+58.
  (C:\Program Files\MiKTeX\tex/latex/base\t1cmtt.fd
 File: t1cmtt.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 484.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 479.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
 
-[22]
+[21]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 506.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 501.
+(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
+ [22]
+File: Imágenes/Itmorelia.png Graphic file (type png)
+<use Imágenes/Itmorelia.png>
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 526.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [23]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 531.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 550.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [24]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 555.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 565.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [25]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 570.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 582.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [26]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 587.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 611.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [27]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 616.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 625.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [28]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 630.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 645.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [29]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 650.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 671.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [30]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 676.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 701.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [31]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 706.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 729.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [32]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 734.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 768.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [33]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 773.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 799.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [34]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 804.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 844.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [35]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 849.
-(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
- [36]
-File: Imágenes/Itmorelia.png Graphic file (type png)
-<use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 888.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 883.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
 
-[37]
+[36]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 924.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 919.
+(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
+ [37]
+File: Imágenes/Itmorelia.png Graphic file (type png)
+<use Imágenes/Itmorelia.png>
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 957.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [38]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 962.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 998.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [39]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1003.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1024.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [40]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1029.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1056.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [41]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1061.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1092.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [42]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1097.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1137.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [43]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1142.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1192.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [44]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1197.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1232.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [45]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1237.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1281.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [46]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1286.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1314.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [47]
-File: Imágenes/Itmorelia.png Graphic file (type png)
-<use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1319.
-(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
- [48]
-Underfull \hbox (badness 2384) in paragraph at lines 1339--1339
+Underfull \hbox (badness 2384) in paragraph at lines 1334--1334
 []|\T1/cmr/bx/n/10.95 Localizaci�n del exan-te-ma (ca-ra,
  []
 
 
-Overfull \hbox (22.91551pt too wide) in paragraph at lines 1344--1344
+Overfull \hbox (22.91551pt too wide) in paragraph at lines 1339--1339
 []\T1/cmr/bx/n/14.4 Mistral-7B-Instruct: Eva-lua-ci�n de Via-bi-li-dad y Li-mi-
 ta-cio-nes de C�mpu-
  []
@@ -1697,220 +1682,220 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1378.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1373.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
-[49]
+[48]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1392.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1387.
+(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
+ [49]
+File: Imágenes/Itmorelia.png Graphic file (type png)
+<use Imágenes/Itmorelia.png>
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1422.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [50]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1427.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1455.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
- [51]
-File: Imágenes/Itmorelia.png Graphic file (type png)
-<use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1460.
-(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
- [52] (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
+ [51] (C:\Program Files\MiKTeX\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2023/02/27 1.9 listings language file
 )
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1491.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1487.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
 
-[53]
+[52]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1530.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1526.
+(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
+ [53]
+File: Imágenes/Itmorelia.png Graphic file (type png)
+<use Imágenes/Itmorelia.png>
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1560.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [54]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1565.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1597.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [55]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1602.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1623.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [56]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1627.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1653.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [57]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1658.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1686.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [58]
-File: Imágenes/Itmorelia.png Graphic file (type png)
-<use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1690.
-(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
- [59]
-Underfull \hbox (badness 10000) in paragraph at lines 1716--1719
+Underfull \hbox (badness 10000) in paragraph at lines 1711--1714
 
  []
 
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1719.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1717.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
-[60]
+[59]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1745.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1741.
+(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
+ [60]
+File: Imágenes/Itmorelia.png Graphic file (type png)
+<use Imágenes/Itmorelia.png>
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1775.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [61]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1780.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1802.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [62]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1806.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1813.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [63]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1818.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1823.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [64]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1826.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1847.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [65]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1851.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1869.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [66]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1874.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1888.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [67]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1893.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1927.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [68]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1932.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1953.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [69]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1958.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1987.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [70]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 1992.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2029.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [71]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2034.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2068.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [72]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2073.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2121.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [73]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2126.
-(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
- [74]
-File: Imágenes/Itmorelia.png Graphic file (type png)
-<use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2159.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2154.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
 
-[75]
+[74]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2225.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2220.
+(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
+ [75]
+File: Imágenes/Itmorelia.png Graphic file (type png)
+<use Imágenes/Itmorelia.png>
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2244.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [76]
-File: Imágenes/Itmorelia.png Graphic file (type png)
-<use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2249.
-(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
- [77]
-Underfull \hbox (badness 10000) in paragraph at lines 2277--2277
+Underfull \hbox (badness 10000) in paragraph at lines 2272--2272
 []|\T1/cmr/bx/n/10.95 DeepSeek-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 2277--2277
+Underfull \hbox (badness 10000) in paragraph at lines 2272--2272
 []|\T1/cmr/m/n/10.95 Alta (de-du-ce
  []
 
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2292.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2287.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
-[78]
+[77]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2342.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2337.
+(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
+ [78]
+File: Imágenes/Itmorelia.png Graphic file (type png)
+<use Imágenes/Itmorelia.png>
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2380.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [79]
-File: Imágenes/Itmorelia.png Graphic file (type png)
-<use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2385.
-(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
- [80]
-Overfull \hbox (62.56609pt too wide) in paragraph at lines 2419--2436
+Overfull \hbox (62.56609pt too wide) in paragraph at lines 2414--2431
  [][] 
  []
 
 
-Overfull \hbox (62.56609pt too wide) in paragraph at lines 2445--2462
+Overfull \hbox (62.56609pt too wide) in paragraph at lines 2440--2457
  [][] 
  []
 
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2473.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2468.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
-[81]
+[80]
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2480.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2475.
+(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
+ [81]
+File: Imágenes/Itmorelia.png Graphic file (type png)
+<use Imágenes/Itmorelia.png>
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2485.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
  [82]
-File: Imágenes/Itmorelia.png Graphic file (type png)
-<use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2490.
-(pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
- [83]
-Overfull \hbox (1.34431pt too wide) in paragraph at lines 2504--2505
+Overfull \hbox (1.34431pt too wide) in paragraph at lines 2499--2500
 [][]$\T1/cmtt/m/n/12 https : / / github . com / Moctezuma557 / Repositorio-[]In
 vestigaci-[]n-[]StructClinic-[]ES . git$[] 
  []
 
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
-Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2508.
+Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 2503.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
-[84])
+[83])
 File: Imágenes/Itmorelia.png Graphic file (type png)
 <use Imágenes/Itmorelia.png>
 Package pdftex.def Info: Imágenes/Itmorelia.png  used on input line 159.
 (pdftex.def)             Requested size: 28.61482pt x 28.45274pt.
- [85] (main.aux
+ [84] (main.aux
 LaTeX Info: Redefining \sptext on input line 22.
 LaTeX Info: Redefining \. on input line 22.
 LaTeX Info: Redefining \% on input line 22.
@@ -1924,6 +1909,9 @@ L3 programming layer <2023-08-29>
 LaTeX Warning: There were undefined references.
 
 
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                main
 (biblatex)                and rerun LaTeX afterwards.
@@ -1933,9 +1921,9 @@ Package logreq Info: Writing requests to 'main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 39961 strings out of 475248
- 741243 string characters out of 5767628
- 2825801 words of memory out of 5000000
+ 39960 strings out of 475248
+ 741236 string characters out of 5767628
+ 2806801 words of memory out of 5000000
  60022 multiletter control sequences out of 15000+600000
  585506 words of font info for 107 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -1970,9 +1958,9 @@ MiKTeX/fonts/type1/public/amsfonts/cm/cmmi12.pfb><C:/Program Files/MiKTeX/fonts
 /amsfonts/cm/cmr8.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/c
 msy10.pfb><C:/Program Files/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:
 /Program Files/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb>
-Output written on main.pdf (85 pages, 1658463 bytes).
+Output written on main.pdf (84 pages, 1653632 bytes).
 PDF statistics:
- 2706 PDF objects out of 2984 (max. 8388607)
- 862 named destinations out of 1000 (max. 500000)
+ 2698 PDF objects out of 2984 (max. 8388607)
+ 861 named destinations out of 1000 (max. 500000)
  788 words of extra memory for PDF output out of 10000 (max. 10000000)
 
